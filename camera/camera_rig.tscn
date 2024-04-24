@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://caikkcx8w556v"]
+
+[ext_resource type="Script" path="res://camera/follow_camera.gd" id="1_064wr"]
+
+[node name="CameraRig" type="Node3D"]
+script = ExtResource("1_064wr")
+target = NodePath("../Player")
+snappiness = 4.0
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.422618, 0.906308, 0, -0.906308, 0.422618, 0, 6, 3)
