@@ -2257,7 +2257,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0113745, 0, -0.0155392)
 SPEED = 5.0
 
 [node name="Guard" parent="." instance=ExtResource("4_msqkf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.01157, 0, -12.8309)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.34184, 0, -12.3639)
 
 [node name="Environment" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_32pnw")
