@@ -1,15 +1,17 @@
 extends CharacterBody3D
 
-@export var speed : float
-@export var path : NodePath
+@export var speed: float
 
-@onready var agent : NavigationAgent3D = $NavigationAgent3D
-@onready var walk_path : Node = get_node(path)
+@onready var agent: NavigationAgent3D = $NavigationAgent3D
+@export var walk_path: Node
 
 var target: Vector3
 var map_ready = false
 
 func _ready():
+	if walk_path == null:
+		return
+	
 	target = walk_path.get_child(0).global_transform.origin
 	updateTargetLocation(target)
 	await get_tree().create_timer(0.1).timeout  # Wait for a short time
