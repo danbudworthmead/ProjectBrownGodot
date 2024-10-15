@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://l6ote5o5y3st"]
 
-[ext_resource type="Script" path="res://guard/guard.gd" id="1_2mcba"]
+[ext_resource type="Script" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puvr3"]
 albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
