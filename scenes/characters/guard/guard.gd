@@ -29,7 +29,7 @@ func _physics_process(delta):
 		rotation.z = 0
 		
 		var dist = global_position.distance_to(agent.target_position)
-		if dist > 1:
+		if dist > 0.5:
 			var current_location = global_position
 			var next_location = agent.get_next_path_position()
 			next_location.y = global_position.y
@@ -48,6 +48,7 @@ func _physics_process(delta):
 func update_target_position(new_index: int) -> void:
 	node_index = (new_index) % walk_path.get_child_count()
 	var new_pos = (walk_path.get_child(node_index) as Node3D).global_position
+	new_pos.y = global_position.y
 	agent.target_position = new_pos
 
 
