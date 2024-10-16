@@ -2262,6 +2262,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.34184, 0, -12.3639)
 [node name="FollowPath" parent="Guard/Brain" index="0" node_paths=PackedStringArray("walk_path")]
 walk_path = NodePath("../../../Paths/Path1")
 
+[node name="ChasePlayer" parent="Guard/Brain" index="1" node_paths=PackedStringArray("player")]
+player = NodePath("../../../Player")
+
 [node name="Paths" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.0377)
 
