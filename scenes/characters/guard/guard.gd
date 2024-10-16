@@ -14,7 +14,7 @@ var node_index = 0
 
 
 func _ready():
-	brain.init(self, agent)
+	brain.init()
 
 
 func _physics_process(delta):

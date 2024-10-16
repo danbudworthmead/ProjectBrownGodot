@@ -1,6 +1,5 @@
 extends State
 
-
 @export var walk_path: Node
 var finished: bool = false
 var node_index = 0
@@ -9,9 +8,10 @@ var node_index = 0
 var mapRID = null
 
 
-func enter(c: CharacterBody3D, a: NavigationAgent3D) -> void:
-	super.enter(c, a)
-	NavigationServer3D.map_changed.connect(on_map_ready)
+func enter() -> void:
+	super.enter()
+	if !NavigationServer3D.map_changed.is_connected(on_map_ready):
+		NavigationServer3D.map_changed.connect(on_map_ready)
 
 
 func on_map_ready(map: RID) -> void:
@@ -20,9 +20,13 @@ func on_map_ready(map: RID) -> void:
 
 
 # returns false if there is no more work left to do
-func tick(_delta: float) -> bool:
-	if mapRID == null:
+func tick(delta: float) -> bool:
+	# check for interruptions
+	if super.tick(delta):
 		return true
+	
+	if mapRID == null:
+		return false
 	
 	update_target_position(node_index)
 	
@@ -41,11 +45,11 @@ func tick(_delta: float) -> bool:
 		character.velocity = character.velocity.move_toward(new_velocity, .25)
 	else:
 		update_target_position(node_index + 1)
-	return true
+	return false
 
 
 func exit() -> void:
-	pass
+	super.exit()
 
 
 func update_target_position(new_index: int) -> void:

@@ -1,19 +1,22 @@
 class_name State extends Node
 
 
-var character: CharacterBody3D
-var agent: NavigationAgent3D
+@export var character: CharacterBody3D
+@export var agent: NavigationAgent3D
 
 
-func enter(c: CharacterBody3D, a: NavigationAgent3D) -> void:
-	self.character = c
-	self.agent = a
+func enter() -> void:
+	for child: State in get_children():
+		child.enter()
 
 
-# returns false if there is no more work left to do
-func tick(_delta: float) -> bool:
+func tick(delta: float) -> bool:
+	for child in get_children():
+		if child.tick(delta):
+			return true
 	return false
 
 
 func exit() -> void:
-	pass
+	for child: State in get_children():
+		child.exit()
