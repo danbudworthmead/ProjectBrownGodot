@@ -2256,9 +2256,11 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0113745, 0, -0.0155392)
 SPEED = 5.0
 
-[node name="Guard" parent="." node_paths=PackedStringArray("walk_path") instance=ExtResource("4_msqkf")]
+[node name="Guard" parent="." instance=ExtResource("4_msqkf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.34184, 0, -12.3639)
-walk_path = NodePath("../Paths/Path1")
+
+[node name="FollowPath" parent="Guard/Brain" index="0" node_paths=PackedStringArray("walk_path")]
+walk_path = NodePath("../../../Paths/Path1")
 
 [node name="Paths" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.0377)
@@ -2389,3 +2391,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
 [connection signal="body_entered" from="Start" to="." method="_on_start_body_entered"]
+
+[editable path="Guard"]

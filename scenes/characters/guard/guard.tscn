@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://l6ote5o5y3st"]
+[gd_scene load_steps=7 format=3 uid="uid://l6ote5o5y3st"]
 
 [ext_resource type="Script" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
+[ext_resource type="Script" path="res://scenes/characters/guard/brain.gd" id="2_tsmlt"]
+[ext_resource type="Script" path="res://scenes/characters/guard/states/follow_path.gd" id="3_ubcue"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puvr3"]
 albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
@@ -9,11 +11,12 @@ albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_32h6g"]
 
-[node name="Guard" type="CharacterBody3D"]
+[node name="Guard" type="CharacterBody3D" node_paths=PackedStringArray("brain")]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_2mcba")
 speed = 3.0
+brain = NodePath("Brain")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -25,3 +28,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_32h6g")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="Brain" type="Node" parent="."]
+script = ExtResource("2_tsmlt")
+
+[node name="FollowPath" type="Node" parent="Brain"]
+script = ExtResource("3_ubcue")
