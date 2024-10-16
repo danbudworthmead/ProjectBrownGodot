@@ -17,7 +17,6 @@ func enter(c: CharacterBody3D, a: NavigationAgent3D) -> void:
 func on_map_ready(map: RID) -> void:
 	NavigationServer3D.map_changed.disconnect(on_map_ready)
 	mapRID = map
-	print(map)
 
 
 # returns false if there is no more work left to do
