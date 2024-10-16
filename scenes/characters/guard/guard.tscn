@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
 [ext_resource type="Script" path="res://scenes/characters/guard/brain.gd" id="2_tsmlt"]
 [ext_resource type="Script" path="res://scenes/characters/guard/states/follow_path.gd" id="3_ubcue"]
-[ext_resource type="Script" path="res://scenes/characters/guard/states/check_if_sees_player.gd" id="4_q603j"]
+[ext_resource type="PackedScene" uid="uid://dxsl1b6wsqs3b" path="res://scenes/characters/guard/states/check_if_sees_player.tscn" id="4_h15so"]
 [ext_resource type="Script" path="res://scenes/characters/guard/states/chase_player.gd" id="5_xfg5q"]
 [ext_resource type="Script" path="res://scenes/characters/guard/states/inverter.gd" id="6_fw2sf"]
 
@@ -50,8 +50,7 @@ script = ExtResource("3_ubcue")
 character = NodePath("../..")
 agent = NodePath("../../NavigationAgent3D")
 
-[node name="CheckIfSeesPlayer" type="Node" parent="Brain/FollowPath" node_paths=PackedStringArray("area", "character", "agent")]
-script = ExtResource("4_q603j")
+[node name="CheckIfSeesPlayer" parent="Brain/FollowPath" node_paths=PackedStringArray("area", "character", "agent") instance=ExtResource("4_h15so")]
 area = NodePath("../../../Area3D")
 character = NodePath("../../..")
 agent = NodePath("../../../NavigationAgent3D")
@@ -61,11 +60,12 @@ script = ExtResource("5_xfg5q")
 character = NodePath("../..")
 agent = NodePath("../../NavigationAgent3D")
 
-[node name="Inverter" type="Node" parent="Brain/ChasePlayer"]
+[node name="Inverter" type="Node" parent="Brain/ChasePlayer" node_paths=PackedStringArray("character", "agent")]
 script = ExtResource("6_fw2sf")
+character = NodePath("../../..")
+agent = NodePath("../../../NavigationAgent3D")
 
-[node name="CheckIfSeesPlayer" type="Node" parent="Brain/ChasePlayer/Inverter" node_paths=PackedStringArray("area", "character", "agent")]
-script = ExtResource("4_q603j")
+[node name="CheckIfSeesPlayer" parent="Brain/ChasePlayer/Inverter" node_paths=PackedStringArray("area", "character", "agent") instance=ExtResource("4_h15so")]
 area = NodePath("../../../../Area3D")
 character = NodePath("../../../..")
 agent = NodePath("../../../../NavigationAgent3D")

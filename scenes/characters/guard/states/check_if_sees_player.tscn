@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxsl1b6wsqs3b"]
+
+[ext_resource type="Script" path="res://scenes/characters/guard/states/check_if_sees_player.gd" id="1_xnlct"]
+
+[node name="CheckIfSeesPlayer" type="Node" node_paths=PackedStringArray("area", "character", "agent")]
+script = ExtResource("1_xnlct")
+area = NodePath("")
+character = NodePath("")
+agent = NodePath("")

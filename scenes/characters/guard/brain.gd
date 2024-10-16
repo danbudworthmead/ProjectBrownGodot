@@ -14,7 +14,6 @@ func init() -> void:
 
 func tick(delta: float) -> void:
 	if current_state().tick(delta):
-		print("Next state!")
 		next_state()
 
 
