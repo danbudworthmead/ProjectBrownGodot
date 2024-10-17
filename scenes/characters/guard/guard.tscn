@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://l6ote5o5y3st"]
+[gd_scene load_steps=14 format=3 uid="uid://l6ote5o5y3st"]
 
 [ext_resource type="Script" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
 [ext_resource type="Script" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_mo76h"]
@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://addons/beehave/nodes/composites/sequence.gd" id="4_xyqnx"]
 [ext_resource type="PackedScene" uid="uid://73lm4afccmr1" path="res://scenes/characters/guard/ai/leaves/can_see_player.tscn" id="5_o3ycr"]
 [ext_resource type="PackedScene" uid="uid://50fu075u6hy" path="res://scenes/characters/guard/ai/leaves/chase_player.tscn" id="6_2r2d0"]
-[ext_resource type="Script" path="res://addons/beehave/nodes/decorators/inverter.gd" id="9_npg2j"]
 [ext_resource type="Script" path="res://scenes/characters/guard/ai/leaves/follow_patrol_path.gd" id="9_nr55y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puvr3"]
@@ -73,15 +72,7 @@ script = ExtResource("4_xyqnx")
 
 [node name="ChasePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/ChasePlayer" instance=ExtResource("6_2r2d0")]
 
-[node name="Patrol" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite"]
-script = ExtResource("4_xyqnx")
-
-[node name="InverterDecorator" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/Patrol"]
-script = ExtResource("9_npg2j")
-
-[node name="CanSeePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/Patrol/InverterDecorator" instance=ExtResource("5_o3ycr")]
-
-[node name="FollowPatrolPath" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/Patrol"]
+[node name="FollowPatrolPath" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite"]
 script = ExtResource("9_nr55y")
 
 [connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]

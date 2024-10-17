@@ -70,7 +70,6 @@ func set_target_position(target_position: Vector3) -> float:
 
 
 func update_can_see_player() -> void:
-	ray_to_player.enabled = player_in_area
 	if player_in_area == false:
 		can_see_player = false
 		return
