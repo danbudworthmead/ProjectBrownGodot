@@ -1,6 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://l6ote5o5y3st"]
+[gd_scene load_steps=15 format=3 uid="uid://l6ote5o5y3st"]
 
 [ext_resource type="Script" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_mo76h"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/decorators/succeeder.gd" id="3_puc7l"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/composites/selector.gd" id="4_4y8yr"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/composites/sequence.gd" id="4_xyqnx"]
+[ext_resource type="PackedScene" uid="uid://73lm4afccmr1" path="res://scenes/characters/guard/ai/leaves/can_see_player.tscn" id="5_o3ycr"]
+[ext_resource type="PackedScene" uid="uid://50fu075u6hy" path="res://scenes/characters/guard/ai/leaves/chase_player.tscn" id="6_2r2d0"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/decorators/inverter.gd" id="9_npg2j"]
+[ext_resource type="Script" path="res://scenes/characters/guard/ai/leaves/follow_patrol_path.gd" id="9_nr55y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puvr3"]
 albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
@@ -15,12 +23,12 @@ points = PackedVector3Array(-1, 0, 0, 1, 0, 0, 1, 2, 0, -1, 2, 0, -4, 0, -5, 4, 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_4t514"]
 radius = 2.0
 
-[node name="Guard" type="CharacterBody3D" node_paths=PackedStringArray("brain")]
+[node name="Guard" type="CharacterBody3D"]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_2mcba")
 speed = 3.0
-brain = NodePath("")
+turn_speed = 6.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -33,13 +41,48 @@ shape = SubResource("CapsuleShape3D_32h6g")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="RayToPlayer" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="VisionArea" type="Area3D" parent="."]
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisionArea"]
 shape = SubResource("ConvexPolygonShape3D_xln5c")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="VisionArea"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_4t514")
+
+[node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("2_mo76h")
+blackboard = NodePath("@Node@17537")
+actor = NodePath("..")
+
+[node name="AlwaysSucceedDecorator" type="Node" parent="BeehaveTree"]
+script = ExtResource("3_puc7l")
+
+[node name="SelectorComposite" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator"]
+script = ExtResource("4_4y8yr")
+
+[node name="ChasePlayer" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite"]
+script = ExtResource("4_xyqnx")
+
+[node name="CanSeePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/ChasePlayer" instance=ExtResource("5_o3ycr")]
+
+[node name="ChasePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/ChasePlayer" instance=ExtResource("6_2r2d0")]
+
+[node name="Patrol" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite"]
+script = ExtResource("4_xyqnx")
+
+[node name="InverterDecorator" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/Patrol"]
+script = ExtResource("9_npg2j")
+
+[node name="CanSeePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/Patrol/InverterDecorator" instance=ExtResource("5_o3ycr")]
+
+[node name="FollowPatrolPath" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/Patrol"]
+script = ExtResource("9_nr55y")
+
+[connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
+[connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://73lm4afccmr1"]
+
+[ext_resource type="Script" path="res://scenes/characters/guard/ai/leaves/can_see_player.gd" id="1_nmrcu"]
+
+[node name="CanSeePlayer" type="Node"]
+script = ExtResource("1_nmrcu")

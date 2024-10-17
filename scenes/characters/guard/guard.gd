@@ -2,26 +2,95 @@ extends CharacterBody3D
 
 
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
+@onready var ray_to_player: RayCast3D = $RayToPlayer
 
 
+@export var patrol_path: Node
 @export var speed: float
-@export var brain: Brain
+@export var turn_speed: float
+@export var player: Node3D
 
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
-var map_ready = false
-var node_index = 0
-
-
-func _ready():
-	brain.init()
+var player_in_area := false
+var can_see_player := false
+var patrol_path_index = 0
 
 
 func _physics_process(delta):
-	brain.tick(delta)
+	update_can_see_player()
 	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	
+	update_velocity(delta)
+	
 	move_and_slide()
+
+
+func update_velocity(delta: float) -> void:
+	if agent.target_position != global_position:
+		look_at(agent.target_position)
+	
+	rotation.x = 0
+	rotation.z = 0
+	
+	var dist = global_position.distance_to(agent.target_position)
+	if dist > 0.5:
+		var current_location = global_position
+		var next_location = agent.get_next_path_position()
+		next_location.y = global_position.y
+		var new_velocity = (next_location - current_location).normalized() * speed
+		velocity = velocity.move_toward(new_velocity, delta * turn_speed)
+	else:
+		velocity = velocity.move_toward(Vector3.ZERO, delta * turn_speed)
+
+
+func chase_player() -> void:
+	set_target_position(player.global_position)
+
+
+func follow_path() -> void:
+	patrol_path_index = (patrol_path_index) % patrol_path.get_child_count()
+	var patrol_node = patrol_path.get_child(patrol_path_index)
+	
+	var new_position = patrol_node.global_position
+	var distance_remaining = set_target_position(new_position)
+	if distance_remaining < 1.0:
+		patrol_path_index += 1
+
+
+# return the distance squared to the target
+func set_target_position(target_position: Vector3) -> float:
+	var new_pos = target_position
+	new_pos.y = global_position.y
+	agent.target_position = new_pos
+	return global_position.distance_squared_to(new_pos)
+
+
+func update_can_see_player() -> void:
+	ray_to_player.enabled = player_in_area
+	if player_in_area == false:
+		can_see_player = false
+		return
+	
+	# our ray only collides with the environment
+	# if the ray is colliding
+	# then our vision is blocked
+	
+	var ray_target_position := player.global_position
+	# ray_target_position.y = ray_to_player.global_position.y
+	ray_to_player.target_position = to_local(ray_target_position)
+	
+	can_see_player = ray_to_player.is_colliding() == false
+
+
+func _on_vision_area_body_entered(body: Node3D) -> void:
+	player = body
+	player_in_area = true
+
+
+func _on_vision_area_body_exited(_body: Node3D) -> void:
+	player = null
+	player_in_area = false

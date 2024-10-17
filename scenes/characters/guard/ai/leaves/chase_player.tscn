@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://50fu075u6hy"]
+
+[ext_resource type="Script" path="res://scenes/characters/guard/ai/leaves/chase_player.gd" id="1_yie2d"]
+
+[node name="ChasePlayer" type="Node"]
+script = ExtResource("1_yie2d")
