@@ -1,11 +1,6 @@
-[gd_scene load_steps=11 format=3 uid="uid://l6ote5o5y3st"]
+[gd_scene load_steps=7 format=3 uid="uid://l6ote5o5y3st"]
 
 [ext_resource type="Script" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
-[ext_resource type="Script" path="res://scenes/characters/guard/brain.gd" id="2_tsmlt"]
-[ext_resource type="Script" path="res://scenes/characters/guard/states/follow_path.gd" id="3_ubcue"]
-[ext_resource type="PackedScene" uid="uid://dxsl1b6wsqs3b" path="res://scenes/characters/guard/states/check_if_sees_player.tscn" id="4_h15so"]
-[ext_resource type="Script" path="res://scenes/characters/guard/states/chase_player.gd" id="5_xfg5q"]
-[ext_resource type="Script" path="res://scenes/characters/guard/states/inverter.gd" id="6_fw2sf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puvr3"]
 albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
@@ -17,12 +12,15 @@ albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xln5c"]
 points = PackedVector3Array(-1, 0, 0, 1, 0, 0, 1, 2, 0, -1, 2, 0, -4, 0, -5, 4, 0, -5, 4, 2, -5, -4, 2, -5)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4t514"]
+radius = 2.0
+
 [node name="Guard" type="CharacterBody3D" node_paths=PackedStringArray("brain")]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_2mcba")
 speed = 3.0
-brain = NodePath("Brain")
+brain = NodePath("")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -42,31 +40,6 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("ConvexPolygonShape3D_xln5c")
 
-[node name="Brain" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43566, 0)
-script = ExtResource("2_tsmlt")
-
-[node name="FollowPath" type="Node3D" parent="Brain" node_paths=PackedStringArray("character", "agent")]
-script = ExtResource("3_ubcue")
-character = NodePath("../..")
-agent = NodePath("../../NavigationAgent3D")
-
-[node name="CheckIfSeesPlayer" parent="Brain/FollowPath" node_paths=PackedStringArray("area", "character", "agent") instance=ExtResource("4_h15so")]
-area = NodePath("../../../Area3D")
-character = NodePath("../../..")
-agent = NodePath("../../../NavigationAgent3D")
-
-[node name="ChasePlayer" type="Node3D" parent="Brain" node_paths=PackedStringArray("character", "agent")]
-script = ExtResource("5_xfg5q")
-character = NodePath("../..")
-agent = NodePath("../../NavigationAgent3D")
-
-[node name="Inverter" type="Node3D" parent="Brain/ChasePlayer" node_paths=PackedStringArray("character", "agent")]
-script = ExtResource("6_fw2sf")
-character = NodePath("../../..")
-agent = NodePath("../../../NavigationAgent3D")
-
-[node name="CheckIfSeesPlayer" parent="Brain/ChasePlayer/Inverter" node_paths=PackedStringArray("area", "character", "agent") instance=ExtResource("4_h15so")]
-area = NodePath("../../../../Area3D")
-character = NodePath("../../../..")
-agent = NodePath("../../../../NavigationAgent3D")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_4t514")

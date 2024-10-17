@@ -21,7 +21,10 @@ func tick(delta: float) -> bool:
 		player_position.y = global_position.y
 		ray.target_position = to_local(player_position)
 		var hit = ray.is_colliding()
-		return !hit
+		if hit:
+			return false
+		else:
+			return true
 	return false
 
 
