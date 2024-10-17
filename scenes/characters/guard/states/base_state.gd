@@ -1,4 +1,4 @@
-class_name State extends Node
+class_name State extends Node3D
 
 
 @export var character: CharacterBody3D
@@ -6,17 +6,19 @@ class_name State extends Node
 
 
 func enter() -> void:
-	for child: State in get_children():
-		child.enter()
+	for child in get_children():
+		if child is State:
+			child.enter()
 
 
 func tick(delta: float) -> bool:
 	for child in get_children():
-		if child.tick(delta):
+		if child is State and child.tick(delta):
 			return true
 	return false
 
 
 func exit() -> void:
-	for child: State in get_children():
-		child.exit()
+	for child in get_children():
+		if child is State:
+			child.exit()

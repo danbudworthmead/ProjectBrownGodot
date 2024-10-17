@@ -42,10 +42,11 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("ConvexPolygonShape3D_xln5c")
 
-[node name="Brain" type="Node" parent="."]
+[node name="Brain" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43566, 0)
 script = ExtResource("2_tsmlt")
 
-[node name="FollowPath" type="Node" parent="Brain" node_paths=PackedStringArray("character", "agent")]
+[node name="FollowPath" type="Node3D" parent="Brain" node_paths=PackedStringArray("character", "agent")]
 script = ExtResource("3_ubcue")
 character = NodePath("../..")
 agent = NodePath("../../NavigationAgent3D")
@@ -55,12 +56,12 @@ area = NodePath("../../../Area3D")
 character = NodePath("../../..")
 agent = NodePath("../../../NavigationAgent3D")
 
-[node name="ChasePlayer" type="Node" parent="Brain" node_paths=PackedStringArray("character", "agent")]
+[node name="ChasePlayer" type="Node3D" parent="Brain" node_paths=PackedStringArray("character", "agent")]
 script = ExtResource("5_xfg5q")
 character = NodePath("../..")
 agent = NodePath("../../NavigationAgent3D")
 
-[node name="Inverter" type="Node" parent="Brain/ChasePlayer" node_paths=PackedStringArray("character", "agent")]
+[node name="Inverter" type="Node3D" parent="Brain/ChasePlayer" node_paths=PackedStringArray("character", "agent")]
 script = ExtResource("6_fw2sf")
 character = NodePath("../../..")
 agent = NodePath("../../../NavigationAgent3D")

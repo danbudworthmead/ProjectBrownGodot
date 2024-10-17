@@ -1,4 +1,4 @@
-class_name Brain extends Node
+class_name Brain extends Node3D
 
 
 var current_state_index = 0
@@ -24,4 +24,5 @@ func current_state() -> State:
 func next_state() -> void:
 	current_state().exit()
 	current_state_index = (current_state_index + 1) % get_child_count()
+	print("entering state " + current_state().name)
 	current_state().enter()
