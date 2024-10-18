@@ -13,7 +13,6 @@ func _physics_process(delta: float) -> void:
 	var vel = physics_door.rotation_degrees.y
 	var new_vel = move_toward(hinge.get("motor/target_velocity"), vel, delta * door_weight)
 	hinge.set("motor/target_velocity", new_vel)
-	print(hinge.get("motor/target_velocity"), hinge.get("motor/enable"))
 
 
 func _on_door_area_body_exited(_body: Node3D) -> void:
