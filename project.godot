@@ -65,3 +65,5 @@ interact={
 3d_physics/layer_4="Area"
 3d_physics/layer_5="Interactable"
 3d_physics/layer_6="Safezone"
+3d_physics/layer_7="Door"
+3d_physics/layer_8="DoorFrame"

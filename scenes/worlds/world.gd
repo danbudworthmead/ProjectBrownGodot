@@ -1,6 +1,8 @@
 class_name World extends Node3D
 
+
 var has_reached_goal: bool = false
+
 
 func _on_goal_body_entered(_body: Node3D) -> void:
 	print("Player entered goal")

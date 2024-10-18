@@ -60,7 +60,7 @@ shape = SubResource("CylinderShape3D_4t514")
 
 [node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("2_mo76h")
-blackboard = NodePath("@Node@48830")
+blackboard = NodePath("@Node@17467")
 actor = NodePath("..")
 
 [node name="AlwaysSucceedDecorator" type="Node" parent="BeehaveTree"]
