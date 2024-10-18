@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://l6ote5o5y3st"]
+[gd_scene load_steps=17 format=3 uid="uid://l6ote5o5y3st"]
 
 [ext_resource type="Script" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
 [ext_resource type="Script" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_mo76h"]
@@ -7,7 +7,10 @@
 [ext_resource type="Script" path="res://addons/beehave/nodes/composites/sequence.gd" id="4_xyqnx"]
 [ext_resource type="PackedScene" uid="uid://73lm4afccmr1" path="res://scenes/characters/guard/ai/leaves/can_see_player.tscn" id="5_o3ycr"]
 [ext_resource type="PackedScene" uid="uid://50fu075u6hy" path="res://scenes/characters/guard/ai/leaves/chase_player.tscn" id="6_2r2d0"]
+[ext_resource type="Script" path="res://scenes/characters/guard/ai/leaves/move_to_last_kown_player_location.gd" id="8_h58bw"]
+[ext_resource type="Script" path="res://scenes/characters/guard/ai/leaves/blackboard_has_key_condition.gd" id="8_l3tho"]
 [ext_resource type="Script" path="res://scenes/characters/guard/ai/leaves/follow_patrol_path.gd" id="9_nr55y"]
+[ext_resource type="Script" path="res://scenes/characters/guard/ai/leaves/blackboard_erase_key_action.gd" id="10_yxlcd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puvr3"]
 albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
@@ -56,7 +59,7 @@ shape = SubResource("CylinderShape3D_4t514")
 
 [node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("2_mo76h")
-blackboard = NodePath("@Node@17537")
+blackboard = NodePath("@Node@48830")
 actor = NodePath("..")
 
 [node name="AlwaysSucceedDecorator" type="Node" parent="BeehaveTree"]
@@ -65,12 +68,26 @@ script = ExtResource("3_puc7l")
 [node name="SelectorComposite" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator"]
 script = ExtResource("4_4y8yr")
 
-[node name="ChasePlayer" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite"]
+[node name="ChasePlayerSequence" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite"]
 script = ExtResource("4_xyqnx")
 
-[node name="CanSeePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/ChasePlayer" instance=ExtResource("5_o3ycr")]
+[node name="CanSeePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/ChasePlayerSequence" instance=ExtResource("5_o3ycr")]
 
-[node name="ChasePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/ChasePlayer" instance=ExtResource("6_2r2d0")]
+[node name="ChasePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/ChasePlayerSequence" instance=ExtResource("6_2r2d0")]
+
+[node name="AlertSequence" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite"]
+script = ExtResource("4_xyqnx")
+
+[node name="BlackboardHasCondition" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/AlertSequence"]
+script = ExtResource("8_l3tho")
+key_to_check = "last_known_player_location"
+
+[node name="MoveToLastKownPlayerLocation" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/AlertSequence"]
+script = ExtResource("8_h58bw")
+
+[node name="BlackboardEraseAction" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/AlertSequence"]
+script = ExtResource("10_yxlcd")
+key_to_erase = "last_known_player_location"
 
 [node name="PatrolSequence" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite"]
 script = ExtResource("4_xyqnx")

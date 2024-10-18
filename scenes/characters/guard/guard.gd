@@ -1,4 +1,4 @@
-extends CharacterBody3D
+class_name Player extends CharacterBody3D
 
 
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
@@ -36,8 +36,8 @@ func update_velocity(delta: float) -> void:
 	rotation.x = 0
 	rotation.z = 0
 	
-	var dist = global_position.distance_to(agent.target_position)
-	if dist > 0.5:
+	var dist = agent.distance_to_target()
+	if dist > 0.1:
 		var current_location = global_position
 		var next_location = agent.get_next_path_position()
 		next_location.y = global_position.y
@@ -47,8 +47,9 @@ func update_velocity(delta: float) -> void:
 		velocity = velocity.move_toward(Vector3.ZERO, delta * turn_speed)
 
 
-func chase_player() -> void:
+func chase_player() -> Vector3:
 	set_target_position(player.global_position)
+	return player.global_position
 
 
 func follow_path() -> void:
@@ -66,7 +67,7 @@ func set_target_position(target_position: Vector3) -> float:
 	var new_pos = target_position
 	new_pos.y = global_position.y
 	agent.target_position = new_pos
-	return global_position.distance_squared_to(new_pos)
+	return agent.distance_to_target()
 
 
 func update_can_see_player() -> void:
