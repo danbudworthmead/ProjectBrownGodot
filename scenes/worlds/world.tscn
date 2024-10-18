@@ -1,4 +1,4 @@
-[gd_scene load_steps=234 format=3 uid="uid://cmxw5b0khryow"]
+[gd_scene load_steps=236 format=3 uid="uid://cmxw5b0khryow"]
 
 [ext_resource type="Script" path="res://scenes/worlds/world.gd" id="1_yknjy"]
 [ext_resource type="PackedScene" uid="uid://caikkcx8w556v" path="res://scenes/camera/camera_rig.tscn" id="2_7v435"]
@@ -2243,6 +2243,12 @@ face_vertex_data = {
 "vertex_index": SubResource("Resource_8fy3l")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_xsyym"]
+size = Vector3(6, 3, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w3yfk"]
+size = Vector3(5, 3, 5)
+
 [node name="World" type="Node3D"]
 script = ExtResource("1_yknjy")
 
@@ -2386,6 +2392,31 @@ mesh_vector_data = SubResource("Resource_qijfe")
 
 [node name="Start" parent="." instance=ExtResource("11_3l0nf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="ToiiletSafeZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -12)
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToiiletSafeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+shape = SubResource("BoxShape3D_xsyym")
+
+[node name="OutsideSafeZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OutsideSafeZone"]
+shape = SubResource("BoxShape3D_w3yfk")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="OutsideSafeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -1)
+shape = SubResource("BoxShape3D_w3yfk")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="OutsideSafeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -1)
+shape = SubResource("BoxShape3D_w3yfk")
 
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
 [connection signal="body_entered" from="Start" to="." method="_on_start_body_entered"]

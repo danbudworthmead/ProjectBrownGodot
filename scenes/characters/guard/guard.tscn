@@ -27,7 +27,7 @@ radius = 2.0
 
 [node name="Guard" type="CharacterBody3D"]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 35
 script = ExtResource("1_2mcba")
 speed = 3.0
 turn_speed = 6.0
@@ -45,6 +45,7 @@ shape = SubResource("CapsuleShape3D_32h6g")
 
 [node name="RayToPlayer" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+collision_mask = 33
 
 [node name="VisionArea" type="Area3D" parent="."]
 collision_layer = 4
@@ -84,6 +85,10 @@ key_to_check = "last_known_player_location"
 
 [node name="MoveToLastKownPlayerLocation" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/AlertSequence"]
 script = ExtResource("8_h58bw")
+
+[node name="GiveUpTimer" type="Timer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/AlertSequence/MoveToLastKownPlayerLocation"]
+wait_time = 2.4
+one_shot = true
 
 [node name="BlackboardEraseAction" type="Node" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/AlertSequence"]
 script = ExtResource("10_yxlcd")
