@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://cmxw5b0khryow"]
+
+[ext_resource type="Script" path="res://scenes/worlds/world.gd" id="1_yknjy"]
+[ext_resource type="PackedScene" uid="uid://caikkcx8w556v" path="res://scenes/camera/camera_rig.tscn" id="2_7v435"]
+[ext_resource type="PackedScene" uid="uid://wt46ciq5bb1w" path="res://scenes/characters/player/player.tscn" id="3_58e0q"]
+[ext_resource type="PackedScene" uid="uid://cygsjy6t67dlc" path="res://scenes/areas/area.tscn" id="11_3l0nf"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_3e7ew"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xsyym"]
+size = Vector3(6, 3, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w3yfk"]
+size = Vector3(5, 3, 5)
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_yknjy")
+
+[node name="CameraRig" parent="." instance=ExtResource("2_7v435")]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.82098, 0.261311, 0.50765, -0.570957, 0.37574, 0.729951, -1.70159e-08, -0.889121, 0.457672, 0.20619, 2.3308, -0.375942)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("3_58e0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0113745, 0, -0.0155392)
+SPEED = 5.0
+
+[node name="Environment" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_3e7ew")
+
+[node name="Goal" parent="." instance=ExtResource("11_3l0nf")]
+
+[node name="Start" parent="." instance=ExtResource("11_3l0nf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="ToiiletSafeZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -12)
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToiiletSafeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+shape = SubResource("BoxShape3D_xsyym")
+
+[node name="OutsideSafeZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OutsideSafeZone"]
+shape = SubResource("BoxShape3D_w3yfk")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="OutsideSafeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -1)
+shape = SubResource("BoxShape3D_w3yfk")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="OutsideSafeZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -1)
+shape = SubResource("BoxShape3D_w3yfk")
+
+[connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
+[connection signal="body_entered" from="Start" to="." method="_on_start_body_entered"]
