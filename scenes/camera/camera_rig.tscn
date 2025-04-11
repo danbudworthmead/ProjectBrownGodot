@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://caikkcx8w556v"]
 
-[ext_resource type="Script" path="res://scenes/camera/follow_camera.gd" id="1_064wr"]
+[ext_resource type="Script" uid="uid://n6a647s0faj8" path="res://scenes/camera/follow_camera.gd" id="1_064wr"]
 
 [node name="CameraRig" type="Node3D"]
 script = ExtResource("1_064wr")

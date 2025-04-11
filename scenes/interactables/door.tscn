@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://bdhiyk0urx41u"]
 
-[ext_resource type="Script" path="res://scenes/interactables/door.gd" id="1_u7cqp"]
+[ext_resource type="Script" uid="uid://rqhtsshymm67" path="res://scenes/interactables/door.gd" id="1_u7cqp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7vy1l"]
 

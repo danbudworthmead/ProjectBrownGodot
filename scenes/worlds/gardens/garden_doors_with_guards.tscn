@@ -1,11 +1,11 @@
 [gd_scene load_steps=50 format=3 uid="uid://bov7wbbog2eeq"]
 
 [ext_resource type="PackedScene" uid="uid://cmxw5b0khryow" path="res://scenes/worlds/base_world.tscn" id="1_8q725"]
-[ext_resource type="Script" path="res://addons/cyclops_level_builder/nodes/cyclops_block.gd" id="2_vmpvj"]
-[ext_resource type="Script" path="res://addons/cyclops_level_builder/resources/data_vector_byte.gd" id="3_pa54f"]
-[ext_resource type="Script" path="res://addons/cyclops_level_builder/resources/data_vector_float.gd" id="4_45cl3"]
-[ext_resource type="Script" path="res://addons/cyclops_level_builder/resources/data_vector_int.gd" id="5_otl67"]
-[ext_resource type="Script" path="res://addons/cyclops_level_builder/resources/mesh_vector_data.gd" id="6_53h8w"]
+[ext_resource type="Script" uid="uid://hct8yen8i757" path="res://addons/cyclops_level_builder/nodes/cyclops_block.gd" id="2_vmpvj"]
+[ext_resource type="Script" uid="uid://bbge0ov0msje8" path="res://addons/cyclops_level_builder/resources/data_vector_byte.gd" id="3_pa54f"]
+[ext_resource type="Script" uid="uid://w3fcbgv8tcua" path="res://addons/cyclops_level_builder/resources/data_vector_float.gd" id="4_45cl3"]
+[ext_resource type="Script" uid="uid://djahdv3unnwo0" path="res://addons/cyclops_level_builder/resources/data_vector_int.gd" id="5_otl67"]
+[ext_resource type="Script" uid="uid://sajylbnmvnne" path="res://addons/cyclops_level_builder/resources/mesh_vector_data.gd" id="6_53h8w"]
 [ext_resource type="PackedScene" uid="uid://bdhiyk0urx41u" path="res://scenes/interactables/door.tscn" id="7_m6pfn"]
 [ext_resource type="PackedScene" uid="uid://l6ote5o5y3st" path="res://scenes/characters/guard/guard.tscn" id="8_y6g7s"]
 

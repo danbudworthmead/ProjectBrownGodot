@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cygsjy6t67dlc"]
 
-[ext_resource type="Script" path="res://scenes/areas/area.gd" id="1_b3dtf"]
+[ext_resource type="Script" uid="uid://c5ntavkjpk03k" path="res://scenes/areas/area.gd" id="1_b3dtf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cei03"]
 size = Vector3(3, 1, 3)

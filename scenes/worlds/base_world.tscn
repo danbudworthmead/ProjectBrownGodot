@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://cmxw5b0khryow"]
 
-[ext_resource type="Script" path="res://scenes/worlds/world.gd" id="1_yknjy"]
+[ext_resource type="Script" uid="uid://bxkhn4co2x57" path="res://scenes/worlds/world.gd" id="1_yknjy"]
 [ext_resource type="PackedScene" uid="uid://caikkcx8w556v" path="res://scenes/camera/camera_rig.tscn" id="2_7v435"]
 [ext_resource type="PackedScene" uid="uid://wt46ciq5bb1w" path="res://scenes/characters/player/player.tscn" id="3_58e0q"]
 [ext_resource type="PackedScene" uid="uid://cygsjy6t67dlc" path="res://scenes/areas/area.tscn" id="11_3l0nf"]
