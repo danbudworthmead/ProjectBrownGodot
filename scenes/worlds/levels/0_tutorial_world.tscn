@@ -1816,284 +1816,315 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -7)
 script = ExtResource("2_mpv25")
 mesh_vector_data = SubResource("Resource_mryrm")
 
-[node name="Wall_Door2" type="MeshInstance3D" parent="Environment" index="12"]
+[node name="Outer_Walls" type="Node3D" parent="Environment" index="12"]
+metadata/_edit_lock_ = true
+
+[node name="Wall_Door2" type="MeshInstance3D" parent="Environment/Outer_Walls" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 mesh = SubResource("ArrayMesh_4je53")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Door2" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Door2" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Door2/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Door2/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_5bvop")
 
-[node name="Wall_Straight" type="MeshInstance3D" parent="Environment" index="13"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
-mesh = SubResource("ArrayMesh_gfvir")
-skeleton = NodePath("")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight" index="0"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight/StaticBody3D" index="0"]
-shape = SubResource("ConcavePolygonShape3D_xfyvx")
-
-[node name="Wall_Straight23" type="MeshInstance3D" parent="Environment" index="14"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3)
-mesh = SubResource("ArrayMesh_gfvir")
-skeleton = NodePath("")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight23" index="0"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight23/StaticBody3D" index="0"]
-shape = SubResource("ConcavePolygonShape3D_xfyvx")
-
-[node name="Wall_Straight4" type="MeshInstance3D" parent="Environment" index="15"]
+[node name="Wall_Straight4" type="MeshInstance3D" parent="Environment/Outer_Walls" index="1"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, -5)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight4" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight4" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight4/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight4/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight5" type="MeshInstance3D" parent="Environment" index="16"]
+[node name="Wall_Straight5" type="MeshInstance3D" parent="Environment/Outer_Walls" index="2"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, -7)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight5" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight5" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight5/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight5/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight6" type="MeshInstance3D" parent="Environment" index="17"]
+[node name="Wall_Straight6" type="MeshInstance3D" parent="Environment/Outer_Walls" index="3"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, -9)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight6" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight6" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight6/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight6/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight7" type="MeshInstance3D" parent="Environment" index="18"]
+[node name="Wall_Straight7" type="MeshInstance3D" parent="Environment/Outer_Walls" index="4"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, -11)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight7" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight7" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight7/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight7/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight8" type="MeshInstance3D" parent="Environment" index="19"]
+[node name="Wall_Straight8" type="MeshInstance3D" parent="Environment/Outer_Walls" index="5"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, -13)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight8" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight8" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight8/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight8/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight9" type="MeshInstance3D" parent="Environment" index="20"]
+[node name="Wall_Straight9" type="MeshInstance3D" parent="Environment/Outer_Walls" index="6"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 6, 0, -15)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight9" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight9" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight9/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight9/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight10" type="MeshInstance3D" parent="Environment" index="21"]
+[node name="Wall_Straight10" type="MeshInstance3D" parent="Environment/Outer_Walls" index="7"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 4, 0, -15)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight10" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight10" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight10/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight10/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight11" type="MeshInstance3D" parent="Environment" index="22"]
+[node name="Wall_Straight11" type="MeshInstance3D" parent="Environment/Outer_Walls" index="8"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2, 0, -15)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight11" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight11" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight11/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight11/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight12" type="MeshInstance3D" parent="Environment" index="23"]
+[node name="Wall_Straight12" type="MeshInstance3D" parent="Environment/Outer_Walls" index="9"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -15)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight12" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight12" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight12/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight12/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight13" type="MeshInstance3D" parent="Environment" index="24"]
+[node name="Wall_Straight13" type="MeshInstance3D" parent="Environment/Outer_Walls" index="10"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -2, 0, -15)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight13" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight13" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight13/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight13/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight14" type="MeshInstance3D" parent="Environment" index="25"]
+[node name="Wall_Straight14" type="MeshInstance3D" parent="Environment/Outer_Walls" index="11"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -4, 0, -15)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight14" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight14" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight14/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight14/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight15" type="MeshInstance3D" parent="Environment" index="26"]
+[node name="Wall_Straight15" type="MeshInstance3D" parent="Environment/Outer_Walls" index="12"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -6, 0, -15)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight15" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight15" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight15/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight15/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight16" type="MeshInstance3D" parent="Environment" index="27"]
+[node name="Wall_Straight16" type="MeshInstance3D" parent="Environment/Outer_Walls" index="13"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8, 0, -13)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight16" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight16" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight16/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight16/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight17" type="MeshInstance3D" parent="Environment" index="28"]
+[node name="Wall_Straight17" type="MeshInstance3D" parent="Environment/Outer_Walls" index="14"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8, 0, -11)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight17" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight17" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight17/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight17/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight18" type="MeshInstance3D" parent="Environment" index="29"]
+[node name="Wall_Straight18" type="MeshInstance3D" parent="Environment/Outer_Walls" index="15"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8, 0, -9)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight18" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight18" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight18/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight18/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight19" type="MeshInstance3D" parent="Environment" index="30"]
+[node name="Wall_Straight19" type="MeshInstance3D" parent="Environment/Outer_Walls" index="16"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8, 0, -7)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight19" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight19" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight19/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight19/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Straight20" type="MeshInstance3D" parent="Environment" index="31"]
+[node name="Wall_Straight20" type="MeshInstance3D" parent="Environment/Outer_Walls" index="17"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8, 0, -5)
 mesh = SubResource("ArrayMesh_gfvir")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Straight20" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Straight20" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Straight20/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Straight20/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_xfyvx")
 
-[node name="Wall_Window" type="MeshInstance3D" parent="Environment" index="32"]
+[node name="Wall_Window" type="MeshInstance3D" parent="Environment/Outer_Walls" index="18"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3)
 mesh = SubResource("ArrayMesh_id1os")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Window" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Window" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Window/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Window/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_62o4j")
 
-[node name="Wall_Window4" type="MeshInstance3D" parent="Environment" index="33"]
+[node name="Wall_Window5" type="MeshInstance3D" parent="Environment/Outer_Walls" index="19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3)
+mesh = SubResource("ArrayMesh_id1os")
+skeleton = NodePath("")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Window5" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Window5/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_62o4j")
+
+[node name="Wall_Window6" type="MeshInstance3D" parent="Environment/Outer_Walls" index="20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+mesh = SubResource("ArrayMesh_id1os")
+skeleton = NodePath("")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Window6" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Window6/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_62o4j")
+
+[node name="Wall_Window4" type="MeshInstance3D" parent="Environment/Outer_Walls" index="21"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3)
 mesh = SubResource("ArrayMesh_id1os")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Window4" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Window4" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Window4/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Window4/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_62o4j")
 
-[node name="Wall_Window2" type="MeshInstance3D" parent="Environment" index="34"]
+[node name="Wall_Window2" type="MeshInstance3D" parent="Environment/Outer_Walls" index="22"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3)
 mesh = SubResource("ArrayMesh_id1os")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Window2" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Window2" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Window2/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Window2/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_62o4j")
 
-[node name="Wall_Corner" type="MeshInstance3D" parent="Environment" index="35"]
+[node name="Wall_Corner" type="MeshInstance3D" parent="Environment/Outer_Walls" index="23"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -3)
 mesh = SubResource("ArrayMesh_tnerb")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Corner" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Corner" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Corner/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Corner/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_pewoa")
 
-[node name="Wall_Corner2" type="MeshInstance3D" parent="Environment" index="36"]
+[node name="Wall_Corner2" type="MeshInstance3D" parent="Environment/Outer_Walls" index="24"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, -15)
 mesh = SubResource("ArrayMesh_tnerb")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Corner2" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Corner2" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Corner2/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Corner2/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_pewoa")
 
-[node name="Wall_Corner3" type="MeshInstance3D" parent="Environment" index="37"]
+[node name="Wall_Corner3" type="MeshInstance3D" parent="Environment/Outer_Walls" index="25"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -8, 0, -15)
 mesh = SubResource("ArrayMesh_tnerb")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Corner3" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Corner3" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Corner3/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Corner3/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_pewoa")
 
-[node name="Wall_Corner4" type="MeshInstance3D" parent="Environment" index="38"]
+[node name="Wall_Corner4" type="MeshInstance3D" parent="Environment/Outer_Walls" index="26"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8, 0, -3)
 mesh = SubResource("ArrayMesh_tnerb")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Corner4" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Corner4" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Corner4/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Corner4/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_pewoa")
 
-[node name="Wall_Window3" type="MeshInstance3D" parent="Environment" index="39"]
+[node name="Wall_Window3" type="MeshInstance3D" parent="Environment/Outer_Walls" index="27"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3)
 mesh = SubResource("ArrayMesh_id1os")
 skeleton = NodePath("")
+metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Wall_Window3" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Outer_Walls/Wall_Window3" index="0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall_Window3/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Outer_Walls/Wall_Window3/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_62o4j")
 
 [node name="CollisionShape3D" parent="OutsideSafeZone" index="0"]
@@ -2162,7 +2193,17 @@ transform = Transform3D(1, 0, 0, 0, 0.788437, 0, 0, 0, 1, -4.00676, 1.33005, -2.
 material_override = ExtResource("12_l8utf")
 mesh = SubResource("BoxMesh_vqaog")
 
-[node name="glass4" type="MeshInstance3D" parent="." index="17"]
+[node name="glass5" type="MeshInstance3D" parent="." index="17"]
+transform = Transform3D(1, 0, 0, 0, 0.788437, 0, 0, 0, 1, -2.00676, 1.33005, -2.99617)
+material_override = ExtResource("12_l8utf")
+mesh = SubResource("BoxMesh_vqaog")
+
+[node name="glass6" type="MeshInstance3D" parent="." index="18"]
+transform = Transform3D(1, 0, 0, 0, 0.788437, 0, 0, 0, 1, 1.99324, 1.33005, -2.99617)
+material_override = ExtResource("12_l8utf")
+mesh = SubResource("BoxMesh_vqaog")
+
+[node name="glass4" type="MeshInstance3D" parent="." index="19"]
 transform = Transform3D(1, 0, 0, 0, 0.788437, 0, 0, 0, 1, -6.00676, 1.33005, -2.99617)
 material_override = ExtResource("12_l8utf")
 mesh = SubResource("BoxMesh_vqaog")
