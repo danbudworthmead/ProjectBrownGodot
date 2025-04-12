@@ -16,8 +16,12 @@
 albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4fnfk"]
+radius = 0.3
+height = 1.6
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_32h6g"]
+radius = 0.3
+height = 1.6
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xln5c"]
 points = PackedVector3Array(-1, 0, 0, 1, 0, 0, 1, 2, 0, -1, 2, 0, -4, 0, -5, 4, 0, -5, 4, 2, -5, -4, 2, -5)
@@ -33,12 +37,12 @@ speed = 3.0
 turn_speed = 6.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 material_override = SubResource("StandardMaterial3D_puvr3")
 mesh = SubResource("CapsuleMesh_4fnfk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CapsuleShape3D_32h6g")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
@@ -60,7 +64,7 @@ shape = SubResource("CylinderShape3D_4t514")
 
 [node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("2_mo76h")
-blackboard = NodePath("@Node@17467")
+blackboard = NodePath("@Node@40822")
 actor = NodePath("..")
 
 [node name="AlwaysSucceedDecorator" type="Node" parent="BeehaveTree"]

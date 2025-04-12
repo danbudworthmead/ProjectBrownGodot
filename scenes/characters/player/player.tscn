@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://dxu25eoggl8v7" path="res://scenes/characters/player/player.gd" id="1_w2j0e"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4fnfk"]
+radius = 0.3
+height = 1.6
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_32h6g"]
+radius = 0.3
+height = 1.6
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
@@ -12,11 +16,11 @@ collision_mask = 29
 script = ExtResource("1_w2j0e")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 mesh = SubResource("CapsuleMesh_4fnfk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CapsuleShape3D_32h6g")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
