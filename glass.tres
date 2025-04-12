@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://k1tyiwi2s2ww"]
+
+[ext_resource type="Shader" uid="uid://eemnubpofhjq" path="res://glass.gdshader" id="1_mrxgi"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mrxgi")
+shader_parameter/albedo = Color(0.7, 0.7, 0.8, 0.1)
+shader_parameter/opacity = 0.533
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.02
+shader_parameter/refraction = 0.05
+shader_parameter/thickness = 0.2
+shader_parameter/specular = 0.5
+shader_parameter/use_tint = false
+shader_parameter/tint_color = Color(0, 0.2, 0.4, 1)
+shader_parameter/tint_intensity = 0.5
+shader_parameter/use_custom_texture = false
+shader_parameter/texture_mix = 0.5
+shader_parameter/texture_scale = Vector2(1, 1)
+shader_parameter/texture_offset = Vector2(0, 0)
+shader_parameter/use_lens_distortion = false
+shader_parameter/lens_distortion_amount = 0.2
+shader_parameter/lens_distortion_scale = 1.0
