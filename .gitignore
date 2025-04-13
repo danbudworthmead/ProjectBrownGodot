@@ -12,3 +12,4 @@ export_presets.cfg
 data_*/
 *.blend1
 *.import
+*.mmcr
