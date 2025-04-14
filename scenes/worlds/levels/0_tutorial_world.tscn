@@ -1,4 +1,4 @@
-[gd_scene load_steps=138 format=3 uid="uid://du2vaxtajlk3q"]
+[gd_scene load_steps=144 format=4 uid="uid://du2vaxtajlk3q"]
 
 [ext_resource type="PackedScene" uid="uid://cmxw5b0khryow" path="res://scenes/worlds/base_world.tscn" id="1_ar2xk"]
 [ext_resource type="Script" uid="uid://hct8yen8i757" path="res://addons/cyclops_level_builder/nodes/cyclops_block.gd" id="2_mpv25"]
@@ -10,10 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://l6ote5o5y3st" path="res://scenes/characters/guard/guard.tscn" id="8_56c6f"]
 [ext_resource type="PackedScene" uid="uid://bdhiyk0urx41u" path="res://scenes/interactables/door_01.tscn" id="9_047oa"]
 [ext_resource type="Material" uid="uid://bvpe1wlux666a" path="res://materials/wood_floor/wood_floor.tres" id="9_vqaog"]
+[ext_resource type="Texture2D" uid="uid://b2pb7ym0q328y" path="res://assets_resurrect-64-1x.png" id="11_7d6dr"]
 [ext_resource type="PackedScene" uid="uid://ba5p01noae2kk" path="res://scenes/structures/wall_straight.tscn" id="11_ycn5b"]
 [ext_resource type="PackedScene" uid="uid://d0pqrhxwiuwdf" path="res://scenes/structures/wall_window.tscn" id="12_rcumr"]
 [ext_resource type="PackedScene" uid="uid://u0dbcvuq6soc" path="res://scenes/structures/wall_straight_inner.tscn" id="12_w34wv"]
 [ext_resource type="PackedScene" uid="uid://ehji2pblw5r5" path="res://scenes/structures/wall_corner_inner.tscn" id="13_b126a"]
+[ext_resource type="PackedScene" uid="uid://bu5qq27xskiqp" path="res://assets.glb" id="13_vqaog"]
 [ext_resource type="PackedScene" uid="uid://vparmxlafpm2" path="res://scenes/structures/wall_door.tscn" id="13_vtyfp"]
 [ext_resource type="PackedScene" uid="uid://c25dlhxuys2h7" path="res://scenes/structures/wall_door_inner.tscn" id="14_n58o1"]
 [ext_resource type="PackedScene" uid="uid://cyuntb2038gtf" path="res://scenes/structures/wall_corner.tscn" id="14_w34wv"]
@@ -25,7 +27,7 @@ polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Arr
 
 [sub_resource type="Resource" id="Resource_8awjq"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -49,7 +51,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_lh7jr"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -65,7 +67,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_ax4uj"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -113,7 +115,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_hs3v0"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -156,7 +158,7 @@ face_vertex_data = {
 
 [sub_resource type="Resource" id="Resource_74vmy"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -180,7 +182,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_tribc"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -196,7 +198,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_s60wc"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -244,7 +246,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_ttjn2"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -287,7 +289,7 @@ face_vertex_data = {
 
 [sub_resource type="Resource" id="Resource_tw6fi"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -311,7 +313,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_x8lvp"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -327,7 +329,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_ce67k"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -375,7 +377,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_l3d6y"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -418,7 +420,7 @@ face_vertex_data = {
 
 [sub_resource type="Resource" id="Resource_gq1mw"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -442,7 +444,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_d62u8"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -458,7 +460,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_o48kh"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -506,7 +508,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_u5xqd"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -549,7 +551,7 @@ face_vertex_data = {
 
 [sub_resource type="Resource" id="Resource_wppji"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -573,7 +575,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_21out"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -589,7 +591,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_ltrkg"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -637,7 +639,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_lppj0"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -680,7 +682,7 @@ face_vertex_data = {
 
 [sub_resource type="Resource" id="Resource_c1sq5"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -704,7 +706,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_mjc0y"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 0, 0, 0, 0, 0)
+data = PackedByteArray("AQAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -720,7 +722,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_6imqe"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -768,7 +770,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_4bs7o"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -811,7 +813,7 @@ face_vertex_data = {
 
 [sub_resource type="Resource" id="Resource_laetl"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -835,7 +837,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_4mgd3"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -851,7 +853,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_viemw"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -899,7 +901,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_32egv"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -942,7 +944,7 @@ face_vertex_data = {
 
 [sub_resource type="Resource" id="Resource_0n0or"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -966,7 +968,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_cqlgh"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -982,7 +984,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_6we3r"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -1030,7 +1032,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_kl2wh"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -1073,7 +1075,7 @@ face_vertex_data = {
 
 [sub_resource type="Resource" id="Resource_mklav"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAAAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -1097,7 +1099,7 @@ stride = 1
 
 [sub_resource type="Resource" id="Resource_0nvaj"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 1, 0, 0, 0, 0)
+data = PackedByteArray("AAEAAAAA")
 name = &"selected"
 category = ""
 data_type = 0
@@ -1113,7 +1115,7 @@ stride = 6
 
 [sub_resource type="Resource" id="Resource_1c7l6"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(1, 1, 1, 1, 1, 1)
+data = PackedByteArray("AQEBAQEB")
 name = &"visible"
 category = ""
 data_type = 0
@@ -1161,7 +1163,7 @@ stride = 3
 
 [sub_resource type="Resource" id="Resource_bxk3t"]
 script = ExtResource("3_ykv1e")
-data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+data = PackedByteArray("AAAAAAAAAAA=")
 name = &"selected"
 category = ""
 data_type = 0
@@ -1201,6 +1203,47 @@ face_vertex_data = {
 "normal": SubResource("Resource_5js37"),
 "vertex_index": SubResource("Resource_8fy3l")
 }
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_quyma"]
+resource_name = "Mat"
+cull_mode = 2
+albedo_texture = ExtResource("11_7d6dr")
+texture_filter = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bnbkd"]
+_surfaces = [{
+"aabb": AABB(-0.92759, -0.034932, -0.199326, 0.128185, 2.01742, 0.398653),
+"format": 34359742465,
+"index_count": 66,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYABAAIAAYABQAGAAgACQAEAAcACQAHAAUACQAKAAQABAAKAAgACQAFAAsACwAKAAkABQAIAAsACwAIAAoA"),
+"name": "Mat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("h3Ztv9gUD704HEy+y6VMvzLC/T84HEy+h3ZtvzLC/T84HEy+y6VMv9gUD704HEy+y6VMvzLC/T8AAACAh3Ztv9gUD70AAACAh3ZtvzLC/T8AAACAy6VMv9gUD70AAACAh3ZtvzLC/T84HEw+y6VMv9gUD704HEw+y6VMvzLC/T84HEw+h3Ztv9gUD704HEw+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rxwfq"]
+resource_name = "assets_Cube_016"
+_surfaces = [{
+"aabb": AABB(-0.92759, -0.034932, -0.199326, 0.128185, 2.01742, 0.398653),
+"attribute_data": PackedByteArray("97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+97WjPnZdrz73taM+dl2vPve1oz52Xa8+"),
+"format": 34359742487,
+"index_count": 66,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAFAAcACAAJAAUACgALAAwACgANAAsADgAPABAADgARAA8ADgAQABIADgASABMAFAAVABYAFAAXABUAGAAWABUAGAAVABkAGgAbABwAGgAdABsAGgAeAB0AGgAfAB4AIAAhACIAIAAjACEA"),
+"material": SubResource("StandardMaterial3D_quyma"),
+"name": "Mat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("h3Ztv9gUD704HEy+y6VMvzLC/T84HEy+h3ZtvzLC/T84HEy+y6VMv9gUD704HEy+y6VMv9gUD704HEy+y6VMvzLC/T8AAACAy6VMvzLC/T84HEy+y6VMv9gUD70AAACAy6VMv9gUD704HEw+y6VMvzLC/T84HEw+y6VMv9gUD70AAACAh3ZtvzLC/T8AAACAy6VMvzLC/T8AAACAh3Ztv9gUD70AAACAh3Ztv9gUD70AAACAh3ZtvzLC/T84HEy+h3ZtvzLC/T8AAACAh3Ztv9gUD704HEy+h3ZtvzLC/T84HEw+h3Ztv9gUD704HEw+y6VMv9gUD704HEy+h3Ztv9gUD70AAACAy6VMv9gUD70AAACAh3Ztv9gUD704HEy+y6VMv9gUD704HEw+h3Ztv9gUD704HEw+y6VMvzLC/T8AAACAh3ZtvzLC/T84HEy+y6VMvzLC/T84HEy+h3ZtvzLC/T8AAACAh3ZtvzLC/T84HEw+y6VMvzLC/T84HEw+h3Ztv9gUD704HEw+y6VMvzLC/T84HEw+y6VMv9gUD704HEw+h3ZtvzLC/T84HEw+/////////7//////////v/////////+//////////7////9/////v////3////+/////f////7////9/////v////3////+/////f////7//f/9/////P/9//3////8//3//f////z//f/9/////PwAA/3////+/AAD/f////78AAP9/////vwAA/3////+/AAD/f////78AAP9/////v/9/AAD///+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7//fwAA////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9//3////8//3//f////z//f/9/////P/9//3////8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_bnbkd")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_raef6"]
+data = PackedVector3Array(-0.92759, -0.034932, -0.199326, -0.799405, 1.98249, -0.199326, -0.92759, 1.98249, -0.199326, -0.92759, -0.034932, -0.199326, -0.799405, -0.034932, -0.199326, -0.799405, 1.98249, -0.199326, -0.799405, -0.034932, -0.199326, -0.799405, 1.98249, 0, -0.799405, 1.98249, -0.199326, -0.799405, -0.034932, -0.199326, -0.799405, -0.034932, 0, -0.799405, 1.98249, 0, -0.799405, -0.034932, 0, -0.92759, 1.98249, 0, -0.799405, 1.98249, 0, -0.799405, -0.034932, 0, -0.92759, -0.034932, 0, -0.92759, 1.98249, 0, -0.92759, -0.034932, 0, -0.92759, 1.98249, -0.199326, -0.92759, 1.98249, 0, -0.92759, -0.034932, 0, -0.92759, -0.034932, -0.199326, -0.92759, 1.98249, -0.199326, -0.799405, -0.034932, -0.199326, -0.92759, -0.034932, 0, -0.799405, -0.034932, 0, -0.799405, -0.034932, -0.199326, -0.92759, -0.034932, -0.199326, -0.92759, -0.034932, 0, -0.799405, 1.98249, 0, -0.92759, 1.98249, -0.199326, -0.799405, 1.98249, -0.199326, -0.799405, 1.98249, 0, -0.92759, 1.98249, 0, -0.92759, 1.98249, -0.199326, -0.92759, -0.034932, 0.199326, -0.799405, 1.98249, 0.199326, -0.799405, -0.034932, 0.199326, -0.92759, -0.034932, 0.199326, -0.92759, 1.98249, 0.199326, -0.799405, 1.98249, 0.199326, -0.799405, -0.034932, 0.199326, -0.799405, 1.98249, 0, -0.799405, -0.034932, 0, -0.799405, -0.034932, 0.199326, -0.799405, 1.98249, 0.199326, -0.799405, 1.98249, 0, -0.92759, -0.034932, 0, -0.92759, 1.98249, 0.199326, -0.92759, -0.034932, 0.199326, -0.92759, -0.034932, 0, -0.92759, 1.98249, 0, -0.92759, 1.98249, 0.199326, -0.799405, -0.034932, 0.199326, -0.92759, -0.034932, 0, -0.92759, -0.034932, 0.199326, -0.799405, -0.034932, 0.199326, -0.799405, -0.034932, 0, -0.92759, -0.034932, 0, -0.799405, 1.98249, 0, -0.92759, 1.98249, 0.199326, -0.92759, 1.98249, 0, -0.799405, 1.98249, 0, -0.799405, 1.98249, 0.199326, -0.92759, 1.98249, 0.199326)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ycn5b"]
 size = Vector2(16, 12)
@@ -1401,6 +1444,26 @@ metadata/_edit_lock_ = true
 [node name="Door3" parent="Environment/Inner_Walls" index="5" instance=ExtResource("15_b126a")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 3, 0, -12.5)
 
+[node name="Wall_Outer_To_Inner" type="MeshInstance3D" parent="Environment/Inner_Walls" index="6"]
+transform = Transform3D(-1, 0, -4.37114e-08, 0, 1, 0, 4.37114e-08, 0, -1, 7, 0, -10)
+mesh = SubResource("ArrayMesh_rxwfq")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Inner_Walls/Wall_Outer_To_Inner" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Inner_Walls/Wall_Outer_To_Inner/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_raef6")
+
+[node name="Wall_Outer_To_Inner2" type="MeshInstance3D" parent="Environment/Inner_Walls" index="7"]
+transform = Transform3D(8.74228e-08, 0, -1, 0, 1, 0, 1, 0, 8.74228e-08, 3, 0, -14)
+mesh = SubResource("ArrayMesh_rxwfq")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Inner_Walls/Wall_Outer_To_Inner2" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Inner_Walls/Wall_Outer_To_Inner2/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_raef6")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" index="11"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -9)
 material_override = ExtResource("9_vqaog")
@@ -1450,3 +1513,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35709, -9.53674e-07, -3.99
 
 [node name="Door" parent="." index="11" instance=ExtResource("9_047oa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.521802, 0, -3.01911)
+
+[node name="assets" parent="." index="12" instance=ExtResource("13_vqaog")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+
+[editable path="assets"]
