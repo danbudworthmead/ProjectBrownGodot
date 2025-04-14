@@ -1,21 +1,11 @@
-[gd_scene load_steps=13 format=4 uid="uid://bdhiyk0urx41u"]
+[gd_scene load_steps=5 format=4 uid="uid://bvwkwkdxwfs4c"]
 
-[ext_resource type="Script" uid="uid://rqhtsshymm67" path="res://scenes/interactables/door.gd" id="1_u7cqp"]
-[ext_resource type="Texture2D" uid="uid://b2pb7ym0q328y" path="res://assets_resurrect-64-1x.png" id="2_fnoyy"]
-[ext_resource type="Material" uid="uid://k1tyiwi2s2ww" path="res://glass.tres" id="3_xetrc"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7vy1l"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_12kjy"]
-size = Vector3(0.907788, 1.63306, 0.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_5ypur"]
-size = Vector3(2.5, 2, 1)
+[ext_resource type="Texture2D" uid="uid://b2pb7ym0q328y" path="res://assets_resurrect-64-1x.png" id="1_nphjw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_quyma"]
 resource_name = "Mat"
 cull_mode = 2
-albedo_texture = ExtResource("2_fnoyy")
+albedo_texture = ExtResource("1_nphjw")
 texture_filter = 2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_pewoa"]
@@ -50,74 +40,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_pewoa")
 
-[sub_resource type="BoxMesh" id="BoxMesh_nmwkn"]
-size = Vector3(0.73, 1.195, 0.05)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_fcd34"]
-size = Vector3(0.1, 2, 0.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_kb7p0"]
-size = Vector3(0.1, 2, 0.2)
-
-[node name="Door" type="Node3D" node_paths=PackedStringArray("hinge", "physics_door", "door_area")]
-script = ExtResource("1_u7cqp")
-hinge = NodePath("HingeJoint3D")
-physics_door = NodePath("PhysicsDoor")
-door_area = NodePath("PhysicsDoor/DoorArea")
-door_weight = 50.0
-
-[node name="PhysicsDoor" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
-collision_layer = 64
-collision_mask = 6
-physics_material_override = SubResource("PhysicsMaterial_7vy1l")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39867, 0.826538, 0)
-shape = SubResource("BoxShape3D_12kjy")
-
-[node name="DoorArea" type="Area3D" parent="PhysicsDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1, 0)
-collision_layer = 0
-collision_mask = 6
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsDoor/DoorArea"]
-shape = SubResource("BoxShape3D_5ypur")
-
-[node name="Door_02" type="MeshInstance3D" parent="PhysicsDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+[node name="Door_02" type="MeshInstance3D"]
 mesh = SubResource("ArrayMesh_qts55")
 skeleton = NodePath("")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PhysicsDoor/Door_02"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.907619, 0)
-material_override = ExtResource("3_xetrc")
-mesh = SubResource("BoxMesh_nmwkn")
-
-[node name="DoorFrame" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, 0)
-visible = false
-collision_layer = 128
-collision_mask = 6
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorFrame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_fcd34")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorFrame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_kb7p0")
-skeleton = NodePath("../..")
-
-[node name="HingeJoint3D" type="HingeJoint3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.1, 1, 0)
-node_a = NodePath("../PhysicsDoor")
-node_b = NodePath("../DoorFrame")
-params/bias = 0.99
-angular_limit/enable = true
-angular_limit/upper = 1.39626
-angular_limit/lower = -1.39626
-motor/enable = true
-motor/target_velocity = 0.0
-
-[connection signal="body_exited" from="PhysicsDoor/DoorArea" to="." method="_on_door_area_body_exited"]

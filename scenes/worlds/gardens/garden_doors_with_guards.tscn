@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://w3fcbgv8tcua" path="res://addons/cyclops_level_builder/resources/data_vector_float.gd" id="4_45cl3"]
 [ext_resource type="Script" uid="uid://djahdv3unnwo0" path="res://addons/cyclops_level_builder/resources/data_vector_int.gd" id="5_otl67"]
 [ext_resource type="Script" uid="uid://sajylbnmvnne" path="res://addons/cyclops_level_builder/resources/mesh_vector_data.gd" id="6_53h8w"]
-[ext_resource type="PackedScene" uid="uid://bdhiyk0urx41u" path="res://scenes/interactables/door.tscn" id="7_m6pfn"]
+[ext_resource type="PackedScene" uid="uid://bdhiyk0urx41u" path="res://scenes/interactables/door_01.tscn" id="7_m6pfn"]
 [ext_resource type="PackedScene" uid="uid://l6ote5o5y3st" path="res://scenes/characters/guard/guard.tscn" id="8_y6g7s"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_126f6"]

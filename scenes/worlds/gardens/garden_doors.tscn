@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://djahdv3unnwo0" path="res://addons/cyclops_level_builder/resources/data_vector_int.gd" id="4_ayyb6"]
 [ext_resource type="Script" uid="uid://w3fcbgv8tcua" path="res://addons/cyclops_level_builder/resources/data_vector_float.gd" id="5_yux2l"]
 [ext_resource type="Script" uid="uid://sajylbnmvnne" path="res://addons/cyclops_level_builder/resources/mesh_vector_data.gd" id="6_7x010"]
-[ext_resource type="PackedScene" uid="uid://bdhiyk0urx41u" path="res://scenes/interactables/door.tscn" id="7_rcn08"]
+[ext_resource type="PackedScene" uid="uid://bdhiyk0urx41u" path="res://scenes/interactables/door_01.tscn" id="7_rcn08"]
 
 [sub_resource type="Resource" id="Resource_mtowf"]
 script = ExtResource("3_mkosx")
