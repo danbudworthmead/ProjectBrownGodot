@@ -1,4 +1,4 @@
-[gd_scene load_steps=144 format=4 uid="uid://du2vaxtajlk3q"]
+[gd_scene load_steps=132 format=4 uid="uid://du2vaxtajlk3q"]
 
 [ext_resource type="PackedScene" uid="uid://cmxw5b0khryow" path="res://scenes/worlds/base_world.tscn" id="1_ar2xk"]
 [ext_resource type="Script" uid="uid://hct8yen8i757" path="res://addons/cyclops_level_builder/nodes/cyclops_block.gd" id="2_mpv25"]
@@ -20,10 +20,11 @@
 [ext_resource type="PackedScene" uid="uid://c25dlhxuys2h7" path="res://scenes/structures/wall_door_inner.tscn" id="14_n58o1"]
 [ext_resource type="PackedScene" uid="uid://cyuntb2038gtf" path="res://scenes/structures/wall_corner.tscn" id="14_w34wv"]
 [ext_resource type="PackedScene" uid="uid://bc0mn4g5dycu1" path="res://scenes/interactables/door_02.tscn" id="15_b126a"]
+[ext_resource type="PackedScene" uid="uid://dwv0q373aj36x" path="res://scenes/furniture/table_01.tscn" id="18_0c6pu"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_70djn"]
-vertices = PackedVector3Array(8.5, 0.5, -15.75, 8.75, 0.5, -3.5, 9.5, 0.5, -3.5, 9.5, 0.5, -16.25, -9.25, 0.5, -16.25, -8.5, 0.5, -15.75, -9.25, 0.5, -2.5, -8.75, 0.5, -2.5, 1.5, 0.5, -7.25, 2.25, 0.5, -7.5, 2.25, 0.5, -9.5, -3.5, 0.5, -3.75, -3.5, 0.5, -5.25, -5.5, 0.5, -5.5, -7.25, 0.5, -3.75, -2.75, 0.5, -8.25, -4.25, 0.5, -8.25, -5.25, 0.5, -7.5, -1.25, 0.5, -7.25, -7.25, 0.5, -8.25, -5.75, 0.5, -8.25, -5.25, 0.5, -8.75, -4.5, 0.5, -14.25, -5.25, 0.5, -10.25, -2.25, 0.5, -8.75, 2.25, 0.5, -14.25, -2.25, 0.5, -14.25, -7.25, 0.5, -14.25, -7.25, 0.5, -10.5, 3.75, 0.5, -14.25, 3.75, 0.5, -10.75, 7.25, 0.5, -10.75, 7.25, 0.5, -14.25, -1.75, 0.5, -5.25, -1.25, 0.5, -5.75, 1.75, 0.5, -5.25, 7.25, 0.5, -3.75, 5.75, 0.5, -5.75, 5.25, 0.5, -5.25, 5.5, 0.5, -7.5, 7.25, 0.5, -9.25, 8.5, 0.5, -2.25, 9.5, 0.5, 2.5, -9.25, 0.5, 2.5)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 0), PackedInt32Array(0, 4, 3), PackedInt32Array(7, 6, 5), PackedInt32Array(5, 6, 4), PackedInt32Array(10, 9, 8), PackedInt32Array(12, 11, 13), PackedInt32Array(13, 11, 14), PackedInt32Array(16, 15, 17), PackedInt32Array(17, 15, 18), PackedInt32Array(20, 17, 19), PackedInt32Array(19, 17, 13), PackedInt32Array(19, 13, 14), PackedInt32Array(20, 21, 17), PackedInt32Array(17, 21, 16), PackedInt32Array(21, 23, 16), PackedInt32Array(16, 23, 22), PackedInt32Array(18, 15, 24), PackedInt32Array(18, 24, 8), PackedInt32Array(8, 24, 10), PackedInt32Array(10, 24, 25), PackedInt32Array(25, 24, 26), PackedInt32Array(28, 27, 23), PackedInt32Array(23, 27, 22), PackedInt32Array(32, 31, 29), PackedInt32Array(29, 31, 30), PackedInt32Array(11, 12, 33), PackedInt32Array(18, 8, 34), PackedInt32Array(34, 8, 35), PackedInt32Array(38, 37, 36), PackedInt32Array(33, 34, 35), PackedInt32Array(9, 10, 39), PackedInt32Array(39, 10, 40), PackedInt32Array(38, 36, 35), PackedInt32Array(35, 36, 11), PackedInt32Array(39, 40, 37), PackedInt32Array(37, 40, 36), PackedInt32Array(11, 33, 35), PackedInt32Array(1, 2, 41), PackedInt32Array(41, 2, 42), PackedInt32Array(6, 7, 43), PackedInt32Array(43, 7, 41), PackedInt32Array(43, 41, 42)]
+vertices = PackedVector3Array(8.5, 0.5, -15.75, 8.75, 0.5, -3.5, 9.5, 0.5, -3.5, 9.5, 0.5, -16.25, -9.25, 0.5, -16.25, -8.5, 0.5, -15.75, -9.25, 0.5, -2.5, -8.75, 0.5, -2.5, -4, 0.5, -7.5, -4, 0.5, -8.25, -4.5, 0.5, -8.5, -5.25, 0.5, -8.75, -5.75, 0.5, -8.25, -5.5, 0.5, -7.25, -4.5, 0.5, -14.25, -5.25, 0.5, -10.25, 1, 0.5, -7.25, -1.25, 0.5, -7.25, -1.25, 0.5, -5.75, 1.25, 0.5, -5.25, -7.25, 0.5, -8.25, -7.25, 0.5, -3.75, -5.25, 0.5, -5.25, 4.25, 0.5, -9.25, 4, 0.5, -7.5, 6.25, 0.5, -7.25, 7.25, 0.5, -9.25, -1.75, 0.5, -5.25, 7.25, 0.5, -3.75, 6.25, 0.5, -5.75, 5.75, 0.5, -5.25, -7.25, 0.5, -14.25, -7.25, 0.5, -10.5, -2.75, 0.5, -8.25, -2.25, 0.5, -8.75, 2.25, 0.5, -9.5, 2.25, 0.5, -14.25, -2.25, 0.5, -14.25, 3.75, 0.5, -14.25, 3.75, 0.5, -10.75, 7.25, 0.5, -10.75, 7.25, 0.5, -14.25, 8.5, 0.5, -2.25, 9.5, 0.5, 2.5, -9.25, 0.5, 2.5)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 0), PackedInt32Array(0, 4, 3), PackedInt32Array(7, 6, 5), PackedInt32Array(5, 6, 4), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(11, 8, 12), PackedInt32Array(12, 8, 13), PackedInt32Array(11, 15, 10), PackedInt32Array(10, 15, 14), PackedInt32Array(17, 16, 18), PackedInt32Array(18, 16, 19), PackedInt32Array(12, 13, 20), PackedInt32Array(20, 13, 22), PackedInt32Array(20, 22, 21), PackedInt32Array(24, 23, 25), PackedInt32Array(25, 23, 26), PackedInt32Array(21, 22, 27), PackedInt32Array(27, 18, 19), PackedInt32Array(29, 25, 28), PackedInt32Array(28, 25, 26), PackedInt32Array(19, 30, 28), PackedInt32Array(30, 29, 28), PackedInt32Array(32, 31, 15), PackedInt32Array(15, 31, 14), PackedInt32Array(27, 19, 21), PackedInt32Array(21, 19, 28), PackedInt32Array(9, 33, 8), PackedInt32Array(8, 33, 17), PackedInt32Array(17, 34, 16), PackedInt32Array(16, 34, 35), PackedInt32Array(35, 34, 36), PackedInt32Array(36, 34, 37), PackedInt32Array(17, 33, 34), PackedInt32Array(23, 24, 35), PackedInt32Array(35, 24, 16), PackedInt32Array(41, 40, 38), PackedInt32Array(38, 40, 39), PackedInt32Array(1, 2, 42), PackedInt32Array(42, 2, 43), PackedInt32Array(6, 7, 44), PackedInt32Array(44, 7, 42), PackedInt32Array(44, 42, 43)]
 
 [sub_resource type="Resource" id="Resource_8awjq"]
 script = ExtResource("3_ykv1e")
@@ -680,137 +681,6 @@ face_vertex_data = {
 "vertex_index": SubResource("Resource_7vi2q")
 }
 
-[sub_resource type="Resource" id="Resource_c1sq5"]
-script = ExtResource("3_ykv1e")
-data = PackedByteArray("AAAAAAAAAAAAAAAA")
-name = &"selected"
-category = ""
-data_type = 0
-stride = 1
-
-[sub_resource type="Resource" id="Resource_wtloq"]
-script = ExtResource("4_c2iy4")
-data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
-name = &"color"
-category = ""
-data_type = 4
-stride = 4
-
-[sub_resource type="Resource" id="Resource_hbws6"]
-script = ExtResource("5_luxrj")
-data = PackedInt32Array(-1, -1, -1, -1, -1, -1)
-name = &"material_index"
-category = ""
-data_type = 1
-stride = 1
-
-[sub_resource type="Resource" id="Resource_mjc0y"]
-script = ExtResource("3_ykv1e")
-data = PackedByteArray("AQAAAAAA")
-name = &"selected"
-category = ""
-data_type = 0
-stride = 1
-
-[sub_resource type="Resource" id="Resource_066ax"]
-script = ExtResource("4_c2iy4")
-data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
-name = &"uv_transform"
-category = ""
-data_type = 8
-stride = 6
-
-[sub_resource type="Resource" id="Resource_6imqe"]
-script = ExtResource("3_ykv1e")
-data = PackedByteArray("AQEBAQEB")
-name = &"visible"
-category = ""
-data_type = 0
-stride = 1
-
-[sub_resource type="Resource" id="Resource_ntpii"]
-script = ExtResource("4_c2iy4")
-data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
-name = &"color"
-category = ""
-data_type = 4
-stride = 4
-
-[sub_resource type="Resource" id="Resource_qd275"]
-script = ExtResource("5_luxrj")
-data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
-name = &"face_index"
-category = ""
-data_type = 1
-stride = 1
-
-[sub_resource type="Resource" id="Resource_svv0r"]
-script = ExtResource("4_c2iy4")
-data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
-name = &"normal"
-category = ""
-data_type = 6
-stride = 3
-
-[sub_resource type="Resource" id="Resource_yipbd"]
-script = ExtResource("5_luxrj")
-data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
-name = &"vertex_index"
-category = ""
-data_type = 1
-stride = 1
-
-[sub_resource type="Resource" id="Resource_axrnj"]
-script = ExtResource("4_c2iy4")
-data = PackedFloat32Array(-1, 1, 0, -1, 1, 1, -1, 0, 1, -1, 0, 0, 2, 1, 0, 2, 1, 1, 2, 0, 1, 2, 0, 0)
-name = &"position"
-category = ""
-data_type = 6
-stride = 3
-
-[sub_resource type="Resource" id="Resource_4bs7o"]
-script = ExtResource("3_ykv1e")
-data = PackedByteArray("AAAAAAAAAAA=")
-name = &"selected"
-category = ""
-data_type = 0
-stride = 1
-
-[sub_resource type="Resource" id="Resource_ig2en"]
-script = ExtResource("6_ip2bu")
-num_vertices = 8
-num_edges = 12
-num_faces = 6
-num_face_vertices = 24
-active_vertex = -1
-active_edge = -1
-active_face = 0
-active_face_vertex = -1
-edge_vertex_indices = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 0, 7, 6, 6, 5, 5, 4, 4, 7, 0, 4, 5, 1, 6, 2, 7, 3)
-edge_face_indices = PackedInt32Array(0, 2, 0, 3, 0, 4, 0, 5, 1, 4, 1, 3, 1, 2, 1, 5, 2, 5, 2, 3, 3, 4, 4, 5)
-face_vertex_count = PackedInt32Array(4, 4, 4, 4, 4, 4)
-face_vertex_indices = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
-vertex_data = {
-"position": SubResource("Resource_axrnj"),
-"selected": SubResource("Resource_4bs7o")
-}
-edge_data = {
-"selected": SubResource("Resource_c1sq5")
-}
-face_data = {
-"color": SubResource("Resource_wtloq"),
-"material_index": SubResource("Resource_hbws6"),
-"selected": SubResource("Resource_mjc0y"),
-"uv_transform": SubResource("Resource_066ax"),
-"visible": SubResource("Resource_6imqe")
-}
-face_vertex_data = {
-"color": SubResource("Resource_ntpii"),
-"face_index": SubResource("Resource_qd275"),
-"normal": SubResource("Resource_svv0r"),
-"vertex_index": SubResource("Resource_yipbd")
-}
-
 [sub_resource type="Resource" id="Resource_laetl"]
 script = ExtResource("3_ykv1e")
 data = PackedByteArray("AAAAAAAAAAAAAAAA")
@@ -1279,27 +1149,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -17)
 script = ExtResource("2_mpv25")
 mesh_vector_data = SubResource("Resource_3m3fs")
 
-[node name="Block_10" type="Node3D" parent="Environment" index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -7)
-script = ExtResource("2_mpv25")
-mesh_vector_data = SubResource("Resource_ig2en")
-
-[node name="Block_11" type="Node3D" parent="Environment" index="6"]
+[node name="Block_11" type="Node3D" parent="Environment" index="5"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -14)
 script = ExtResource("2_mpv25")
 mesh_vector_data = SubResource("Resource_nttpb")
 
-[node name="Block_12" type="Node3D" parent="Environment" index="7"]
+[node name="Block_12" type="Node3D" parent="Environment" index="6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -10)
 script = ExtResource("2_mpv25")
 mesh_vector_data = SubResource("Resource_omdig")
 
-[node name="Block_13" type="Node3D" parent="Environment" index="8"]
+[node name="Block_13" type="Node3D" parent="Environment" index="7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -7)
 script = ExtResource("2_mpv25")
 mesh_vector_data = SubResource("Resource_mryrm")
 
-[node name="Outer_Walls" type="Node3D" parent="Environment" index="9"]
+[node name="Outer_Walls" type="Node3D" parent="Environment" index="8"]
 metadata/_edit_lock_ = true
 
 [node name="Wall_Straight" parent="Environment/Outer_Walls" index="0" instance=ExtResource("11_ycn5b")]
@@ -1418,7 +1283,7 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -8, 0, -5)
 metadata/_edit_lock_ = true
 
-[node name="Inner_Walls" type="Node3D" parent="Environment" index="10"]
+[node name="Inner_Walls" type="Node3D" parent="Environment" index="9"]
 metadata/_edit_lock_ = true
 
 [node name="Wall_Straight_Inner" parent="Environment/Inner_Walls" index="0" instance=ExtResource("12_w34wv")]
@@ -1464,10 +1329,24 @@ skeleton = NodePath("")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Inner_Walls/Wall_Outer_To_Inner2/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_raef6")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" index="11"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" index="10"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -9)
 material_override = ExtResource("9_vqaog")
 mesh = SubResource("PlaneMesh_ycn5b")
+
+[node name="Furniture" type="Node3D" parent="Environment" index="11"]
+
+[node name="Table_02" parent="Environment/Furniture" index="0" instance=ExtResource("18_0c6pu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -6.5)
+
+[node name="Table_03" parent="Environment/Furniture" index="1" instance=ExtResource("18_0c6pu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -6.5)
+
+[node name="Table_04" parent="Environment/Furniture" index="2" instance=ExtResource("18_0c6pu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6.5)
+
+[node name="Table_05" parent="Environment/Furniture" index="3" instance=ExtResource("18_0c6pu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6.5)
 
 [node name="CollisionShape3D" parent="OutsideSafeZone" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
@@ -1515,6 +1394,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35709, -9.53674e-07, -3.99
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.521802, 0, -3.01911)
 
 [node name="assets" parent="." index="12" instance=ExtResource("13_vqaog")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 4)
 
 [editable path="assets"]
