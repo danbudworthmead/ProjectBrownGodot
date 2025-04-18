@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://df4kjak5xtyg4"]
+
+[ext_resource type="Texture2D" uid="uid://bdvw8x5pkd5ex" path="res://materials/bathroom_floor/bathroom_floor_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cxwwfgxhxpn5q" path="res://materials/bathroom_floor/bathroom_floor_normal.png" id="3"]
+
+[resource]
+albedo_texture = ExtResource("1")
+roughness = 0.05
+normal_enabled = true
+normal_texture = ExtResource("3")
+uv1_scale = Vector3(2, 2, 2)
