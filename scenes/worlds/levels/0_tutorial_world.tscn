@@ -1260,25 +1260,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.0377)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95121, -9.53674e-07, 0.714705)
 
 [node name="Marker3D2" type="Marker3D" parent="Paths2/Path1" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8003, -9.53674e-07, 4.01271)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.89439, -1.43051e-06, 4.95077)
 
 [node name="Marker3D3" type="Marker3D" parent="Paths2/Path1" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.07027, -9.53674e-07, 4.10356)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.46504, -9.53674e-07, 4.71087)
 
 [node name="Marker3D4" type="Marker3D" parent="Paths2/Path1" index="3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9554, -9.53674e-07, 0.959576)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.24142, -9.53674e-07, 0.0766468)
 
 [node name="Marker3D5" type="Marker3D" parent="Paths2/Path1" index="4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.253582, -9.53674e-07, 0.899343)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0733068, -9.53674e-07, 1.79605)
 
 [node name="Marker3D6" type="Marker3D" parent="Paths2/Path1" index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.348139, -9.53674e-07, -4.02587)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.484629, -9.53674e-07, -3.14637)
 
 [node name="Marker3D7" type="Marker3D" parent="Paths2/Path1" index="6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.234442, -9.53674e-07, 0.790737)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.269386, -9.53674e-07, -0.457911)
 
 [node name="Marker3D8" type="Marker3D" parent="Paths2/Path1" index="7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.38235, -9.53674e-07, 0.764947)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.29658, -9.53674e-07, 0.705035)
 
 [node name="Marker3D9" type="Marker3D" parent="Paths2/Path1" index="8"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35709, -9.53674e-07, -3.99126)
