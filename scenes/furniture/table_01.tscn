@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=4 uid="uid://dwv0q373aj36x"]
+[gd_scene load_steps=7 format=4 uid="uid://dwv0q373aj36x"]
 
 [ext_resource type="Texture2D" uid="uid://b2pb7ym0q328y" path="res://assets_resurrect-64-1x.png" id="1_iyi8g"]
+[ext_resource type="PackedScene" uid="uid://ghw6rmfhgjbk" path="res://scenes/furniture/chair_01.tscn" id="2_u7hyi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_quyma"]
 resource_name = "Mat"
@@ -55,3 +56,9 @@ skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Table_01/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_u7hyi")
+
+[node name="Chair01" parent="." instance=ExtResource("2_u7hyi")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 4.37114e-08, 0, -1)
+
+[node name="Chair02" parent="." instance=ExtResource("2_u7hyi")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.37114e-08, 0, 1)
