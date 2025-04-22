@@ -1,4 +1,4 @@
-[gd_scene load_steps=96 format=4 uid="uid://du2vaxtajlk3q"]
+[gd_scene load_steps=97 format=4 uid="uid://du2vaxtajlk3q"]
 
 [ext_resource type="PackedScene" uid="uid://cmxw5b0khryow" path="res://scenes/worlds/base_world.tscn" id="1_ar2xk"]
 [ext_resource type="Script" uid="uid://hct8yen8i757" path="res://addons/cyclops_level_builder/nodes/cyclops_block.gd" id="2_mpv25"]
@@ -12,6 +12,7 @@
 [ext_resource type="Material" uid="uid://bvpe1wlux666a" path="res://materials/wood_floor/wood_floor.tres" id="9_vqaog"]
 [ext_resource type="Texture2D" uid="uid://b2pb7ym0q328y" path="res://assets_resurrect-64-1x.png" id="11_7d6dr"]
 [ext_resource type="PackedScene" uid="uid://ba5p01noae2kk" path="res://scenes/structures/wall_straight.tscn" id="11_ycn5b"]
+[ext_resource type="PackedScene" uid="uid://bks7dqtalexas" path="res://scenes/structures/wall_straight_inner_window.tscn" id="12_708aj"]
 [ext_resource type="PackedScene" uid="uid://d0pqrhxwiuwdf" path="res://scenes/structures/wall_window.tscn" id="12_rcumr"]
 [ext_resource type="PackedScene" uid="uid://u0dbcvuq6soc" path="res://scenes/structures/wall_straight_inner.tscn" id="12_w34wv"]
 [ext_resource type="PackedScene" uid="uid://ehji2pblw5r5" path="res://scenes/structures/wall_corner_inner.tscn" id="13_b126a"]
@@ -885,29 +886,29 @@ metadata/_edit_lock_ = true
 [node name="Inner_Walls" type="Node3D" parent="Environment" index="6"]
 metadata/_edit_lock_ = true
 
-[node name="Wall_Straight_Inner_Half_01" parent="Environment/Inner_Walls" index="0" instance=ExtResource("23_708aj")]
+[node name="Wall_Straight_Inner_Window" parent="Environment/Inner_Walls" index="0" instance=ExtResource("12_708aj")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 0, -12)
+
+[node name="Wall_Straight_Inner_Half_01" parent="Environment/Inner_Walls" index="1" instance=ExtResource("23_708aj")]
 transform = Transform3D(-1, 0, -3.89414e-07, 0, 1, 0, 3.89414e-07, 0, -1, -8, 0, -10)
 
-[node name="Wall_Straight_Inner" parent="Environment/Inner_Walls" index="1" instance=ExtResource("12_w34wv")]
+[node name="Wall_Straight_Inner" parent="Environment/Inner_Walls" index="2" instance=ExtResource("12_w34wv")]
 transform = Transform3D(-1, 0, -4.37114e-08, 0, 1, 0, 4.37114e-08, 0, -1, 7, 0, -10)
 
-[node name="Wall_Straight_Inner2" parent="Environment/Inner_Walls" index="2" instance=ExtResource("12_w34wv")]
+[node name="Wall_Straight_Inner2" parent="Environment/Inner_Walls" index="3" instance=ExtResource("12_w34wv")]
 transform = Transform3D(-1, 0, -4.37114e-08, 0, 1, 0, 4.37114e-08, 0, -1, 5, 0, -10)
 
-[node name="Wall_Straight_Inner3" parent="Environment/Inner_Walls" index="3" instance=ExtResource("12_w34wv")]
+[node name="Wall_Straight_Inner3" parent="Environment/Inner_Walls" index="4" instance=ExtResource("12_w34wv")]
 transform = Transform3D(8.74228e-08, 0, -1, 0, 1, 0, 1, 0, 8.74228e-08, 3, 0, -14)
 
-[node name="Wall_Corner_Inner" parent="Environment/Inner_Walls" index="4" instance=ExtResource("13_b126a")]
+[node name="Wall_Corner_Inner" parent="Environment/Inner_Walls" index="5" instance=ExtResource("13_b126a")]
 transform = Transform3D(-1, 0, -4.37114e-08, 0, 1, 0, 4.37114e-08, 0, -1, 3, 0, -10)
 
-[node name="Wall_Door_Inner" parent="Environment/Inner_Walls" index="5" instance=ExtResource("14_n58o1")]
+[node name="Wall_Door_Inner" parent="Environment/Inner_Walls" index="6" instance=ExtResource("14_n58o1")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3, 0, -12)
 
-[node name="Wall_Straight_Inner4" parent="Environment/Inner_Walls" index="6" instance=ExtResource("12_w34wv")]
+[node name="Wall_Straight_Inner4" parent="Environment/Inner_Walls" index="7" instance=ExtResource("12_w34wv")]
 transform = Transform3D(8.74228e-08, 0, -1, 0, 1, 0, 1, 0, 8.74228e-08, -3.99847, 0, -14)
-
-[node name="Wall_Straight_Inner5" parent="Environment/Inner_Walls" index="7" instance=ExtResource("12_w34wv")]
-transform = Transform3D(8.74228e-08, 0, -1, 0, 1, 0, 1, 0, 8.74228e-08, -3.99847, 0, -12)
 
 [node name="Wall_Corner_Inner2" parent="Environment/Inner_Walls" index="8" instance=ExtResource("13_b126a")]
 transform = Transform3D(8.74228e-08, 0, -1, 0, 1, 0, 1, 0, 8.74228e-08, -3.99847, 0, -10)
