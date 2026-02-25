@@ -8,18 +8,22 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="ProjectBrown"
 run/main_scene="res://scenes/worlds/levels/0_tutorial_world.tscn"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-CyclopsAutoload="*res://addons/cyclops_level_builder/cyclops_global_scene.tscn"
-BeehaveGlobalMetrics="*res://addons/beehave/metrics/beehave_global_metrics.gd"
-BeehaveGlobalDebugger="*res://addons/beehave/debug/global_debugger.gd"
+CyclopsAutoload="*uid://4siqre3jhe80"
+BeehaveGlobalMetrics="*uid://lxbfle8jlhpf"
+BeehaveGlobalDebugger="*uid://dkj6gx5vyrram"
 
 [display]
 
