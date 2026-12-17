@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://qrcu11ekjo8p" path="res://assets/props/diner/booth_table.glb" id="1_model"]
+
+[node name="BoothTable" instance=ExtResource("1_model")]

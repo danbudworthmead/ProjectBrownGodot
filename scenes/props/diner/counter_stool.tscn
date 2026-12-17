@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://5gkyj453m0sb" path="res://assets/props/diner/counter_stool.glb" id="1_model"]
+
+[node name="CounterStool" instance=ExtResource("1_model")]

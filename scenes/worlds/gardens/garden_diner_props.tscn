@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://cmxw5b0khryow" path="res://scenes/worlds/base_world.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://scenes/props/diner/booth_seat.tscn" id="2_seat"]
+[ext_resource type="PackedScene" path="res://scenes/props/diner/booth_table.tscn" id="3_table"]
+[ext_resource type="PackedScene" path="res://scenes/props/diner/counter_stool.tscn" id="4_stool"]
+[ext_resource type="PackedScene" path="res://scenes/props/diner/diner_counter.tscn" id="5_counter"]
+[ext_resource type="PackedScene" path="res://scenes/props/diner/jukebox.tscn" id="6_jukebox"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.78, 0.86, 0.82, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(20, 0.2, 20)
+
+[node name="DinerPropsGarden" instance=ExtResource("1_base")]
+
+[node name="Floor" type="MeshInstance3D" parent="Environment" index="0"]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Furniture" type="Node3D" parent="Environment" index="1"]
+
+[node name="BoothSeat" parent="Environment/Furniture" instance=ExtResource("2_seat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -1.6)
+
+[node name="BoothTable" parent="Environment/Furniture" instance=ExtResource("3_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.3)
+
+[node name="BoothSeat2" parent="Environment/Furniture" instance=ExtResource("2_seat")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.5, 0, -3)
+
+[node name="Jukebox" parent="Environment/Furniture" instance=ExtResource("6_jukebox")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.8, 0, -3.8)
+
+[node name="DinerCounter" parent="Environment/Furniture" instance=ExtResource("5_counter")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.5, 0, -3.6)
+
+[node name="DinerCounter2" parent="Environment/Furniture" instance=ExtResource("5_counter")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.5, 0, -3.6)
+
+[node name="DinerCounter3" parent="Environment/Furniture" instance=ExtResource("5_counter")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, -3.6)
+
+[node name="CounterStool" parent="Environment/Furniture" instance=ExtResource("4_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.8)
+
+[node name="CounterStool2" parent="Environment/Furniture" instance=ExtResource("4_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -2.8)
+
+[node name="CounterStool3" parent="Environment/Furniture" instance=ExtResource("4_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.8)
