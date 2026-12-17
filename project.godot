@@ -31,7 +31,7 @@ window/size/mode=3
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/beehave/plugin.cfg", "res://addons/cyclops_level_builder/plugin.cfg")
+enabled=PackedStringArray("res://addons/beehave/plugin.cfg", "res://addons/cyclops_level_builder/plugin.cfg", "res://addons/gut/plugin.cfg")
 
 [input]
 

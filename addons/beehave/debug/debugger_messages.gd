@@ -2,7 +2,9 @@ class_name BeehaveDebuggerMessages
 
 
 static func can_send_message() -> bool:
-	return not Engine.is_editor_hint() and OS.has_feature("editor")
+	# ProjectBrown patch: also require an attached debugger, otherwise every message
+	# logs "Can't send message. No active debugger" when run outside the editor.
+	return not Engine.is_editor_hint() and OS.has_feature("editor") and EngineDebugger.is_active()
 
 
 static func register_tree(beehave_tree: Dictionary) -> void:

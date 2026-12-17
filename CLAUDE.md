@@ -8,7 +8,7 @@ ProjectBrown is a 3D stealth game in Godot 4.8 (GDScript only, Forward+ renderer
 
 ## Commands
 
-There is no build step, linter or test suite. Godot isn't on PATH. It's installed at `C:\Godot`. Use the console build so output reaches the terminal:
+There is no build step or linter. Godot isn't on PATH. It's installed at `C:\Godot`. Use the console build so output reaches the terminal:
 
 ```powershell
 # Re-import assets and surface script parse errors without opening the editor UI.
@@ -22,6 +22,23 @@ There is no build step, linter or test suite. Godot isn't on PATH. It's installe
 # Open the editor
 & C:\Godot\Godot_v4.8-stable_win64.exe --path . --editor
 ```
+
+### Tests
+
+Tests use [GUT](https://github.com/bitwes/Gut) 9.7.1 (`addons/gut`, configured by `.gutconfig.json`) and live in `test/`. Run them through the wrapper, which first does an editor scan so new `class_name` scripts resolve, then filters Beehave/engine shutdown noise:
+
+```powershell
+./tools/run_tests.ps1                                       # whole suite, ~20 s
+./tools/run_tests.ps1 -Test test_guard                      # one script (matched by file name)
+./tools/run_tests.ps1 -Test test_guard -Name follow_path    # tests whose name contains "follow_path"
+./tools/run_tests.ps1 -SkipImport -Test test_door           # skip the scan when no class_name was added
+```
+
+- `test/unit/` exercises scripts directly: BT leaves with a fake guard, `guard.gd` with its tree removed and physics off, the camera and world scripts.
+- `test/integration/` runs real physics in worlds built by `test/helpers/world_builder.gd` (`TestWorldBuilder`: floors, walls on a chosen layer, a synchronously baked navmesh, patrol paths). It covers player input, guard vision, the full guard behaviour tree, doors and Goal/Start detection.
+- `test/scenes/` checks scene configuration: the collision layers/masks listed below, the BT priority order, and smoke-loads every level.
+
+GUT fails a test on any engine error logged during it. Level loads log the stale-UID warnings described under "Working with Godot files", so `test_levels.gd` marks those as handled. Anything else that errors is a real failure. When placing physics bodies in a test, set `position` before `add_child`: a body that spawns at the origin for a frame can shove nearby rigid bodies such as doors.
 
 ### Seeing the game screen
 
@@ -59,7 +76,7 @@ Check the layers and masks whenever you add colliders. Getting them wrong silent
 
 ### Levels and assets
 - Structure and furniture pieces (`scenes/structures/`, `scenes/furniture/`) are modular scenes with embedded meshes and their own `StaticBody3D` colliders. They're textured from the `assets_resurrect-64-1x.png` palette atlas. Source models live in `assets.blend` / `assets.glb`.
-- Addons: **Beehave** (behaviour trees, plus autoloaded metrics/debugger) and **Cyclops Level Builder** (blockout geometry). Cyclops blocks store their mesh data inline, which is why the garden/level `.tscn` files are thousands of lines. Make geometry changes in the editor, not by hand-editing those files.
+- Addons: **Beehave** (behaviour trees, plus autoloaded metrics/debugger), **Cyclops Level Builder** (blockout geometry) and **GUT** (tests). Beehave has one local patch: `debug/debugger_messages.gd` `can_send_message()` also checks `EngineDebugger.is_active()`, so running outside the editor doesn't spam "No active debugger" errors. Re-apply it if Beehave is upgraded. Cyclops blocks store their mesh data inline, which is why the garden/level `.tscn` files are thousands of lines. Make geometry changes in the editor, not by hand-editing those files.
 
 ## Working with Godot files
 
