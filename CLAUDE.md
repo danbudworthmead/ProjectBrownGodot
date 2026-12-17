@@ -23,6 +23,18 @@ There is no build step, linter or test suite. Godot isn't on PATH. It's installe
 & C:\Godot\Godot_v4.8-stable_win64.exe --path . --editor
 ```
 
+### Seeing the game screen
+
+`tools/screenshot/screenshot.ps1` runs a scene in a small window, saves PNGs of the game view to `screenshots/` (gitignored, with a `.gdignore` so Godot doesn't import them) and quits. Use the Read tool on the PNG to view it. It can hold input actions from the Input Map to drive the player, so you can check movement, doors, guard behaviour or layout changes:
+
+```powershell
+./tools/screenshot/screenshot.ps1                                   # main scene, one shot after 2 s
+./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_guard_ai.tscn -Delay 3
+./tools/screenshot/screenshot.ps1 -Hold walk_up=1.5,walk_left=0.5 -Shots 3 -Interval 0.5 -Name walk
+```
+
+Files are named `<Name>_<n>.png` and overwritten on each run. Shots are downscaled to 1280 px wide by default (`-MaxWidth 0` turns that off). A window briefly appears on the user's screen while it runs. The script behind it is `tools/screenshot/screenshot.gd`, a `SceneTree` script run with `-s`, so the project's autoloads still load.
+
 ## Architecture
 
 ### World scene inheritance

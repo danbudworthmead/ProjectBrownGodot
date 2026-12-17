@@ -13,3 +13,6 @@ data_*/
 *.blend1
 *.import
 *.mmcr
+
+# Screenshot tool output
+screenshots/
