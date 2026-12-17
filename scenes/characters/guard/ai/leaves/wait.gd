@@ -10,5 +10,5 @@ func before_run(actor: Node, blackboard: Blackboard) -> void:
 func tick(actor, _blackboard) -> int:
 	if timer.is_stopped():
 		return SUCCESS
-	
-	return FAILURE
+
+	return RUNNING

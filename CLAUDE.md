@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+ProjectBrown is a 3D stealth game in Godot 4.8 (GDScript only, Forward+ renderer). It's a remake and continuation of the user's final-year university project, "Drop & Run" (trailer: https://youtu.be/4cWcLQsMH3A). The player sneaks past patrolling guards, reaches a **Goal** area, then returns to the **Start** area to win. Main scene: `res://scenes/worlds/levels/0_tutorial_world.tscn`.
+
+## Commands
+
+There is no build step, linter or test suite. Godot isn't on PATH. It's installed at `C:\Godot`. Use the console build so output reaches the terminal:
+
+```powershell
+# Re-import assets and surface script parse errors without opening the editor UI.
+# Exit code 255 and "RID allocations ... leaked at exit" lines are normal noise here.
+& C:\Godot\Godot_v4.8-stable_win64_console.exe --headless --path . --editor --quit
+
+# Run the main scene, or a specific one, and quit after N frames
+& C:\Godot\Godot_v4.8-stable_win64_console.exe --path . --quit-after 600
+& C:\Godot\Godot_v4.8-stable_win64_console.exe --path . res://scenes/worlds/gardens/garden_guard_ai.tscn
+
+# Open the editor
+& C:\Godot\Godot_v4.8-stable_win64.exe --path . --editor
+```
+
+## Architecture
+
+### World scene inheritance
+`scenes/worlds/base_world.tscn` (script `world.gd`) is the base that every playable level inherits. It provides the camera rig, player, sun, the `Environment` `NavigationRegion3D`, the `Goal`/`Start` areas (win logic lives in `world.gd` signal handlers), and the safe-zone static bodies. The gardens in `scenes/worlds/gardens/` are test levels. `0_tutorial_world.tscn` is the real level. Level geometry goes under `Environment` so it gets baked into the navmesh. Guards path through doors using `NavigationLink3D` nodes placed on the door instances.
+
+### Guard AI (Beehave behaviour trees)
+`scenes/characters/guard/guard.tscn` holds the `BeehaveTree`: Selector → [ChasePlayer, Alert, Patrol] sequences. The work is split across two places:
+- `guard.gd` owns perception and movement. It sets `can_see_player` from a `VisionArea` plus a `RayToPlayer` line-of-sight check, and moves with `NavigationAgent3D`. It exposes `chase_player()`, `follow_path()` and `set_target_position()`.
+- Leaves in `scenes/characters/guard/ai/leaves/` are thin `ActionLeaf`/`ConditionLeaf` scripts. They call the methods above on `actor` and share state through the blackboard. `last_known_player_location` is the key that drives the Alert sequence.
+
+Patrol routes are plain `Node3D` parents whose children are waypoints, assigned to a guard instance's `patrol_path` export in the level scene.
+
+Note: `guard.gd` declares `class_name Player`. `player.gd` has no class_name, so the `Player` type refers to the guard.
+
+### Physics layers carry gameplay meaning
+Layers are named in `project.godot`: 1 Environment, 2 Player, 3 Enemy, 4 Area, 5 Interactable, 6 Safezone, 7 Door, 8 DoorFrame. The rules that matter:
+- Safe zones are `StaticBody3D` on layer 6. Guards collide with them (guard mask includes 6) but the player doesn't, so guards physically can't enter.
+- `RayToPlayer` masks Environment + Safezone. Walls and safe zones both block line of sight.
+- Doors (`scenes/interactables/door_base.tscn` + `door.gd`) are `RigidBody3D`s on a `HingeJoint3D`, pushed open by player/guard bodies. A motor swings them back once `DoorArea` is clear. `door_01`/`door_02` inherit `door_base`.
+
+Check the layers and masks whenever you add colliders. Getting them wrong silently breaks vision, safe zones or doors.
+
+### Levels and assets
+- Structure and furniture pieces (`scenes/structures/`, `scenes/furniture/`) are modular scenes with embedded meshes and their own `StaticBody3D` colliders. They're textured from the `assets_resurrect-64-1x.png` palette atlas. Source models live in `assets.blend` / `assets.glb`.
+- Addons: **Beehave** (behaviour trees, plus autoloaded metrics/debugger) and **Cyclops Level Builder** (blockout geometry). Cyclops blocks store their mesh data inline, which is why the garden/level `.tscn` files are thousands of lines. Make geometry changes in the editor, not by hand-editing those files.
+
+## Working with Godot files
+
+- When hand-editing `.tscn`/`.tres`, keep `ext_resource` `uid`s and ids consistent and don't rename or move files outside the editor. References are by uid and path. Some misspelled names (e.g. `move_to_last_kown_player_location.gd`, `ToiiletSafeZone`) are referenced from scenes, so leave them as they are unless you update every reference.
+- `.gitignore` lists `*.import`, but most `.import` files are tracked anyway. Engine upgrades and re-imports rewrite them in bulk, so keep that churn out of feature commits.
+- The 4.8 re-import gave textures and `assets.glb` new UIDs, so many scenes still reference stale ones. Godot logs `invalid UID ... using text path instead` and loads them by path, which works. Saving a scene in the editor rewrites its UIDs, so expect small UID-only diffs.
