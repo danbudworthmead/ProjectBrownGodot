@@ -6,6 +6,7 @@ const LEVELS := [
 	"res://scenes/worlds/gardens/garden_guard_ai.tscn",
 	"res://scenes/worlds/gardens/garden_doors.tscn",
 	"res://scenes/worlds/gardens/garden_doors_with_guards.tscn",
+	"res://scenes/worlds/gardens/garden_diner_props.tscn",
 ]
 
 

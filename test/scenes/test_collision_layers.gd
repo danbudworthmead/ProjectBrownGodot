@@ -70,6 +70,17 @@ func test_door_layers() -> void:
 	assert_true(door.get_node("DoorFrame").get_collision_layer_value(L.LAYER_DOOR_FRAME))
 
 
+func test_diner_props_collide_as_environment() -> void:
+	var props := ["booth_seat", "booth_table", "counter_stool", "diner_counter", "jukebox"]
+	for prop_name in props:
+		var prop: Node = _instance("res://scenes/props/diner/%s.tscn" % prop_name)
+		var bodies := prop.find_children("*", "StaticBody3D", true, false)
+		assert_gt(bodies.size(), 0, "%s has collision" % prop_name)
+		for body: StaticBody3D in bodies:
+			assert_true(body.get_collision_layer_value(L.LAYER_ENVIRONMENT),
+				"%s/%s is on the Environment layer" % [prop_name, body.name])
+
+
 func test_guard_behaviour_tree_priority_order() -> void:
 	var guard: Node = _instance("res://scenes/characters/guard/guard.tscn")
 	var selector := guard.get_node("BeehaveTree/AlwaysSucceedDecorator/SelectorComposite")
