@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" uid="uid://c5sfve1tosom7" path="res://assets_resurrect-64-1x.png" id="1_pal"]
+
+[resource]
+resource_name = "PaletteGlow"
+albedo_texture = ExtResource("1_pal")
+roughness = 1.0
+emission_enabled = true
+emission_energy_multiplier = 1.5
+emission_texture = ExtResource("1_pal")
+texture_filter = 0

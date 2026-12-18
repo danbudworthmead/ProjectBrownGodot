@@ -71,7 +71,8 @@ func test_door_layers() -> void:
 
 
 func test_diner_props_collide_as_environment() -> void:
-	var props := ["booth_seat", "booth_table", "counter_stool", "diner_counter", "jukebox"]
+	var props := ["booth_seat", "booth_table", "counter_stool", "diner_counter", "jukebox",
+		"coat_stand", "potted_plant", "trash_can", "wet_floor_sign"]
 	for prop_name in props:
 		var prop: Node = _instance("res://scenes/props/diner/%s.tscn" % prop_name)
 		var bodies := prop.find_children("*", "StaticBody3D", true, false)
@@ -79,6 +80,16 @@ func test_diner_props_collide_as_environment() -> void:
 		for body: StaticBody3D in bodies:
 			assert_true(body.get_collision_layer_value(L.LAYER_ENVIRONMENT),
 				"%s/%s is on the Environment layer" % [prop_name, body.name])
+
+
+# Counter-top and wall dressing must not snag the player, block guard vision or change the navmesh.
+func test_diner_dressing_props_have_no_collision() -> void:
+	var props := ["cash_register", "pie_stand", "milkshake_mixer", "coffee_machine", "plate_stack",
+		"neon_open_sign", "menu_board"]
+	for prop_name in props:
+		var prop: Node = _instance("res://scenes/props/diner/%s.tscn" % prop_name)
+		assert_eq(prop.find_children("*", "CollisionObject3D", true, false).size(), 0,
+			"%s has no collision" % prop_name)
 
 
 func test_guard_behaviour_tree_priority_order() -> void:
