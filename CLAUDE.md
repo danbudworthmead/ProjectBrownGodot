@@ -15,9 +15,9 @@ There is no build step or linter. Godot isn't on PATH. It's installed at `C:\God
 # Exit code 255 and "RID allocations ... leaked at exit" lines are normal noise here.
 & C:\Godot\Godot_v4.8-stable_win64_console.exe --headless --path . --editor --quit
 
-# Run the main scene, or a specific one, and quit after N frames
-& C:\Godot\Godot_v4.8-stable_win64_console.exe --path . --quit-after 600
-& C:\Godot\Godot_v4.8-stable_win64_console.exe --path . res://scenes/worlds/gardens/garden_guard_ai.tscn
+# Run the main scene, or a specific one, for N frames on a hidden desktop (no window pops up)
+./tools/run_game.ps1 -Frames 600
+./tools/run_game.ps1 -Scene res://scenes/worlds/gardens/garden_guard_ai.tscn
 
 # Open the editor
 & C:\Godot\Godot_v4.8-stable_win64.exe --path . --editor
@@ -52,7 +52,15 @@ GUT fails a test on any engine error logged during it. Level loads log the stale
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_commuter_styles.tscn -Camera CloseUpCamera  # shoot through a Camera3D in the scene (path from its root)
 ```
 
-Files are named `<Name>_<n>.png` and overwritten on each run. Shots are downscaled to 1280 px wide by default (`-MaxWidth 0` turns that off). A window briefly appears on the user's screen while it runs. The script behind it is `tools/screenshot/screenshot.gd`, a `SceneTree` script run with `-s`, so the project's autoloads still load.
+Files are named `<Name>_<n>.png` and overwritten on each run. Shots are downscaled to 1280 px wide by default (`-MaxWidth 0` turns that off). The script behind it is `tools/screenshot/screenshot.gd`, a `SceneTree` script run with `-s`, so the project's autoloads still load.
+
+Game runs don't pop up on the user's screen: by default they start on a hidden Windows desktop (`tools/hidden_desktop.ps1`, `Invoke-HiddenDesktop`), where Godot still renders on the GPU but has no visible window, taskbar entry or focus. Add `-Visible` to show the window. Hidden runs are killed after `-TimeoutSeconds` (120 for screenshots). Don't launch the game directly with `& $Godot ...` (that opens a window); use these scripts, or dot-source `hidden_desktop.ps1` for anything else. To run the game and read its log (runtime errors, prints) without screenshots:
+
+```powershell
+./tools/run_game.ps1                                                    # main scene for 600 frames, noise filtered
+./tools/run_game.ps1 -Scene res://scenes/worlds/gardens/garden_guard_ai.tscn -Frames 1200
+./tools/run_game.ps1 -Raw                                               # unfiltered output
+```
 
 ## Architecture
 

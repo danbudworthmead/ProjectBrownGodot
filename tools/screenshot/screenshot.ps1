@@ -1,6 +1,11 @@
 <#
 .SYNOPSIS
-Runs a scene in a small window, saves screenshots of the game view, then quits.
+Runs a scene, saves screenshots of the game view, then quits.
+
+.DESCRIPTION
+By default the game runs on a hidden Windows desktop (see tools/hidden_desktop.ps1),
+so no window appears on screen, in the taskbar or takes focus. Pass -Visible to
+show the window instead.
 
 .EXAMPLE
 ./tools/screenshot/screenshot.ps1
@@ -21,6 +26,10 @@ param(
 	[string]$Out = "res://screenshots",
 	[string]$Name = "shot",
 	[int]$MaxWidth = 1280,
+	# Show the game window instead of running it on the hidden desktop.
+	[switch]$Visible,
+	# Kill the game if it hasn't quit after this long (hidden runs only).
+	[int]$TimeoutSeconds = 120,
 	[string]$Godot = "C:\Godot\Godot_v4.8-stable_win64_console.exe"
 )
 
@@ -47,6 +56,12 @@ $godotArgs = @(
 	"--"
 ) + $userArgs
 
-& $Godot @godotArgs 2>&1 | ForEach-Object { "$_" } |
-	Where-Object { $_ -match "screenshot:|ERROR|SCRIPT ERROR" -and $_ -notmatch "leaked at exit|No active debugger|Capture not registered: 'beehave'" }
+if ($Visible) {
+	$output = & $Godot @godotArgs 2>&1 | ForEach-Object { "$_" }
+} else {
+	. (Join-Path $PSScriptRoot "..\hidden_desktop.ps1")
+	$output = Invoke-HiddenDesktop -FilePath $Godot -ArgumentList $godotArgs -WorkingDirectory $projectRoot -TimeoutSeconds $TimeoutSeconds
+}
+$output |
+	Where-Object { $_ -match "screenshot:|hidden_desktop:|ERROR|SCRIPT ERROR" -and $_ -notmatch "leaked at exit|No active debugger|Capture not registered: 'beehave'" }
 exit $LASTEXITCODE
