@@ -12,6 +12,8 @@ extends SceneTree
 ##   --out <dir>                 output folder (default res://screenshots)
 ##   --name <prefix>             file name prefix (default "shot")
 ##   --max-width <px>            downscale wider shots to this width; 0 = off (default 1280)
+##   --player-at <x,y,z>         move the scene's Player node here before the first shot
+##   --camera <node path>        shoot through this Camera3D (path from the scene root)
 
 
 var _opts := {
@@ -22,6 +24,8 @@ var _opts := {
 	"out": "res://screenshots",
 	"name": "shot",
 	"max_width": 1280,
+	"player_at": null,
+	"camera": "",
 }
 var _holds: Array[Array] = []
 
@@ -50,6 +54,22 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# change_scene_to_file swaps the scene in on a later frame.
+	while current_scene == null:
+		await process_frame
+	if not _opts.camera.is_empty():
+		var camera := current_scene.get_node_or_null(NodePath(_opts.camera)) as Camera3D
+		if camera:
+			camera.make_current()
+		else:
+			printerr("screenshot: --camera '%s' is not a Camera3D in the scene" % _opts.camera)
+	if _opts.player_at != null:
+		var player := current_scene.get_node_or_null("Player") as Node3D
+		if player:
+			player.global_position = _opts.player_at
+		else:
+			printerr("screenshot: --player-at given but the scene has no Player node")
+
 	for hold in _holds:
 		_hold_action(hold[0], hold[1])
 
@@ -114,6 +134,14 @@ func _parse_args(args: PackedStringArray) -> bool:
 				_opts.out = value
 			"name":
 				_opts.name = value
+			"player-at":
+				var xyz := value.split_floats(",")
+				if xyz.size() != 3:
+					printerr("screenshot: bad --player-at '%s' (use x,y,z)" % value)
+					return false
+				_opts.player_at = Vector3(xyz[0], xyz[1], xyz[2])
+			"camera":
+				_opts.camera = value
 			"max-width":
 				_opts.max_width = value.to_int()
 			"hold":

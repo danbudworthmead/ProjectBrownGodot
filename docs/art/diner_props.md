@@ -93,6 +93,14 @@ Colliders are simple boxes (one to three per prop), not the visual mesh.
 
 Counter-top and wall props have no collider, and a test checks that.
 
+**Restroom (built for the diner level's goal):**
+
+| Prop | Size (x × z, height) | Notes |
+| --- | --- | --- |
+| `toilet` | 0.47 × 0.6, 0.86 | White, lid down, with the tank against the wall. |
+| `restroom_sink` | 0.5 × 0.44, 0.9 | Pedestal sink with a chrome-framed mirror above it. The back goes against the wall. |
+| `restroom_key` | 0.16 × 0.03, 0.52 | Red paddle with "WC" on both faces and a glowing gold key. No collider. Used as the model of `scenes/interactables/key_pickup.tscn`, which shows it at 1.8× scale. |
+
 **Later batches:**
 
 - **Kitchen** (to match the existing counters): grill, fryer, shelving, mop and bucket.

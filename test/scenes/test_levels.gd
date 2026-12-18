@@ -7,6 +7,9 @@ const LEVELS := [
 	"res://scenes/worlds/gardens/garden_doors.tscn",
 	"res://scenes/worlds/gardens/garden_doors_with_guards.tscn",
 	"res://scenes/worlds/gardens/garden_diner_props.tscn",
+	"res://scenes/worlds/levels/1_diner_world.tscn",
+	"res://scenes/worlds/gardens/garden_player_concepts.tscn",
+	"res://scenes/worlds/gardens/garden_commuter_styles.tscn",
 ]
 
 
@@ -29,8 +32,9 @@ func _guards_in(level: Node) -> Array[Node]:
 	return guards
 
 
-func test_main_scene_is_tutorial() -> void:
-	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), LEVELS[0])
+func test_main_scene_is_diner() -> void:
+	assert_eq(ProjectSettings.get_setting("application/run/main_scene"),
+		"res://scenes/worlds/levels/1_diner_world.tscn")
 
 
 func test_levels_load_and_run(level_path = use_parameters(LEVELS)) -> void:
@@ -42,7 +46,7 @@ func test_levels_load_and_run(level_path = use_parameters(LEVELS)) -> void:
 
 
 func test_guarded_levels_contain_guards() -> void:
-	for level_path in [LEVELS[0], LEVELS[1], LEVELS[3]]:
+	for level_path in [LEVELS[0], LEVELS[1], LEVELS[3], LEVELS[5]]:
 		var level: Node = autofree(_load_level(level_path))
 		assert_gt(_guards_in(level).size(), 0, "%s should have at least one guard" % level_path)
 

@@ -16,3 +16,6 @@ data_*/
 
 # Screenshot tool output
 screenshots/
+
+# Python bytecode from the Blender build scripts importing each other
+__pycache__/

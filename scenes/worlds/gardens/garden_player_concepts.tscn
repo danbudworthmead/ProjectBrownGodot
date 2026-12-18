@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/worlds/levels/1_diner_world.tscn" id="1_diner"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/commuter.tscn" id="2_commuter"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/letterman.tscn" id="3_letterman"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/propeller_kid.tscn" id="4_kid"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/alien.tscn" id="5_alien"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/carhop.tscn" id="6_carhop"]
+
+[node name="PlayerConceptsGarden" instance=ExtResource("1_diner")]
+
+[node name="Waiter" parent="." index="10"]
+process_mode = 4
+visible = false
+
+[node name="Cook" parent="." index="11"]
+process_mode = 4
+visible = false
+
+[node name="PlayerConcepts" type="Node3D" parent="."]
+
+[node name="Commuter" parent="PlayerConcepts" instance=ExtResource("2_commuter")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, -6)
+
+[node name="Letterman" parent="PlayerConcepts" instance=ExtResource("3_letterman")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1, 0, -6)
+
+[node name="PropellerKid" parent="PlayerConcepts" instance=ExtResource("4_kid")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -6)
+
+[node name="Alien" parent="PlayerConcepts" instance=ExtResource("5_alien")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1, 0, -6)
+
+[node name="Carhop" parent="PlayerConcepts" instance=ExtResource("6_carhop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, -6)
+
+[node name="CloseUpCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.891007, 0.45399, 0, -0.45399, 0.891007, 0, 2.2, -3.4)
+fov = 62.0

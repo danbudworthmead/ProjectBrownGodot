@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/player/commuter.glb" id="1_model"]
+[ext_resource type="Script" path="res://scenes/characters/player/player_model.gd" id="2_script"]
+
+[node name="PlayerModel" instance=ExtResource("1_model")]
+script = ExtResource("2_script")

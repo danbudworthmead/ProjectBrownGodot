@@ -695,11 +695,92 @@ def menu_board():
     return p
 
 
+# -- Restroom (the level goal). Floor props with their back against a wall at -Y. ---
+
+def toilet():
+    """White toilet with the lid down, 0.45 x 0.6, 0.86 tall. Seat faces +Y, tank at the back."""
+    p = Prop("toilet")
+    p.box((0.24, 0.34, 0.34), (0, 0.04, 0.17), {"side": "white", "top": "white", "bottom": "chrome_light"},
+          bevel=0.04, vertical_bevel_only=True)
+    p.cylinder((0, 0.08, 0.32), 0.18, 0.06, {"side": "chrome_light", "top": "white"}, radius_top=0.2,
+               segments=12)
+    p.cylinder((0, 0.08, 0.38), 0.205, 0.04, {"side": "chrome_light", "top": "white"}, segments=12)
+    p.box((0.44, 0.17, 0.36), (0, -0.19, 0.62), {"side": "white", "front": "white", "top": "white"}, bevel=0.02)
+    p.box((0.47, 0.2, 0.04), (0, -0.19, 0.82), {"side": "chrome_light", "top": "white"}, bevel=0.01)
+    p.box((0.07, 0.03, 0.02), (-0.16, -0.095, 0.74), "chrome")
+    p.collider((0.47, 0.6, 0.86), (0, -0.03, 0.43))
+    return p
+
+
+def restroom_sink():
+    """Pedestal sink with a mirror above it, 0.5 x 0.45. Back against the wall at y = -0.22."""
+    p = Prop("restroom_sink")
+    p.cylinder((0, 0.02, 0), 0.1, 0.04, "white", radius_top=0.08, segments=10)
+    p.cylinder((0, 0.02, 0.04), 0.07, 0.68, {"side": "white", "top": "white"}, radius_top=0.06, segments=10)
+    p.box((0.5, 0.4, 0.14), (0, 0.0, 0.79), {"side": "white", "top": "white", "bottom": "chrome_light"},
+          bevel=0.03)
+    p.box((0.36, 0.24, 0.01), (0, 0.03, 0.861), "chrome_light")
+    p.cylinder((0, -0.14, 0.86), 0.015, 0.1, "chrome", segments=6)
+    p.box((0.03, 0.09, 0.02), (0, -0.1, 0.95), "chrome")
+    for x in (-0.09, 0.09):
+        p.cylinder((x, -0.14, 0.86), 0.018, 0.03, "chrome_light", segments=6)
+    # Mirror on the wall above.
+    p.box((0.46, 0.02, 0.56), (0, -0.21, 1.4), {"front": "chrome", "side": "chrome_dark", "top": "chrome_light"})
+    p.box((0.4, 0.01, 0.5), (0, -0.197, 1.4), "neon_blue")
+    p.collider((0.5, 0.44, 0.9), (0, 0.0, 0.45))
+    return p
+
+
+def restroom_key():
+    """Gold restroom key on a red 'WC' paddle, ~0.5 tall. A pickup, so no collider.
+
+    It spins in game, so the letters are on both faces."""
+    p = Prop("restroom_key")
+    w, h, t = 0.16, 0.26, 0.03
+    p.box((w, t, h), (0, 0, h / 2), {"front": "red", "back": "red", "side": "red_dark", "top": "red_dark",
+                                     "bottom": "red_dark"})
+    p.arch_xz((0, h), w / 2, -t / 2, t / 2, {"front": "red", "back": "red", "side": "red_dark",
+                                             "top": "red_dark"}, segments=8)
+    # Chrome eyelet at the top of the paddle.
+    p.cylinder((0, -t / 2 - 0.005, h + 0.04), 0.018, t + 0.01, "chrome_light", segments=8, rot=(90, 0, 0))
+
+    def stroke(x0, z0, x1, z1, y, col, th=0.016):
+        length = math.hypot(x1 - x0, z1 - z0) + th
+        angle = math.degrees(math.atan2(-(z1 - z0), x1 - x0))
+        p.box((length, 0.006, th), ((x0 + x1) / 2, y, (z0 + z1) / 2), col, rot=(0, angle, 0))
+
+    # "WC" in white. Seen from the front (+Y), +X is the viewer's left, so the front
+    # copy is drawn with x flipped; the back copy reads correctly as drawn.
+    letters = [
+        (-0.065, 0.19, -0.045, 0.07), (-0.045, 0.07, -0.025, 0.14), (-0.025, 0.14, -0.005, 0.07),
+        (-0.005, 0.07, 0.015, 0.19),                                    # W
+        (0.065, 0.19, 0.03, 0.19), (0.03, 0.19, 0.03, 0.07), (0.03, 0.07, 0.065, 0.07),  # C
+    ]
+    for x0, z0, x1, z1 in letters:
+        stroke(-x0, z0, -x1, z1, t / 2 + 0.003, "white")
+        stroke(x0, z0, x1, z1, -t / 2 - 0.003, "white")
+
+    # The key, glowing gold so it stands out: bow ring, shaft and teeth.
+    gold = glow("mustard")
+    ring_z, ring_r = h + 0.11, 0.035
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        stroke(ring_r * math.cos(a), ring_z + ring_r * math.sin(a),
+               ring_r * math.cos(a + math.pi / 4), ring_z + ring_r * math.sin(a + math.pi / 4), 0, gold, th=0.02)
+    p.box((0.02, 0.02, 0.18), (0, 0, ring_z + ring_r + 0.09), gold)
+    for dz, length in ((0.14, 0.04), (0.165, 0.03)):
+        p.box((length, 0.02, 0.018), (length / 2, 0, ring_z + ring_r + dz), gold)
+    # Short chain link between the eyelet and the bow.
+    p.box((0.012, 0.012, 0.05), (0, 0, h + 0.07), "chrome")
+    return p
+
+
 PROPS = {f.__name__: f for f in (
     booth_seat, booth_table, counter_stool, diner_counter, jukebox,
     cash_register, pie_stand, milkshake_mixer, coffee_machine, plate_stack,
     coat_stand, potted_plant, trash_can, wet_floor_sign,
     neon_open_sign, menu_board,
+    toilet, restroom_sink, restroom_key,
 )}
 
 
@@ -730,4 +811,6 @@ def main():
         export(PROPS[name]())
 
 
-main()
+# Guarded so other build scripts (build_characters.py) can import the Prop helpers.
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,649 @@
+"""Build the player model and the character design concepts in Blender from code.
+
+Run headless from the repo root (Blender isn't on PATH):
+
+    & "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe" -b --factory-startup `
+        --python tools/blender/build_characters.py                 # everything
+    ... --python tools/blender/build_characters.py -- player       # just the player model
+
+"player" writes assets/characters/player/commuter.glb: the angular commuter split into
+jointed parts (see PLAYER_PARTS) that scenes/characters/player/player_model.gd animates.
+The rest are static design concepts, one .glb each, from choosing the player's look.
+They reuse the diner prop kit (build_diner_props.py): one flat Resurrect 64 colour per
+face, chunky chamfered boxes, chrome faked with palette colours. Conventions:
+- Blender units = game units. Z up, the character faces +Y (-Z in Godot).
+- Origin between the feet. About 1.6 tall and 0.6 wide, the size of the player capsule.
+- Seen from the front (+Y), +X is on the viewer's left.
+- No colliders: the player keeps its CharacterBody3D capsule.
+
+Concepts go to assets/characters/concepts/<name>.glb (+ .import), and
+scenes/characters/concepts/<name>.tscn is created if it's missing.
+"""
+
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import bmesh  # noqa: E402
+import bpy  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
+
+import build_diner_props as kit  # noqa: E402
+from build_diner_props import Prop, glow  # noqa: E402
+
+OUT_DIR = os.path.join(kit.ROOT, "assets", "characters", "concepts")
+SCENE_DIR = os.path.join(kit.ROOT, "scenes", "characters", "concepts")
+
+# Extra palette names for characters (indexes into the 64x1 atlas).
+kit.PAL.update({
+    "maroon": 10,
+    "skin_shadow": 62,
+    "skin": 63,
+    "blush": 61,
+    "denim": 45,
+    "blue": 46,
+    "sky": 47,
+    "teal_dark": 40,
+    "alien": 31,
+    "alien_dark": 30,
+    "pink_dark": 59,
+})
+
+
+# ---------------------------------------------------------------------------
+# Shared body parts
+# ---------------------------------------------------------------------------
+
+HEAD = (0.38, 0.34, 0.40)
+
+
+def sphere(p, center, radius, col, segments=10, rings=6, scale=(1, 1, 1), rot=None):
+    """Low-poly UV sphere (or ellipsoid via scale), optionally rotated about its centre."""
+    before = set(p.bm.faces)
+    m = Matrix.Translation(center) @ Matrix.Diagonal((*scale, 1.0))
+    bmesh.ops.create_uvsphere(p.bm, u_segments=segments, v_segments=rings, radius=radius, matrix=m)
+    return p._finish(before, col, rot, center)
+
+
+def squash(p, faces, scale, origin):
+    """Scale already-built faces about origin, e.g. to make a round cylinder oval."""
+    verts = list({v for f in faces for v in f.verts})
+    bmesh.ops.scale(p.bm, vec=scale, space=Matrix.Translation(-Vector(origin)), verts=verts)
+    return faces
+
+
+def head(p, z, size=HEAD, col="skin", ears=True):
+    """Chamfered head box centred at height z. Returns the y of its front face."""
+    w, d, h = size
+    p.box(size, (0, 0, z), {"side": col, "front": col, "top": col, "back": col, "bottom": "skin_shadow"},
+          bevel=0.05)
+    if ears:
+        for sx in (-1, 1):
+            p.box((0.04, 0.08, 0.1), (sx * (w / 2 + 0.01), 0, z - 0.01), "skin_shadow", bevel=0.01)
+    return d / 2
+
+
+def eyes(p, z, y, dx=0.08, size=(0.05, 0.07), col="black", shine=False, tilt=0.0):
+    """Two eye boxes on the front face. tilt slants them (degrees, outer corners up)."""
+    w, h = size
+    for sx in (-1, 1):
+        p.box((w, 0.02, h), (sx * dx, y + 0.005, z), col, rot=(0, sx * tilt, 0))
+        if shine:
+            # Highlight towards the viewer's upper left (+X).
+            p.box((w * 0.35, 0.02, h * 0.3), (sx * dx + w * 0.2, y + 0.012, z + h * 0.22), "white")
+
+
+def mouth(p, z, y, width=0.08, col="red_deep", smile=0.0):
+    """Flat mouth, or a smile/frown when smile is set (degrees for the corners)."""
+    p.box((width, 0.02, 0.022), (0, y + 0.005, z), col)
+    if smile:
+        for sx in (-1, 1):
+            p.box((0.03, 0.02, 0.022), (sx * (width / 2 + 0.01), y + 0.005, z + 0.008 * math.copysign(1, smile)),
+                  col, rot=(0, -sx * smile, 0))
+
+
+def nose(p, z, y):
+    p.box((0.045, 0.04, 0.055), (0, y + 0.015, z), "skin_shadow", bevel=0.01)
+
+
+def letter_b(p, cx, cz, y, scale, col, front=True):
+    """A chunky 'B' facing +Y (front) or -Y (back). cx is in the viewer's left-to-right."""
+    s = scale
+    strokes = [  # (u, v, width, height), u to the viewer's right
+        (-0.05, 0.0, 0.035, 0.18),
+        (-0.005, 0.075, 0.09, 0.03), (-0.005, 0.0, 0.08, 0.03), (-0.005, -0.075, 0.09, 0.03),
+        (0.045, 0.04, 0.03, 0.07), (0.05, -0.04, 0.03, 0.08),
+    ]
+    for u, v, w, h in strokes:
+        x = cx + u * s
+        p.box((w * s, 0.015, h * s), (-x if front else x, y, cz + v * s), col)
+
+
+# ---------------------------------------------------------------------------
+# Concepts. Each returns a Prop. Units: game units, Z up, front = +Y.
+# ---------------------------------------------------------------------------
+
+def commuter():
+    """Everyman customer in a mustard mac and flat cap, newspaper under his arm, sweating."""
+    p = Prop("commuter")
+    for sx in (-1, 1):
+        p.box((0.14, 0.22, 0.08), (sx * 0.09, 0.03, 0.04), "black", bevel=0.02)
+        p.box((0.13, 0.15, 0.36), (sx * 0.09, 0, 0.26), "coffee")
+    # Mac: flared trapezoid with the opening, belt and collar.
+    coat = {"front": "mustard", "back": "mustard", "top": "mustard", "side": "crust", "bottom": "crust_dark"}
+    p.prism_xz([(-0.27, 0.32), (0.27, 0.32), (0.23, 1.1), (-0.23, 1.1)], -0.15, 0.15, coat)
+    p.box((0.015, 0.01, 0.62), (0, 0.153, 0.63), "crust")
+    p.box((0.51, 0.31, 0.06), (0, 0, 0.74), "crust_dark")
+    p.box((0.07, 0.02, 0.05), (0, 0.16, 0.74), "coffee")
+    for sx in (-1, 1):
+        p.box((0.15, 0.06, 0.12), (sx * 0.1, 0.11, 1.1), "crust", rot=(-20, 0, sx * 15))
+        p.box((0.11, 0.13, 0.46), (sx * 0.29, 0, 0.84), coat, bevel=0.02, rot=(0, -sx * 6, 0))
+        p.box((0.09, 0.1, 0.09), (sx * 0.31, 0.01, 0.57), "skin", bevel=0.02)
+    # Newspaper tucked under his right arm (viewer's left).
+    p.box((0.04, 0.28, 0.2), (0.37, 0.02, 0.84), {"side": "white", "top": "chrome_light"})
+    for dz in (-0.05, 0.0, 0.05):
+        p.box((0.005, 0.22, 0.014), (0.392, 0.02, 0.84 + dz), "chrome")
+    # Head: worried brows, wobbly mouth.
+    p.box((0.14, 0.12, 0.06), (0, 0, 1.12), "skin")
+    y = head(p, 1.33)
+    eyes(p, 1.34, y)
+    for sx in (-1, 1):
+        p.box((0.08, 0.02, 0.022), (sx * 0.085, y + 0.005, 1.41), "coffee", rot=(0, sx * 15, 0))
+    nose(p, 1.29, y)
+    mouth(p, 1.22, y, width=0.07, smile=-15)
+    # Flat cap with a peak.
+    p.box((0.42, 0.38, 0.12), (0, -0.01, 1.56), {"side": "wood", "top": "wood", "front": "wood",
+                                                 "bottom": "maroon"}, bevel=0.04)
+    p.box((0.36, 0.14, 0.03), (0, 0.22, 1.51), "maroon", bevel=0.01)
+    # Sweat drop.
+    p.box((0.04, 0.03, 0.06), (-0.21, 0.12, 1.45), glow("neon_blue"), rot=(0, 45, 0))
+    return p
+
+
+def letterman():
+    """50s teen in a blue varsity jacket with white sleeves, a 'B' patch and a quiff."""
+    p = Prop("letterman")
+    for sx in (-1, 1):
+        p.box((0.14, 0.24, 0.08), (sx * 0.09, 0.03, 0.04), {"side": "white", "top": "white", "bottom": "chrome"},
+              bevel=0.02)
+        p.box((0.145, 0.245, 0.02), (sx * 0.09, 0.03, 0.02), "red")
+        p.box((0.13, 0.15, 0.48), (sx * 0.09, 0, 0.32), "denim")
+    jacket = {"front": "blue", "back": "blue", "top": "blue", "side": "denim", "bottom": "denim"}
+    p.box((0.46, 0.28, 0.5), (0, 0, 0.86), jacket, bevel=0.03)
+    p.box((0.47, 0.29, 0.06), (0, 0, 0.62), "white")
+    p.box((0.475, 0.295, 0.015), (0, 0, 0.62), "blue")
+    p.box((0.26, 0.2, 0.04), (0, 0, 1.11), "white")
+    # Snap buttons down the front.
+    for z in (0.72, 0.84, 0.96):
+        p.box((0.025, 0.01, 0.025), (0, 0.145, z), "chrome_light")
+    for sx in (-1, 1):
+        p.box((0.12, 0.14, 0.46), (sx * 0.29, 0, 0.86), {"side": "white", "top": "white", "front": "white",
+                                                         "back": "white", "bottom": "chrome_light"}, bevel=0.02)
+        p.box((0.125, 0.145, 0.05), (sx * 0.29, 0, 0.65), "blue")
+        p.box((0.09, 0.1, 0.09), (sx * 0.29, 0.01, 0.58), "skin", bevel=0.02)
+    # Letter patches: small on the chest, big across the back (the camera sees the back a lot).
+    letter_b(p, 0.11, 0.95, 0.148, 0.75, "mustard", front=True)
+    letter_b(p, 0.0, 0.88, -0.148, 1.6, "mustard", front=False)
+    # Head: confident grin.
+    p.box((0.14, 0.12, 0.06), (0, 0, 1.12), "skin")
+    y = head(p, 1.33)
+    eyes(p, 1.34, y, size=(0.05, 0.06))
+    for sx in (-1, 1):
+        p.box((0.08, 0.02, 0.022), (sx * 0.085, y + 0.005, 1.4), "black")
+    nose(p, 1.29, y)
+    mouth(p, 1.215, y, width=0.09, col="maroon", smile=20)
+    # Slicked hair and a quiff pushed out over the brow.
+    p.box((0.4, 0.36, 0.1), (0, -0.01, 1.53), "black", bevel=0.03)
+    p.box((0.4, 0.07, 0.3), (0, -0.155, 1.4), "black", bevel=0.02)
+    for sx in (-1, 1):
+        p.box((0.03, 0.12, 0.14), (sx * 0.195, -0.04, 1.42), "black")
+    p.prism([(-0.1, 1.52), (0.25, 1.55), (0.21, 1.66), (0.0, 1.69)], "yz", -0.15, 0.15, "black")
+    return p
+
+
+def propeller_kid():
+    """A kid in a striped tee and propeller beanie. Shorter than the guards: about 1.35."""
+    p = Prop("propeller_kid")
+    for sx in (-1, 1):
+        p.box((0.12, 0.2, 0.07), (sx * 0.08, 0.02, 0.035), "black", bevel=0.02)
+        p.box((0.09, 0.1, 0.08), (sx * 0.08, 0, 0.11), "white")
+        p.box((0.085, 0.095, 0.14), (sx * 0.08, 0, 0.22), "skin")
+    p.box((0.36, 0.24, 0.16), (0, 0, 0.36), {"side": "denim", "front": "blue", "back": "blue", "top": "blue"},
+          bevel=0.02)
+    p.box((0.38, 0.26, 0.36), (0, 0, 0.6), "white", bevel=0.03)
+    for z in (0.5, 0.6, 0.7):
+        p.box((0.385, 0.265, 0.05), (0, 0, z), "mint_edge")
+    for sx in (-1, 1):
+        p.box((0.1, 0.14, 0.12), (sx * 0.24, 0, 0.71), "white", bevel=0.02)
+        p.box((0.08, 0.1, 0.26), (sx * 0.245, 0, 0.53), "skin", bevel=0.02)
+    # Big head, big eyes, freckles.
+    y = head(p, 0.99, size=(0.44, 0.38, 0.42))
+    eyes(p, 1.0, y, dx=0.09, size=(0.065, 0.09), shine=True)
+    for sx in (-1, 1):
+        for dx, dz in ((0.12, -0.05), (0.15, -0.035), (0.14, -0.07)):
+            p.box((0.018, 0.01, 0.018), (sx * dx, y + 0.003, 0.99 + dz), "crust_dark")
+    nose(p, 0.95, y)
+    mouth(p, 0.885, y, width=0.1, col="maroon", smile=25)
+    # Beanie: red band, mustard crown with a blue stripe, propeller on top.
+    p.box((0.47, 0.41, 0.08), (0, 0, 1.17), {"side": "red", "top": "red", "front": "red", "back": "red",
+                                             "bottom": "red_dark"}, bevel=0.02)
+    p.cylinder((0, 0, 1.2), 0.23, 0.12, {"side": "mustard", "top": "mustard"}, radius_top=0.1, segments=8)
+    p.box((0.05, 0.42, 0.11), (0, 0, 1.25), "sky")
+    p.cylinder((0, 0, 1.32), 0.016, 0.08, "chrome", segments=6)
+    for col, sign in (("red", 1), ("sky", -1)):
+        a = math.radians(20)
+        p.box((0.17, 0.05, 0.015), (sign * 0.085 * math.cos(a), sign * 0.085 * math.sin(a), 1.405), col,
+              rot=(sign * 8, 0, 20))
+    p.box((0.04, 0.04, 0.025), (0, 0, 1.41), "mustard")
+    return p
+
+
+def alien():
+    """A little green alien trying to pass as a customer: trench coat, fedora, antenna."""
+    p = Prop("alien")
+    for sx in (-1, 1):
+        p.box((0.16, 0.26, 0.09), (sx * 0.09, 0.04, 0.045), "coffee", bevel=0.03)
+        p.box((0.07, 0.07, 0.26), (sx * 0.08, 0, 0.2), "alien")
+    coat = {"front": "crust", "back": "crust", "top": "crust", "side": "crust_dark", "bottom": "wood"}
+    p.prism_xz([(-0.29, 0.26), (0.29, 0.26), (0.24, 1.08), (-0.24, 1.08)], -0.16, 0.16, coat)
+    p.box((0.015, 0.01, 0.62), (-0.03, 0.163, 0.6), "crust_dark")
+    p.box((0.54, 0.33, 0.06), (0, 0, 0.72), "wood")
+    p.box((0.07, 0.02, 0.06), (0, 0.17, 0.72), "mustard")
+    for sx in (-1, 1):
+        for z in (0.88, 0.98, 0.56):
+            p.box((0.03, 0.01, 0.03), (sx * 0.09 - 0.03, 0.165, z), "wood")
+        # Collar turned up around the face.
+        p.box((0.13, 0.07, 0.24), (sx * 0.15, 0.08, 1.16), "crust_dark", rot=(0, 0, sx * 20))
+        p.box((0.12, 0.14, 0.46), (sx * 0.3, 0, 0.84), coat, bevel=0.02, rot=(0, -sx * 6, 0))
+        p.box((0.085, 0.085, 0.08), (sx * 0.32, 0.01, 0.57), "alien", bevel=0.02)
+    p.box((0.42, 0.08, 0.22), (0, -0.12, 1.16), "crust_dark")
+    # Face peeking out between the collar and the hat brim.
+    p.box((0.28, 0.26, 0.3), (0, 0.02, 1.23), {"side": "alien", "front": "alien", "top": "alien",
+                                               "back": "alien", "bottom": "alien_dark"}, bevel=0.05)
+    y = 0.15
+    eyes(p, 1.25, y, dx=0.07, size=(0.09, 0.12), shine=True, tilt=18)
+    p.box((0.04, 0.02, 0.015), (0, y + 0.005, 1.15), "alien_dark")
+    # Fedora, with the antenna poking through the crown.
+    p.cylinder((0, 0, 1.37), 0.3, 0.03, {"side": "coffee", "top": "coffee", "bottom": "black"}, segments=10)
+    p.cylinder((0, 0, 1.4), 0.19, 0.17, {"side": "coffee", "top": "coffee"}, radius_top=0.16, segments=8)
+    p.cylinder((0, 0, 1.4), 0.195, 0.045, "black", segments=8)
+    p.box((0.025, 0.025, 0.22), (0.06, 0, 1.64), "alien", rot=(0, 15, 0))
+    p.box((0.07, 0.07, 0.07), (0.09, 0, 1.77), glow("neon_pink"), bevel=0.02)
+    return p
+
+
+def carhop():
+    """A carhop from the drive-in next door: mint uniform, roller skates, shake held high."""
+    p = Prop("carhop")
+    for sx in (-1, 1):
+        x = sx * 0.09
+        p.box((0.12, 0.2, 0.14), (x, 0.02, 0.12), "white", bevel=0.02)
+        p.box((0.1, 0.24, 0.02), (x, 0.02, 0.05), "chrome")
+        for dy in (-0.07, 0.09):
+            p.cylinder((x - 0.065, dy, 0.035), 0.035, 0.13, "red", segments=8, rot=(0, 90, 0))
+        p.box((0.085, 0.095, 0.24), (x, 0, 0.31), "skin")
+    # Skirt, apron and bodice.
+    p.cylinder((0, 0, 0.42), 0.3, 0.3, {"side": "mint", "top": "mint", "bottom": "mint_edge"},
+               radius_top=0.2, segments=8)
+    p.cylinder((0, 0, 0.42), 0.305, 0.03, "white", radius_top=0.3, segments=8)
+    p.box((0.22, 0.02, 0.27), (0, 0.245, 0.575), "white", rot=(17.6, 0, 0))
+    p.box((0.38, 0.26, 0.32), (0, 0, 0.86), {"front": "mint", "back": "mint", "top": "mint", "side": "mint_edge"},
+          bevel=0.03)
+    p.box((0.39, 0.27, 0.05), (0, 0, 0.72), "white")
+    p.box((0.16, 0.02, 0.07), (0, 0.135, 0.99), "white", rot=(0, 0, 0))
+    p.box((0.05, 0.02, 0.05), (-0.09, 0.135, 0.92), "neon_pink")  # name badge
+    # Puffed sleeves; one arm down, the other holding a tray up with a milkshake on it.
+    for sx in (-1, 1):
+        p.box((0.13, 0.15, 0.11), (sx * 0.25, 0, 0.97), "mint", bevel=0.03)
+    p.box((0.085, 0.095, 0.36), (0.25, 0, 0.74), "skin", bevel=0.02)
+    p.box((0.085, 0.095, 0.38), (-0.27, 0, 1.18), "skin", bevel=0.02)
+    tray_z = 1.39
+    p.cylinder((-0.3, 0, tray_z), 0.18, 0.025, {"side": "chrome", "top": "chrome_light", "bottom": "chrome_dark"},
+               segments=10)
+    p.cylinder((-0.3, 0, tray_z + 0.025), 0.04, 0.16, {"side": "chrome_light", "top": "neon_pink"},
+               radius_top=0.06, segments=8)
+    p.cylinder((-0.3, 0, tray_z + 0.185), 0.062, 0.04, "white", radius_top=0.04, segments=8)
+    p.box((0.04, 0.04, 0.04), (-0.3, 0, tray_z + 0.24), "red", bevel=0.01)
+    p.box((0.015, 0.015, 0.14), (-0.27, 0.02, tray_z + 0.25), "red", rot=(0, 15, 0))
+    # Head with ponytail, bangs and a paper cap.
+    p.box((0.13, 0.11, 0.06), (0, 0, 1.05), "skin")
+    y = head(p, 1.26)
+    eyes(p, 1.27, y, size=(0.05, 0.07), shine=True)
+    for sx in (-1, 1):
+        p.box((0.06, 0.02, 0.015), (sx * 0.085, y + 0.005, 1.33), "black")
+        p.box((0.05, 0.01, 0.03), (sx * 0.12, y + 0.002, 1.2), "blush")
+    nose(p, 1.23, y)
+    mouth(p, 1.16, y, width=0.08, col="red_dark", smile=20)
+    p.box((0.41, 0.37, 0.12), (0, -0.01, 1.43), "wood", bevel=0.04)
+    p.box((0.41, 0.08, 0.3), (0, -0.15, 1.29), "wood", bevel=0.02)
+    p.box((0.4, 0.06, 0.07), (0, 0.155, 1.4), "wood", bevel=0.015)
+    p.box((0.13, 0.12, 0.3), (0, -0.25, 1.28), "wood", bevel=0.04, rot=(-25, 0, 0))
+    p.box((0.15, 0.08, 0.05), (0, -0.2, 1.41), "neon_pink")
+    p.prism_xz([(-0.17, 1.48), (0.17, 1.48), (0.12, 1.61), (-0.12, 1.61)], -0.07, 0.07,
+               {"side": "pink_dark", "front": "neon_pink", "back": "neon_pink", "top": "neon_pink"})
+    return p
+
+
+# ---------------------------------------------------------------------------
+# The commuter in five styles, from square to round. Same character every time:
+# mustard mac, brown flat cap, newspaper under the arm, worried face, sweat drop.
+# ---------------------------------------------------------------------------
+
+MAC = {"front": "mustard", "back": "mustard", "top": "mustard", "side": "crust", "bottom": "crust_dark"}
+MAC_ROUND = {"top": "mustard", "side": "mustard", "front": "mustard", "back": "mustard", "bottom": "crust"}
+
+
+def commuter_voxel():
+    """Pure cubes on a 0.1 grid, no chamfers: a pixel-art figure in 3D."""
+    p = Prop("commuter_voxel")
+    for sx in (-1, 1):
+        p.box((0.15, 0.25, 0.1), (sx * 0.1, 0.025, 0.05), "black")
+        p.box((0.15, 0.15, 0.2), (sx * 0.1, 0, 0.2), "coffee")
+    # Mac flares in steps: a wide hem slab under the body.
+    p.box((0.6, 0.35, 0.2), (0, 0, 0.4), MAC)
+    p.box((0.5, 0.3, 0.6), (0, 0, 0.8), MAC)
+    p.box((0.5, 0.31, 0.05), (0, 0, 0.725), "crust_dark")
+    p.box((0.05, 0.01, 0.05), (0, 0.16, 0.725), "coffee")
+    for z in (0.85, 0.95):
+        p.box((0.05, 0.01, 0.05), (0, 0.155, z), "crust_dark")
+    p.box((0.3, 0.25, 0.05), (0, 0.03, 1.125), "crust")
+    for sx in (-1, 1):
+        p.box((0.1, 0.15, 0.5), (sx * 0.3, 0, 0.85), MAC)
+        p.box((0.1, 0.1, 0.1), (sx * 0.3, 0.0, 0.55), "skin")
+    p.box((0.05, 0.3, 0.2), (0.375, 0.0, 0.85), {"side": "white", "top": "chrome_light"})
+    p.box((0.01, 0.2, 0.02), (0.4, 0.0, 0.88), "chrome")
+    p.box((0.01, 0.2, 0.02), (0.4, 0.0, 0.82), "chrome")
+    # Head: a 0.4 cube with a pixel face.
+    p.box((0.4, 0.4, 0.4), (0, 0, 1.35), {"side": "skin", "top": "skin", "front": "skin", "back": "skin",
+                                          "bottom": "skin_shadow"})
+    for sx in (-1, 1):
+        p.box((0.05, 0.1, 0.1), (sx * 0.225, 0, 1.33), "skin_shadow")
+    y = 0.2
+    for sx in (-1, 1):
+        p.box((0.05, 0.02, 0.1), (sx * 0.075, y + 0.005, 1.36), "black")
+        # Worried brows: the inner pixel sits one step higher.
+        p.box((0.05, 0.02, 0.025), (sx * 0.05, y + 0.005, 1.4875), "coffee")
+        p.box((0.05, 0.02, 0.025), (sx * 0.1, y + 0.005, 1.4625), "coffee")
+    p.box((0.05, 0.05, 0.05), (0, y + 0.02, 1.3), "skin_shadow")
+    for i, dz in enumerate((0.0, 0.025, 0.0, 0.025)):
+        p.box((0.025, 0.02, 0.025), (-0.0375 + i * 0.025, y + 0.005, 1.2 + dz), "red_deep")
+    # Cap: crown slab, top slab, brim.
+    p.box((0.45, 0.45, 0.1), (0, -0.01, 1.6), {"side": "wood", "top": "wood", "front": "wood",
+                                               "bottom": "maroon"})
+    p.box((0.35, 0.35, 0.05), (0, -0.03, 1.675), "wood")
+    p.box((0.4, 0.15, 0.05), (0, 0.27, 1.575), "maroon")
+    # Sweat drop: two voxels.
+    p.box((0.05, 0.05, 0.05), (-0.25, 0.1, 1.5), glow("neon_blue"))
+    p.box((0.05, 0.05, 0.05), (-0.25, 0.1, 1.45), glow("neon_blue"))
+    return p
+
+
+def commuter_angular():
+    """Sharp facets and points: broad shoulders, thin legs, a long pointed cap peak."""
+    return draw_commuter_angular(Prop("commuter_angular"))
+
+
+def draw_commuter_angular(p):
+    """Draws the angular commuter into p: a Prop for one static mesh, or a PartRouter for the
+    jointed player model. Setting p.part picks the body part the next pieces belong to; a
+    plain Prop just ignores it. His right side is +X (he faces +Y)."""
+    for sx in (-1, 1):
+        p.part = "LegR" if sx > 0 else "LegL"
+        x = sx * 0.08
+        p.prism([(-0.08, 0.0), (0.2, 0.0), (0.04, 0.08), (-0.08, 0.08)], "yz", x - 0.05, x + 0.05, "black")
+        p.box((0.08, 0.09, 0.42), (x, 0, 0.29), "coffee", rot=(0, sx * 4, 0))
+    # Mac: narrow at the hem, sharp shoulders, a V of lapels.
+    p.part = "Body"
+    p.prism_xz([(-0.2, 0.42), (0.2, 0.42), (0.26, 0.78), (0.34, 1.1), (0.2, 1.16), (-0.2, 1.16),
+                (-0.34, 1.1), (-0.26, 0.78)], -0.14, 0.14, MAC)
+    p.box((0.52, 0.29, 0.05), (0, 0, 0.76), "crust_dark")
+    p.prism_xz([(-0.03, 0.79), (0.03, 0.79), (0.0, 0.73)], 0.142, 0.15, "coffee")
+    for sx in (-1, 1):
+        p.part = "Body"
+        p.prism_xz([(0.0, 0.84), (sx * 0.14, 1.16), (sx * 0.04, 1.16)], 0.142, 0.155, "crust")
+        # Tapered arms ending in diamond hands.
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        p.prism_xz([(sx * 0.3, 1.1), (sx * 0.39, 1.08), (sx * 0.37, 0.62), (sx * 0.32, 0.62)], -0.06, 0.06, MAC)
+        p.box((0.07, 0.07, 0.07), (sx * 0.345, 0, 0.57), "skin", rot=(0, 45, 0))
+    # The newspaper is tucked under his right arm, so it moves with it.
+    p.part = "ArmR"
+    p.box((0.03, 0.26, 0.2), (0.43, 0.0, 0.86), {"side": "white", "top": "chrome_light"}, rot=(0, -12, 0))
+    # Head: a tall hexagon with a pointed chin and a wedge nose.
+    p.part = "Head"
+    head = {"front": "skin", "back": "skin", "top": "skin", "side": "skin_shadow", "bottom": "skin_shadow"}
+    p.prism_xz([(-0.05, 1.17), (0.05, 1.17), (0.17, 1.28), (0.16, 1.5), (-0.16, 1.5), (-0.17, 1.28)],
+               -0.15, 0.15, head)
+    y = 0.15
+    p.prism([(y, 1.37), (y + 0.1, 1.29), (y, 1.27)], "yz", -0.025, 0.025, "skin_shadow")
+    for sx in (-1, 1):
+        p.prism_xz([(sx * 0.03, 1.39), (sx * 0.12, 1.355), (sx * 0.1, 1.32), (sx * 0.04, 1.34)], y, y + 0.01,
+                   "black")
+        p.box((0.09, 0.01, 0.018), (sx * 0.085, y + 0.005, 1.44), "coffee", rot=(0, sx * 20, 0))
+    p.prism_xz([(-0.05, 1.22), (0.05, 1.22), (0.0, 1.25)], y, y + 0.01, "red_deep")
+    # Cap with a long sharp peak, sloping down at the front.
+    p.prism([(-0.18, 1.49), (0.17, 1.49), (0.13, 1.62), (-0.16, 1.64)], "yz", -0.18, 0.18,
+            {"side": "wood", "top": "wood", "front": "wood", "back": "wood", "bottom": "maroon"})
+    p.prism([(0.1, 1.5), (0.31, 1.49), (0.12, 1.55)], "yz", -0.15, 0.15, "maroon")
+    p.box((0.05, 0.05, 0.05), (-0.22, 0.1, 1.42), glow("neon_blue"), rot=(0, 45, 0))
+    return p
+
+
+def commuter_chibi():
+    """Huge head, tiny body: the head is about 40% of his height."""
+    p = Prop("commuter_chibi")
+    for sx in (-1, 1):
+        p.box((0.13, 0.19, 0.07), (sx * 0.08, 0.02, 0.035), "black", bevel=0.025)
+        p.box((0.1, 0.11, 0.16), (sx * 0.08, 0, 0.14), "coffee")
+    p.prism_xz([(-0.21, 0.2), (0.21, 0.2), (0.17, 0.74), (-0.17, 0.74)], -0.13, 0.13, MAC)
+    p.box((0.38, 0.27, 0.05), (0, 0, 0.46), "crust_dark")
+    p.box((0.05, 0.02, 0.04), (0, 0.135, 0.46), "coffee")
+    for sx in (-1, 1):
+        p.box((0.09, 0.11, 0.3), (sx * 0.22, 0, 0.56), MAC, bevel=0.025)
+        p.box((0.08, 0.09, 0.08), (sx * 0.23, 0.01, 0.39), "skin", bevel=0.025)
+    p.box((0.035, 0.22, 0.16), (0.29, 0.02, 0.56), {"side": "white", "top": "chrome_light"})
+    y = head(p, 1.06, size=(0.6, 0.52, 0.6), ears=False)
+    for sx in (-1, 1):
+        p.box((0.05, 0.1, 0.14), (sx * 0.31, 0, 1.04), "skin_shadow", bevel=0.015)
+    eyes(p, 1.08, y, dx=0.12, size=(0.08, 0.12), shine=True)
+    for sx in (-1, 1):
+        p.box((0.12, 0.02, 0.03), (sx * 0.125, y + 0.005, 1.2), "coffee", rot=(0, sx * 15, 0))
+        p.box((0.06, 0.01, 0.035), (sx * 0.19, y + 0.002, 0.98), "blush")
+    nose(p, 1.0, y)
+    mouth(p, 0.9, y, width=0.09, smile=-15)
+    p.box((0.64, 0.56, 0.14), (0, -0.01, 1.4), {"side": "wood", "top": "wood", "front": "wood",
+                                                "bottom": "maroon"}, bevel=0.06)
+    p.box((0.5, 0.2, 0.04), (0, 0.33, 1.345), "maroon", bevel=0.015)
+    p.box((0.06, 0.04, 0.09), (-0.33, 0.16, 1.2), glow("neon_blue"), rot=(0, 45, 0), bevel=0.015)
+    return p
+
+
+def commuter_peg():
+    """A wooden peg-doll toy: one tapered cylinder for the body, a ball for the head."""
+    p = Prop("commuter_peg")
+    for sx in (-1, 1):
+        sphere(p, (sx * 0.1, 0.06, 0.05), 0.09, "black", segments=10, rings=5, scale=(1, 1.3, 0.6))
+    p.cylinder((0, 0, 0.0), 0.23, 0.3, {"side": "coffee", "top": "coffee", "bottom": "black"}, segments=14)
+    p.cylinder((0, 0, 0.3), 0.25, 0.78, MAC_ROUND, radius_top=0.2, segments=14)
+    p.cylinder((0, 0, 0.3), 0.255, 0.04, "crust", radius_top=0.253, segments=14)
+    p.cylinder((0, 0, 0.62), 0.235, 0.06, "crust_dark", radius_top=0.232, segments=14)
+    p.box((0.05, 0.03, 0.045), (0, 0.235, 0.65), "coffee")
+    for z in (0.8, 0.92):
+        sphere(p, (0, 0.215, z), 0.018, "crust_dark", segments=6, rings=4)
+    p.cylinder((0, 0, 1.06), 0.21, 0.07, "crust", radius_top=0.15, segments=14)
+    # Painted-on arms: rounded sleeves flat to the body, ball hands.
+    for sx in (-1, 1):
+        sphere(p, (sx * 0.25, 0, 0.82), 0.065, MAC_ROUND, segments=8, rings=6, scale=(1, 1, 3.3))
+        sphere(p, (sx * 0.26, 0.02, 0.6), 0.055, "skin", segments=8, rings=5)
+    p.box((0.035, 0.24, 0.18), (0.33, 0.03, 0.8), {"side": "white", "top": "chrome_light"}, bevel=0.01)
+    # Ball head with a painted face.
+    hz = 1.33
+    sphere(p, (0, 0, hz), 0.2, {"side": "skin", "top": "skin", "front": "skin", "back": "skin",
+                                 "bottom": "skin_shadow"}, segments=14, rings=8)
+    y = 0.19
+    for sx in (-1, 1):
+        sphere(p, (sx * 0.07, y - 0.01, hz + 0.02), 0.025, "black", segments=8, rings=5, scale=(1, 0.5, 1.3))
+        p.box((0.07, 0.02, 0.018), (sx * 0.075, y - 0.015, hz + 0.09), "coffee", rot=(0, sx * 15, 0))
+        sphere(p, (sx * 0.2, 0, hz), 0.04, "skin_shadow", segments=8, rings=4, scale=(0.6, 1, 1.2))
+    sphere(p, (0, y + 0.01, hz - 0.03), 0.03, "skin_shadow", segments=8, rings=4)
+    p.box((0.06, 0.02, 0.018), (0, y - 0.02, hz - 0.1), "red_deep")
+    # Cap: a short cylinder crown with a domed top and a round peak.
+    p.cylinder((0, 0, hz + 0.1), 0.215, 0.07, {"side": "wood", "top": "wood", "bottom": "maroon"},
+               radius_top=0.21, segments=14)
+    sphere(p, (0, -0.01, hz + 0.17), 0.21, "wood", segments=14, rings=6, scale=(1, 1, 0.4))
+    peak = p.cylinder((0, 0.17, hz + 0.1), 0.13, 0.03, "maroon", segments=12)
+    squash(p, peak, (1.3, 0.8, 1), (0, 0.17, hz + 0.1))
+    sphere(p, (-0.2, 0.12, hz + 0.1), 0.03, glow("neon_blue"), segments=8, rings=5, scale=(1, 0.7, 1.5))
+    return p
+
+
+def commuter_round():
+    """Soft and round: a bean of a body, ball head, sausage arms, no straight edges."""
+    p = Prop("commuter_round")
+    for sx in (-1, 1):
+        sphere(p, (sx * 0.1, 0.04, 0.05), 0.08, "black", segments=10, rings=5, scale=(1, 1.4, 0.65))
+        p.cylinder((sx * 0.1, 0, 0.06), 0.06, 0.3, "coffee", segments=8)
+    # Bean body: an ellipsoid mac, with an oval belt round its middle.
+    bz = 0.72
+    sphere(p, (0, 0, bz), 0.3, MAC_ROUND, segments=14, rings=10, scale=(0.95, 0.76, 1.45))
+    belt = p.cylinder((0, 0, 0.67), 0.29, 0.06, "crust_dark", segments=14)
+    squash(p, belt, (1.0, 0.8, 1), (0, 0, 0.7))
+    sphere(p, (0, 0.225, 0.7), 0.03, "coffee", segments=8, rings=4, scale=(1.2, 0.6, 1))
+    for z in (0.84, 0.97):
+        sphere(p, (0, 0.212, z), 0.018, "crust_dark", segments=6, rings=4)
+    for sx in (-1, 1):
+        sphere(p, (sx * 0.31, 0, 0.82), 0.07, MAC_ROUND, segments=8, rings=6, scale=(1, 1, 3.2),
+               rot=(0, -sx * 8, 0))
+        sphere(p, (sx * 0.34, 0.01, 0.58), 0.058, "skin", segments=8, rings=5)
+    p.box((0.04, 0.26, 0.19), (0.39, 0.02, 0.82), {"side": "white", "top": "chrome_light"}, bevel=0.015)
+    # Round head and face.
+    hz = 1.34
+    sphere(p, (0, 0, hz), 0.21, {"side": "skin", "top": "skin", "front": "skin", "back": "skin",
+                                 "bottom": "skin_shadow"}, segments=14, rings=9, scale=(1, 0.95, 1))
+    for sx in (-1, 1):
+        sphere(p, (sx * 0.075, 0.17, hz + 0.02), 0.03, "black", segments=8, rings=5, scale=(1, 0.6, 1.3))
+        p.box((0.075, 0.03, 0.02), (sx * 0.08, 0.17, hz + 0.1), "coffee", rot=(0, sx * 15, 0))
+        sphere(p, (sx * 0.21, 0, hz), 0.045, "skin_shadow", segments=8, rings=5, scale=(0.6, 1, 1.2))
+        sphere(p, (sx * 0.13, 0.15, hz - 0.06), 0.03, "blush", segments=8, rings=4, scale=(1.3, 0.5, 0.8))
+    sphere(p, (0, 0.2, hz - 0.03), 0.035, "skin_shadow", segments=8, rings=5)
+    sphere(p, (0, 0.18, hz - 0.11), 0.03, "red_deep", segments=8, rings=4, scale=(1.4, 0.5, 0.5))
+    # Squashy round cap with a soft peak.
+    sphere(p, (0, -0.01, hz + 0.12), 0.225, {"top": "wood", "side": "wood", "front": "wood", "back": "wood",
+                                              "bottom": "maroon"}, segments=14, rings=8, scale=(1.05, 1.05, 0.5))
+    peak = p.cylinder((0, 0.15, hz + 0.1), 0.13, 0.035, "maroon", segments=12)
+    squash(p, peak, (1.35, 0.85, 1), (0, 0.15, hz + 0.1))
+    sphere(p, (-0.21, 0.12, hz + 0.1), 0.032, glow("neon_blue"), segments=8, rings=5, scale=(1, 0.7, 1.5))
+    return p
+
+
+CONCEPTS = {f.__name__: f for f in (
+    commuter, letterman, propeller_kid, alien, carhop,
+    commuter_voxel, commuter_angular, commuter_chibi, commuter_peg, commuter_round,
+)}
+
+
+# ---------------------------------------------------------------------------
+# The player model: the angular commuter split into jointed parts
+# ---------------------------------------------------------------------------
+
+PLAYER_GLB = os.path.join(kit.ROOT, "assets", "characters", "player", "commuter.glb")
+
+# Part -> (pivot in model space, parent part). Each part's mesh is built around its pivot,
+# so rotating the node in Godot swings it from the hip, shoulder or neck.
+PLAYER_PARTS = {
+    "Body": ((0.0, 0.0, 0.5), None),
+    "Head": ((0.0, 0.0, 1.17), "Body"),
+    "ArmL": ((-0.345, 0.0, 1.08), "Body"),
+    "ArmR": ((0.345, 0.0, 1.08), "Body"),
+    "LegL": ((-0.08, 0.0, 0.5), None),
+    "LegR": ((0.08, 0.0, 0.5), None),
+}
+
+
+class PartRouter:
+    """Sends each primitive to the Prop of the current part (set p.part), so one drawing
+    function produces a model split into separately movable meshes."""
+
+    def __init__(self, parts):
+        self.parts = {name: Prop(name) for name in parts}
+        self.part = next(iter(parts))
+
+    def __getattr__(self, attr):
+        return getattr(self.parts[self.part], attr)
+
+
+def export_player():
+    """Writes assets/characters/player/commuter.glb: one mesh node per part, origins at the
+    joints. Body parents Head and both arms; the legs hang off the scene root."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    materials = [kit.palette_material("Palette"), kit.palette_material("PaletteGlow", emissive=True)]
+    router = draw_commuter_angular(PartRouter(PLAYER_PARTS))
+    objs, used, tris = {}, set(), 0
+    for name, (pivot, _parent) in PLAYER_PARTS.items():
+        prop = router.parts[name]
+        bmesh.ops.translate(prop.bm, vec=-Vector(pivot), verts=prop.bm.verts)
+        obj = prop.build_objects(materials)[0]
+        used.update(prop.material_names)
+        tris += sum(len(poly.vertices) - 2 for poly in obj.data.polygons)
+        objs[name] = obj
+    for name, (pivot, parent) in PLAYER_PARTS.items():
+        obj = objs[name]
+        if parent:
+            obj.parent = objs[parent]
+            obj.location = Vector(pivot) - Vector(PLAYER_PARTS[parent][0])
+        else:
+            obj.location = pivot
+    for obj in objs.values():
+        obj.select_set(True)
+    os.makedirs(os.path.dirname(PLAYER_GLB), exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=PLAYER_GLB, export_format="GLB", use_selection=True,
+                              export_yup=True, export_materials="EXPORT",
+                              export_image_format="NONE")
+    kit.write_import_settings(PLAYER_GLB, [m for m in kit.MATERIALS if m in used])
+    print(f"BUILT player: {tris} tris, parts {list(PLAYER_PARTS)} -> {PLAYER_GLB}")
+
+
+def write_wrapper_scene(name):
+    path = os.path.join(SCENE_DIR, name + ".tscn")
+    if os.path.exists(path):
+        return
+    os.makedirs(SCENE_DIR, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write('[gd_scene format=3]\n\n'
+                f'[ext_resource type="PackedScene" path="res://assets/characters/concepts/{name}.glb" '
+                'id="1_model"]\n\n'
+                f'[node name="{kit.camel(name)}" instance=ExtResource("1_model")]\n')
+
+
+def export(prop):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    materials = [kit.palette_material("Palette"), kit.palette_material("PaletteGlow", emissive=True)]
+    objs = prop.build_objects(materials)
+    for o in objs:
+        o.select_set(True)
+    path = os.path.join(OUT_DIR, prop.name + ".glb")
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True,
+                              export_yup=True, export_materials="EXPORT",
+                              export_image_format="NONE")
+    kit.write_import_settings(path, prop.material_names)
+    write_wrapper_scene(prop.name)
+    tris = sum(len(p.vertices) - 2 for p in objs[0].data.polygons)
+    print(f"BUILT {prop.name}: {tris} tris, materials {prop.material_names} -> {path}")
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    names = argv or ["player", *CONCEPTS]
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for name in names:
+        if name == "player":
+            export_player()
+        elif name in CONCEPTS:
+            export(CONCEPTS[name]())
+        else:
+            raise SystemExit(f"Unknown model {name!r}. Known: player, {', '.join(CONCEPTS)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/worlds/levels/1_diner_world.tscn" id="1_diner"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/commuter_voxel.tscn" id="2_voxel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/commuter_angular.tscn" id="3_angular"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/commuter_chibi.tscn" id="4_chibi"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/commuter_peg.tscn" id="5_peg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/concepts/commuter_round.tscn" id="6_round"]
+
+[node name="CommuterStylesGarden" instance=ExtResource("1_diner")]
+
+[node name="Waiter" parent="." index="10"]
+process_mode = 4
+visible = false
+
+[node name="Cook" parent="." index="11"]
+process_mode = 4
+visible = false
+
+[node name="CommuterStyles" type="Node3D" parent="."]
+
+[node name="Voxel" parent="CommuterStyles" instance=ExtResource("2_voxel")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, -6)
+
+[node name="Angular" parent="CommuterStyles" instance=ExtResource("3_angular")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1, 0, -6)
+
+[node name="Chibi" parent="CommuterStyles" instance=ExtResource("4_chibi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -6)
+
+[node name="Peg" parent="CommuterStyles" instance=ExtResource("5_peg")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1, 0, -6)
+
+[node name="Round" parent="CommuterStyles" instance=ExtResource("6_round")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, -6)
+
+[node name="CloseUpCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.891007, 0.45399, 0, -0.45399, 0.891007, 0, 2.2, -3.4)
+fov = 62.0

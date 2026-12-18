@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-ProjectBrown is a 3D stealth game in Godot 4.8 (GDScript only, Forward+ renderer). It's a remake and continuation of the user's final-year university project, "Drop & Run" (trailer: https://youtu.be/4cWcLQsMH3A). The player sneaks past patrolling guards, reaches a **Goal** area, then returns to the **Start** area to win. Main scene: `res://scenes/worlds/levels/0_tutorial_world.tscn`.
+ProjectBrown is a 3D stealth game in Godot 4.8 (GDScript only, Forward+ renderer). It's a remake and continuation of the user's final-year university project, "Drop & Run" (trailer: https://youtu.be/4cWcLQsMH3A). The player sneaks past patrolling guards, reaches a **Goal** area, then returns to the **Start** area to win. Main scene: `res://scenes/worlds/levels/1_diner_world.tscn`, the diner level.
 
 ## Commands
 
@@ -48,6 +48,8 @@ GUT fails a test on any engine error logged during it. Level loads log the stale
 ./tools/screenshot/screenshot.ps1                                   # main scene, one shot after 2 s
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_guard_ai.tscn -Delay 3
 ./tools/screenshot/screenshot.ps1 -Hold walk_up=1.5,walk_left=0.5 -Shots 3 -Interval 0.5 -Name walk
+./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/levels/1_diner_world.tscn -PlayerAt "6,0,-12" -Name restroom  # start the player elsewhere to see another part of a level
+./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_commuter_styles.tscn -Camera CloseUpCamera  # shoot through a Camera3D in the scene (path from its root)
 ```
 
 Files are named `<Name>_<n>.png` and overwritten on each run. Shots are downscaled to 1280 px wide by default (`-MaxWidth 0` turns that off). A window briefly appears on the user's screen while it runs. The script behind it is `tools/screenshot/screenshot.gd`, a `SceneTree` script run with `-s`, so the project's autoloads still load.
@@ -55,7 +57,7 @@ Files are named `<Name>_<n>.png` and overwritten on each run. Shots are downscal
 ## Architecture
 
 ### World scene inheritance
-`scenes/worlds/base_world.tscn` (script `world.gd`) is the base that every playable level inherits. It provides the camera rig, player, sun, the `Environment` `NavigationRegion3D`, the `Goal`/`Start` areas (win logic lives in `world.gd` signal handlers), and the safe-zone static bodies. The gardens in `scenes/worlds/gardens/` are test levels. `0_tutorial_world.tscn` is the real level. Level geometry goes under `Environment` so it gets baked into the navmesh. Guards path through doors using `NavigationLink3D` nodes placed on the door instances.
+`scenes/worlds/base_world.tscn` (script `world.gd`) is the base that every playable level inherits. It provides the camera rig, player, sun, the `Environment` `NavigationRegion3D`, the `Goal`/`Start` areas (win logic lives in `world.gd` signal handlers), and the safe-zone static bodies. The gardens in `scenes/worlds/gardens/` are test levels. `0_tutorial_world.tscn` is the original blockout level, and `1_diner_world.tscn` is the diner level meant to be played first (see below). Level geometry goes under `Environment` so it gets baked into the navmesh. Guards path through doors using `NavigationLink3D` nodes placed on the door instances.
 
 ### Guard AI (Beehave behaviour trees)
 `scenes/characters/guard/guard.tscn` holds the `BeehaveTree`: Selector → [ChasePlayer, Alert, Patrol] sequences. The work is split across two places:
@@ -64,19 +66,24 @@ Files are named `<Name>_<n>.png` and overwritten on each run. Shots are downscal
 
 Patrol routes are plain `Node3D` parents whose children are waypoints, assigned to a guard instance's `patrol_path` export in the level scene.
 
+### Player model
+The player (`scenes/characters/player/player.tscn`) is still a `CharacterBody3D` with a 1.6 × 0.6 capsule collider. Its visual is `PlayerModel` (`player_model.tscn`): the commuter in a mustard mac, from `assets/characters/player/commuter.glb`. The model is split into parts with origins at the joints: `Body` (parent of `Head`, `ArmL`, `ArmR`), `LegL` and `LegR`. `player_model.gd` animates it from code. It reads the parent's velocity, turns to face the movement, swings the limbs in step with the distance covered and bobs, and when he's still it breathes and glances around. There are no imported animations.
+
 Note: `guard.gd` declares `class_name Player`. `player.gd` has no class_name, so the `Player` type refers to the guard.
 
 ### Physics layers carry gameplay meaning
 Layers are named in `project.godot`: 1 Environment, 2 Player, 3 Enemy, 4 Area, 5 Interactable, 6 Safezone, 7 Door, 8 DoorFrame. The rules that matter:
 - Safe zones are `StaticBody3D` on layer 6. Guards collide with them (guard mask includes 6) but the player doesn't, so guards physically can't enter.
 - `RayToPlayer` masks Environment + Safezone. Walls and safe zones both block line of sight.
-- Doors (`scenes/interactables/door_base.tscn` + `door.gd`) are `RigidBody3D`s on a `HingeJoint3D`, pushed open by player/guard bodies. A motor swings them back once `DoorArea` is clear. `door_01`/`door_02` inherit `door_base`.
+- Doors (`scenes/interactables/door_base.tscn` + `door.gd`) are `RigidBody3D`s on a `HingeJoint3D`, pushed open by player/guard bodies. A motor swings them back once `DoorArea` is clear. `door_01`/`door_02` inherit `door_base`. The player's mask leaves out the door layers (the door collides with the player, not the reverse), so a `locked` door also fills its doorway with an Environment-layer box until `unlock()` is called, for example by a `KeyPickup` (`scenes/interactables/key_pickup.tscn`).
 
 Check the layers and masks whenever you add colliders. Getting them wrong silently breaks vision, safe zones or doors.
 
 ### Levels and assets
 - Structure and furniture pieces (`scenes/structures/`, `scenes/furniture/`) are modular scenes with embedded meshes and their own `StaticBody3D` colliders. They're textured from the `assets_resurrect-64-1x.png` palette atlas. Source models live in `assets.blend` / `assets.glb`.
+- The diner level `1_diner_world.tscn` is generated by `tools/levels/build_diner_level.gd` (`& C:\Godot\Godot_v4.8-stable_win64_console.exe --headless --path . -s tools/levels/build_diner_level.gd`). The script places walls, doors, props and guards, bakes the navmesh and saves the scene. Rerunning it overwrites editor edits to the scene, so make layout changes in the script. The design notes are in `docs/levels/1_diner_world.md`.
 - Diner props are built from code: `tools/blender/build_diner_props.py` is run headless with Blender 5.3 (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe -b --factory-startup --python tools/blender/build_diner_props.py [-- prop ...]`). It writes `assets/props/diner/*.glb`. `scenes/props/diner/*.tscn` instance those files, and `garden_diner_props.tscn` shows them together. The script also writes each `.glb.import` (mapping the `Palette`/`PaletteGlow` materials to `materials/palette.tres`/`palette_glow.tres`) and creates missing prop scenes. Run a headless import afterwards, and keep the `.import` files committed. Art direction and the prop list are in `docs/art/diner_props.md`.
+- Characters are built the same way by `tools/blender/build_characters.py` (`... --python tools/blender/build_characters.py [-- player | <concept> ...]`), which imports the prop kit from `build_diner_props.py`. `player` writes the jointed player model, drawn by `draw_commuter_angular()`. The `p.part = "..."` lines there choose which part each piece belongs to, so add new pieces under the right part. The other functions are static design concepts in `assets/characters/concepts/`, lined up in `garden_player_concepts.tscn` and `garden_commuter_styles.tscn`.
 - Addons: **Beehave** (behaviour trees, plus autoloaded metrics/debugger), **Cyclops Level Builder** (blockout geometry) and **GUT** (tests). Beehave has one local patch: `debug/debugger_messages.gd` `can_send_message()` also checks `EngineDebugger.is_active()`, so running outside the editor doesn't spam "No active debugger" errors. Re-apply it if Beehave is upgraded. Cyclops blocks store their mesh data inline, which is why the garden/level `.tscn` files are thousands of lines. Make geometry changes in the editor, not by hand-editing those files.
 
 ## Working with Godot files

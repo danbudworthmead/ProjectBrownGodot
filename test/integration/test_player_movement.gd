@@ -63,6 +63,18 @@ func test_stops_immediately_on_release() -> void:
 	assert_almost_eq(player.velocity.z, 0.0, 0.001)
 
 
+func test_model_turns_to_face_where_the_player_walks() -> void:
+	var model: Node3D = player.get_node("PlayerModel")
+	Input.action_press("walk_right")
+	await wait_physics_frames(30)
+	assert_almost_eq(-model.global_basis.z, Vector3.RIGHT, Vector3.ONE * 0.02)
+	assert_gt(model.walk_blend, 0.9, "walking pose")
+	Input.action_release("walk_right")
+	await wait_physics_frames(30)
+	assert_almost_eq(-model.global_basis.z, Vector3.RIGHT, Vector3.ONE * 0.02, "still facing right")
+	assert_eq(model.walk_blend, 0.0, "standing pose")
+
+
 func test_stays_on_floor() -> void:
 	await wait_physics_frames(30)
 	assert_true(player.is_on_floor())
