@@ -72,6 +72,8 @@ Game runs don't pop up on the user's screen: by default they start on a hidden W
 - `guard.gd` owns perception and movement. It sets `can_see_player` from a `VisionArea` plus a `RayToPlayer` line-of-sight check, and moves with `NavigationAgent3D`. It exposes `chase_player()`, `follow_path()` and `set_target_position()`.
 - Leaves in `scenes/characters/guard/ai/leaves/` are thin `ActionLeaf`/`ConditionLeaf` scripts. They call the methods above on `actor` and share state through the blackboard. `last_known_player_location` is the key that drives the Alert sequence.
 
+Guards are in the `guards` group (set in `guard.tscn`). When a guard can see the player and gets within `catch_distance` (1 m, measured along the ground), it emits `caught_player`. `world.gd` connects to its own guards in `_ready`, sets `is_game_over`, emits `game_over` and opens `GameOverScreen` (`scenes/ui/game_over_screen.tscn`, instanced in `base_world`). That screen pauses the tree and reloads the scene on `ui_accept`. Tests set its `pause_game` to false, because a paused tree stops GUT too. A player inside a safe zone or behind a wall can't be caught, because the catch needs `can_see_player`.
+
 Patrol routes are plain `Node3D` parents whose children are waypoints, assigned to a guard instance's `patrol_path` export in the level scene.
 
 ### Player model

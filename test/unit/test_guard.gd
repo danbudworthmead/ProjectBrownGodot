@@ -74,3 +74,54 @@ func test_cannot_see_player_who_is_outside_vision_area() -> void:
 	guard.can_see_player = true
 	guard.update_can_see_player()
 	assert_false(guard.can_see_player)
+
+
+func _put_visible_player_at(position: Vector3) -> Node3D:
+	var player: Node3D = add_child_autofree(Node3D.new())
+	player.global_position = position
+	guard.player = player
+	guard.player_in_area = true
+	guard.can_see_player = true
+	return player
+
+
+func test_catches_visible_player_within_catch_distance() -> void:
+	watch_signals(guard)
+	var player := _put_visible_player_at(Vector3(0.8, 0, 0))
+	guard.check_caught_player()
+	assert_true(guard.has_caught_player)
+	assert_signal_emitted_with_parameters(guard, "caught_player", [player])
+
+
+func test_catch_distance_ignores_height() -> void:
+	_put_visible_player_at(Vector3(0.8, 3, 0))
+	guard.check_caught_player()
+	assert_true(guard.has_caught_player)
+
+
+func test_does_not_catch_player_beyond_catch_distance() -> void:
+	watch_signals(guard)
+	_put_visible_player_at(Vector3(1.5, 0, 0))
+	guard.check_caught_player()
+	assert_false(guard.has_caught_player)
+	assert_signal_not_emitted(guard, "caught_player")
+
+
+func test_does_not_catch_player_it_cannot_see() -> void:
+	watch_signals(guard)
+	_put_visible_player_at(Vector3(0.5, 0, 0))
+	guard.can_see_player = false
+	guard.check_caught_player()
+	assert_signal_not_emitted(guard, "caught_player")
+
+
+func test_catches_player_only_once() -> void:
+	watch_signals(guard)
+	_put_visible_player_at(Vector3(0.5, 0, 0))
+	guard.check_caught_player()
+	guard.check_caught_player()
+	assert_signal_emit_count(guard, "caught_player", 1)
+
+
+func test_guard_is_in_guards_group() -> void:
+	assert_true(guard.is_in_group(World.GUARD_GROUP))

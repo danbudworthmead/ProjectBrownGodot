@@ -1,7 +1,26 @@
 class_name World extends Node3D
 
 
+## Emitted once, when a guard in this world catches the player.
+signal game_over
+
+
+const GUARD_GROUP := &"guards"
+
+
 var has_reached_goal: bool = false
+var has_won := false
+var is_game_over := false
+
+
+@onready var game_over_screen: GameOverScreen = get_node_or_null("GameOverScreen")
+
+
+func _ready() -> void:
+	# Guards join the group in guard.tscn. Only listen to this world's own guards.
+	for guard in get_tree().get_nodes_in_group(GUARD_GROUP):
+		if is_ancestor_of(guard):
+			guard.caught_player.connect(_on_guard_caught_player)
 
 
 func _on_goal_body_entered(_body: Node3D) -> void:
@@ -13,3 +32,14 @@ func _on_start_body_entered(_body: Node3D) -> void:
 	print("Player entered start")
 	if has_reached_goal:
 		print("Game won!")
+		has_won = true
+
+
+func _on_guard_caught_player(_body: Node3D) -> void:
+	if is_game_over or has_won:
+		return
+	print("Caught by a guard!")
+	is_game_over = true
+	game_over.emit()
+	if game_over_screen:
+		game_over_screen.open()

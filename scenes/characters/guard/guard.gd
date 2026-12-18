@@ -1,6 +1,10 @@
 class_name Player extends CharacterBody3D
 
 
+## Emitted once, when the guard gets within catch_distance of a player it can see.
+signal caught_player(body: Node3D)
+
+
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 @onready var ray_to_player: RayCast3D = $RayToPlayer
 
@@ -9,17 +13,21 @@ class_name Player extends CharacterBody3D
 @export var speed: float
 @export var turn_speed: float
 @export var player: Node3D
+## How close, measured along the ground, the guard has to get to a player it can see to catch them.
+@export var catch_distance: float = 1.0
 
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var player_in_area := false
 var can_see_player := false
 var patrol_path_index = 0
+var has_caught_player := false
 
 
 func _physics_process(delta):
 	update_can_see_player()
-	
+	check_caught_player()
+
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -84,6 +92,18 @@ func update_can_see_player() -> void:
 	ray_to_player.target_position = to_local(ray_target_position)
 	
 	can_see_player = ray_to_player.is_colliding() == false
+
+
+# A player the guard can't see (behind a wall or inside a safe zone) can't be caught,
+# however close they are.
+func check_caught_player() -> void:
+	if has_caught_player or not can_see_player:
+		return
+	var offset := player.global_position - global_position
+	offset.y = 0
+	if offset.length() <= catch_distance:
+		has_caught_player = true
+		caught_player.emit(player)
 
 
 func _on_vision_area_body_entered(body: Node3D) -> void:
