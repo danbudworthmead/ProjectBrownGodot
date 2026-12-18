@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://l6ote5o5y3st"]
+[gd_scene load_steps=16 format=3 uid="uid://l6ote5o5y3st"]
 
 [ext_resource type="Script" uid="uid://014kd1x5n3lb" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
 [ext_resource type="Script" uid="uid://chy5w3mk818nn" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_mo76h"]
@@ -11,13 +11,7 @@
 [ext_resource type="Script" uid="uid://d4kx5p1tqvod6" path="res://scenes/characters/guard/ai/leaves/blackboard_has_key_condition.gd" id="8_l3tho"]
 [ext_resource type="Script" uid="uid://100m5n40p6t3" path="res://scenes/characters/guard/ai/leaves/follow_patrol_path.gd" id="9_nr55y"]
 [ext_resource type="Script" uid="uid://h7o86mbkkyeb" path="res://scenes/characters/guard/ai/leaves/blackboard_erase_key_action.gd" id="10_yxlcd"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puvr3"]
-albedo_color = Color(0.717378, 0.200504, 0.153731, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_4fnfk"]
-radius = 0.3
-height = 1.6
+[ext_resource type="Script" path="res://scenes/characters/guard/guard_model.gd" id="11_model"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_32h6g"]
 radius = 0.3
@@ -36,10 +30,8 @@ script = ExtResource("1_2mcba")
 speed = 3.0
 turn_speed = 6.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-material_override = SubResource("StandardMaterial3D_puvr3")
-mesh = SubResource("CapsuleMesh_4fnfk")
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("11_model")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

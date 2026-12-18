@@ -46,7 +46,7 @@ Safe zones teach themselves. The sidewalk and doorway are safe, the restroom is 
 
 ## Things to know
 
-- **There's no fail state yet.** A guard who spots the player chases him and physically blocks the way, but nothing resets the level. The tuning above assumes being seen should mean failing.
+- **Being caught ends the game.** A guard who spots the player chases him, and catching him opens the game over screen. The tuning above assumes being seen should mean failing.
 - **Navigation links:** the kitchen door has a `NavigationLink3D`, because the closed door cuts the navmesh. The restroom door has no link on purpose: guards never need to go in.
 - **Navmesh:** baked by the script, with an agent radius of 0.5 and an agent height of 1.5, which are multiples of the 0.25 cell size. Walkways narrower than about 1.75 m vanish from the navmesh at that radius. That cut the kitchen in two once already, so check paths after moving kitchen furniture.
 - **Tests:**
@@ -57,6 +57,6 @@ Safe zones teach themselves. The sidewalk and doorway are safe, the restroom is 
 ## Ideas for later
 
 - A fail state, a goal marker, or a sign on the restroom door saying the key is in the kitchen, so a first-time player knows where to go.
-- A way to tell a guard has noticed you: a "?" over his head or a visible vision cone.
+- A visible vision cone. Guards already show a "!" when they spot you and a "?" while they search (see `docs/art/guards.md`).
 - A sound or a moment of feedback when the key is picked up and when the door unlocks.
 - Bloom in the world `Environment`, so the neon and the key actually glow.

@@ -361,7 +361,7 @@ func place_goal_and_safe_zones() -> void:
 	# entrance all keep their base_world positions.
 
 
-func add_guard(name: String, pos: Vector3, speed: float, waypoints: Array) -> void:
+func add_guard(name: String, outfit: GuardModel.Outfit, pos: Vector3, speed: float, waypoints: Array) -> void:
 	var paths: Node3D = level.get_node_or_null("PatrolPaths")
 	if paths == null:
 		paths = group(level, "PatrolPaths")
@@ -373,6 +373,7 @@ func add_guard(name: String, pos: Vector3, speed: float, waypoints: Array) -> vo
 		path.add_child(m)
 		own(m)
 	var guard := place(GUARD, level, pos, 0, name)
+	guard.outfit = outfit
 	guard.speed = speed
 	guard.patrol_path = path
 
@@ -380,7 +381,7 @@ func add_guard(name: String, pos: Vector3, speed: float, waypoints: Array) -> vo
 func build_guards() -> void:
 	# Waiter: walks the aisle between the booths and the stools, then checks the
 	# restroom corridor. Slip past while his back is turned on the walk west.
-	add_guard("Waiter", Vector3(-4.5, 0, -6.2), 2.5, [
+	add_guard("Waiter", GuardModel.Outfit.WAITER, Vector3(-4.5, 0, -6.2), 2.5, [
 		Vector3(-4.5, 0, -6.2),
 		Vector3(6.2, 0, -6.2),
 		Vector3(6.4, 0, -8.8),
@@ -390,7 +391,7 @@ func build_guards() -> void:
 	# behind the counter towards the register (back to the kitchen door: the moment to
 	# slip in), comes back, and walks the kitchen west past the prep island (hide on
 	# the island's far side). Watch him through the pass-through window.
-	add_guard("Cook", Vector3(-6.0, 0, -11.2), 3.0, [
+	add_guard("Cook", GuardModel.Outfit.COOK, Vector3(-6.0, 0, -11.2), 3.0, [
 		Vector3(-6.0, 0, -11.2),
 		Vector3(2.5, 0, -12.8),
 		Vector3(1.0, 0, -9.2),

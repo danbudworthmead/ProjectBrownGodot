@@ -679,3 +679,4 @@ speed = 2.5
 [node name="Cook" parent="." index="11" unique_id=1807578452 node_paths=PackedStringArray("patrol_path") instance=ExtResource("38_eh07l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -11.2)
 patrol_path = NodePath("../PatrolPaths/CookPath")
+outfit = 1

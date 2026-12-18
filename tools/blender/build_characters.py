@@ -5,9 +5,12 @@ Run headless from the repo root (Blender isn't on PATH):
     & "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe" -b --factory-startup `
         --python tools/blender/build_characters.py                 # everything
     ... --python tools/blender/build_characters.py -- player       # just the player model
+    ... --python tools/blender/build_characters.py -- waiter cook  # just the guards
 
 "player" writes assets/characters/player/commuter.glb: the angular commuter split into
 jointed parts (see PLAYER_PARTS) that scenes/characters/player/player_model.gd animates.
+"waiter" and "cook" write the guards to assets/characters/guards/, jointed the same way
+plus their alert marks (see guard_parts), for scenes/characters/guard/guard_model.gd.
 The rest are static design concepts, one .glb each, from choosing the player's look.
 They reuse the diner prop kit (build_diner_props.py): one flat Resurrect 64 colour per
 face, chunky chamfered boxes, chrome faked with palette colours. Conventions:
@@ -49,6 +52,8 @@ kit.PAL.update({
     "alien": 31,
     "alien_dark": 30,
     "pink_dark": 59,
+    "charcoal": 1,
+    "navy": 44,
 })
 
 
@@ -573,35 +578,300 @@ class PartRouter:
         return getattr(self.parts[self.part], attr)
 
 
-def export_player():
-    """Writes assets/characters/player/commuter.glb: one mesh node per part, origins at the
-    joints. Body parents Head and both arms; the legs hang off the scene root."""
+def export_rig(path, draw, parts):
+    """Draws a jointed model with draw(PartRouter(parts)) and writes it to path: one mesh
+    node per part, origins at the joints, each parented to its parent part."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     materials = [kit.palette_material("Palette"), kit.palette_material("PaletteGlow", emissive=True)]
-    router = draw_commuter_angular(PartRouter(PLAYER_PARTS))
+    router = draw(PartRouter(parts))
     objs, used, tris = {}, set(), 0
-    for name, (pivot, _parent) in PLAYER_PARTS.items():
+    for name, (pivot, _parent) in parts.items():
         prop = router.parts[name]
         bmesh.ops.translate(prop.bm, vec=-Vector(pivot), verts=prop.bm.verts)
         obj = prop.build_objects(materials)[0]
         used.update(prop.material_names)
         tris += sum(len(poly.vertices) - 2 for poly in obj.data.polygons)
         objs[name] = obj
-    for name, (pivot, parent) in PLAYER_PARTS.items():
+    for name, (pivot, parent) in parts.items():
         obj = objs[name]
         if parent:
             obj.parent = objs[parent]
-            obj.location = Vector(pivot) - Vector(PLAYER_PARTS[parent][0])
+            obj.location = Vector(pivot) - Vector(parts[parent][0])
         else:
             obj.location = pivot
     for obj in objs.values():
         obj.select_set(True)
-    os.makedirs(os.path.dirname(PLAYER_GLB), exist_ok=True)
-    bpy.ops.export_scene.gltf(filepath=PLAYER_GLB, export_format="GLB", use_selection=True,
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True,
                               export_yup=True, export_materials="EXPORT",
                               export_image_format="NONE")
-    kit.write_import_settings(PLAYER_GLB, [m for m in kit.MATERIALS if m in used])
-    print(f"BUILT player: {tris} tris, parts {list(PLAYER_PARTS)} -> {PLAYER_GLB}")
+    kit.write_import_settings(path, [m for m in kit.MATERIALS if m in used])
+    print(f"BUILT {os.path.basename(path)}: {tris} tris, parts {list(parts)} -> {path}")
+
+
+def export_player():
+    """Writes assets/characters/player/commuter.glb. Body parents Head and both arms; the
+    legs hang off the scene root."""
+    export_rig(PLAYER_GLB, draw_commuter_angular, PLAYER_PARTS)
+
+
+# ---------------------------------------------------------------------------
+# The guards: the diner's staff, in the commuter's angular style and jointed the same
+# way, so scenes/characters/guard/guard_model.gd can animate them from code. Each also
+# carries two alert marks, "!" and "?", that float over his head.
+# ---------------------------------------------------------------------------
+
+GUARD_DIR = os.path.join(kit.ROOT, "assets", "characters", "guards")
+SKIN = {"front": "skin", "back": "skin", "top": "skin", "side": "skin_shadow", "bottom": "skin_shadow"}
+
+
+def guard_parts(hip_x, hip_z, neck_z, shoulder_x, shoulder_z, mark_z):
+    """Part -> (pivot, parent) for a guard. The marks are their own root parts, pivoting at
+    their base, so the game can pop them in and turn them to face the camera."""
+    return {
+        "Body": ((0.0, 0.0, hip_z), None),
+        "Head": ((0.0, 0.0, neck_z), "Body"),
+        "ArmL": ((-shoulder_x, 0.0, shoulder_z), "Body"),
+        "ArmR": ((shoulder_x, 0.0, shoulder_z), "Body"),
+        "LegL": ((-hip_x, 0.0, hip_z), None),
+        "LegR": ((hip_x, 0.0, hip_z), None),
+        "Exclaim": ((0.0, 0.0, mark_z), None),
+        "Question": ((0.0, 0.0, mark_z), None),
+    }
+
+
+WAITER_PARTS = guard_parts(0.085, 0.52, 1.2, 0.3, 1.12, 1.84)
+COOK_PARTS = guard_parts(0.11, 0.5, 1.18, 0.35, 1.08, 2.0)
+
+
+def stroke(p, x0, z0, x1, z1, y0, y1, col, th, overlap=None):
+    """A bar of thickness th from (x0, z0) to (x1, z1) in front view, from y0 to y1. Its ends
+    run on by overlap (half the thickness each end by default) so joined strokes meet."""
+    length = math.hypot(x1 - x0, z1 - z0) + (th if overlap is None else overlap)
+    angle = math.degrees(math.atan2(-(z1 - z0), x1 - x0))
+    p.box((length, y1 - y0, th), ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), col, rot=(0, angle, 0))
+
+
+def limb(p, a, b, size, col, bevel=0.0):
+    """A box of cross-section size (x, y) running from point a to point b."""
+    a, b = Vector(a), Vector(b)
+    rot = Vector((0, 0, 1)).rotation_difference((b - a).normalized()).to_euler("XYZ")
+    p.box((size[0], size[1], (b - a).length), (a + b) / 2, col, bevel=bevel,
+          rot=[math.degrees(r) for r in rot])
+
+
+def pleat(p, faces, a, b, segments):
+    """Paint the upright faces of a cylinder alternately a and b, like folds of cloth."""
+    for f in faces:
+        n = f.normal
+        if abs(n.z) < 0.5:
+            i = round(math.atan2(n.y, n.x) / (2 * math.pi / segments))
+            f[p.col] = kit.colour_index(a if i % 2 else b)
+
+
+def diamond_hand(p, center, size=0.07):
+    p.box((size, size, size), center, "skin", rot=(0, 45, 0))
+
+
+def draw_marks(p, z):
+    """The alert marks, based at height z: a red "!" for a chase and a mustard "?" for a
+    search. They glow, with a dark backing behind so they read on the white checks."""
+    p.part = "Exclaim"
+    red = glow("red")
+    p.prism_xz([(-0.03, z + 0.15), (0.03, z + 0.15), (0.055, z + 0.44), (-0.055, z + 0.44)], -0.025, 0.025, red)
+    p.box((0.07, 0.05, 0.07), (0, 0, z + 0.06), red, rot=(0, 45, 0))
+    p.prism_xz([(-0.055, z + 0.12), (0.055, z + 0.12), (0.085, z + 0.47), (-0.085, z + 0.47)], -0.045, -0.02,
+               "black")
+    p.box((0.11, 0.025, 0.11), (0, -0.032, z + 0.06), "black", rot=(0, 45, 0))
+
+    p.part = "Question"
+    gold = glow("mustard")
+    # u runs to the viewer's right. Seen from the front, +X is the viewer's left, so x = -u.
+    hook = [(-0.08, 0.35), (-0.045, 0.42), (0.035, 0.44), (0.085, 0.38), (0.075, 0.3), (0.0, 0.245), (0.0, 0.16)]
+    for (u0, v0), (u1, v1) in zip(hook, hook[1:]):
+        stroke(p, -u0, z + v0, -u1, z + v1, -0.025, 0.025, gold, 0.05)
+        stroke(p, -u0, z + v0, -u1, z + v1, -0.045, -0.02, "black", 0.09, overlap=0.03)
+    p.box((0.07, 0.05, 0.07), (0, 0, z + 0.06), gold, rot=(0, 45, 0))
+    p.box((0.11, 0.025, 0.11), (0, -0.032, z + 0.06), "black", rot=(0, 45, 0))
+
+
+def draw_waiter(p):
+    """The waiter: tall and prim, nose in the air. Black waistcoat over white shirtsleeves,
+    red bow tie and soda-fountain cap, a long white bistro apron, a pencil moustache, and a
+    silver tray with a cloche held high on his left hand. His right side is +X."""
+    for sx in (-1, 1):
+        p.part = "LegR" if sx > 0 else "LegL"
+        x = sx * 0.085
+        # Long pointed shoes with a shine on top.
+        p.prism([(-0.08, 0.0), (0.22, 0.0), (0.05, 0.085), (-0.08, 0.085)], "yz", x - 0.05, x + 0.05,
+                {"side": "black", "top": "chrome_dark", "front": "black", "back": "black", "bottom": "black"})
+        p.box((0.085, 0.09, 0.46), (x, 0, 0.31), {"side": "charcoal", "front": "black", "back": "black",
+                                                  "top": "black"}, rot=(0, sx * 3, 0))
+
+    p.part = "Body"
+    p.box((0.3, 0.2, 0.14), (0, 0, 0.53), "black")
+    vest = {"front": "black", "back": "black", "top": "black", "side": "charcoal", "bottom": "charcoal"}
+    p.prism_xz([(-0.16, 0.56), (0.16, 0.56), (0.19, 0.82), (0.28, 1.1), (0.16, 1.17), (-0.16, 1.17),
+                (-0.28, 1.1), (-0.19, 0.82)], -0.12, 0.12, vest)
+    # Shirt front, wing collar and bow tie in the V of the waistcoat.
+    p.prism_xz([(-0.085, 1.17), (0.085, 1.17), (0.0, 0.9)], 0.121, 0.13, "white")
+    for sx in (-1, 1):
+        p.prism_xz([(sx * 0.02, 1.17), (sx * 0.09, 1.17), (sx * 0.06, 1.12)], 0.13, 0.14, "white")
+        p.prism_xz([(sx * 0.015, 1.11), (sx * 0.075, 1.14), (sx * 0.075, 1.07)], 0.13, 0.15, "red")
+        p.box((0.012, 0.1, 0.012), (sx * 0.15, 0.06, 1.17), "white")  # shirt shoulders under the vest
+    p.box((0.035, 0.025, 0.04), (0, 0.145, 1.11), "red_dark")
+    for z in (0.86, 0.78, 0.7):
+        p.box((0.022, 0.01, 0.022), (0, 0.125, z), "chrome_light", rot=(0, 45, 0))
+    # Bistro apron: tied at the waist, hanging to the knee, kicked out a little at the hem.
+    apron = {"front": "white", "side": "chrome_light", "top": "white", "back": "chrome_light",
+             "bottom": "chrome_light"}
+    p.box((0.4, 0.265, 0.05), (0, 0, 0.64), apron)
+    p.prism([(0.115, 0.66), (0.14, 0.66), (0.2, 0.27), (0.165, 0.27)], "yz", -0.18, 0.18, apron)
+
+    # Right arm: a tapered white shirtsleeve.
+    sleeve = {"front": "white", "back": "white", "top": "white", "side": "chrome_light", "bottom": "chrome_light"}
+    p.part = "ArmR"
+    p.prism_xz([(0.26, 1.13), (0.35, 1.1), (0.34, 0.68), (0.29, 0.68)], -0.055, 0.055, sleeve)
+    p.box((0.065, 0.1, 0.04), (0.315, 0, 0.67), "chrome_light")
+    diamond_hand(p, (0.315, 0, 0.61))
+    # Left arm: elbow out, hand up by his ear, flat silver tray on top with a cloche.
+    p.part = "ArmL"
+    shoulder, elbow, wrist = (-0.3, 0.0, 1.12), (-0.4, 0.04, 0.86), (-0.42, 0.06, 1.22)
+    limb(p, shoulder, elbow, (0.09, 0.1), sleeve)
+    limb(p, elbow, wrist, (0.08, 0.09), sleeve)
+    diamond_hand(p, (-0.42, 0.06, 1.27))
+    tz = 1.3
+    p.cylinder((-0.42, 0.04, tz), 0.19, 0.025, {"side": "chrome", "top": "chrome_light", "bottom": "chrome_dark"},
+               segments=8)
+    dome = p.cylinder((-0.42, 0.04, tz + 0.025), 0.13, 0.11, {"side": "chrome_light", "top": "white"},
+                      radius_top=0.05, segments=8)
+    pleat(p, dome, "chrome_light", "chrome", 8)
+    p.box((0.04, 0.04, 0.04), (-0.42, 0.04, tz + 0.15), "chrome", rot=(0, 45, 0))
+
+    p.part = "Head"
+    skin = {"front": "skin", "back": "skin", "top": "skin", "side": "skin_shadow", "bottom": "skin_shadow"}
+    p.box((0.09, 0.09, 0.06), (0, 0, 1.2), "skin")
+    p.prism_xz([(-0.045, 1.21), (0.045, 1.21), (0.145, 1.3), (0.15, 1.54), (-0.15, 1.54), (-0.145, 1.3)],
+               -0.14, 0.14, skin)
+    y = 0.14
+    for sx in (-1, 1):
+        # Half-shut eyes under heavy lids, and high arched brows, his left one higher.
+        p.prism_xz([(sx * 0.03, 1.395), (sx * 0.11, 1.395), (sx * 0.1, 1.372), (sx * 0.035, 1.375)],
+                   y, y + 0.01, "black")
+        p.box((0.085, 0.01, 0.014), (sx * 0.07, y + 0.006, 1.402), "skin_shadow")
+        lift = 0.02 if sx < 0 else 0.0
+        stroke(p, sx * 0.03, 1.44 + lift, sx * 0.075, 1.47 + lift, y, y + 0.012, "black", 0.016)
+        stroke(p, sx * 0.075, 1.47 + lift, sx * 0.125, 1.445 + lift, y, y + 0.012, "black", 0.016)
+    # Long nose, tip in the air.
+    p.prism([(y, 1.42), (y + 0.11, 1.355), (y, 1.31)], "yz", -0.022, 0.022, "skin_shadow")
+    # Pencil moustache and a small pursed mouth.
+    p.prism_xz([(-0.075, 1.29), (0.075, 1.29), (0.06, 1.302), (-0.06, 1.302)], y, y + 0.012, "black")
+    p.box((0.045, 0.012, 0.012), (0, y + 0.005, 1.255), "red_deep")
+    # Slicked-back black hair under the cap.
+    p.box((0.31, 0.29, 0.04), (0, -0.005, 1.55), "black")
+    p.box((0.3, 0.05, 0.22), (0, -0.13, 1.44), "black")
+    for sx in (-1, 1):
+        p.box((0.02, 0.07, 0.11), (sx * 0.152, -0.03, 1.42), "black")
+    # Soda-fountain cap: long, narrow and folded, with white piping round it.
+    p.prism([(-0.17, 1.56), (0.17, 1.56), (0.14, 1.65), (-0.13, 1.67)], "yz", -0.1, 0.1,
+            {"side": "red", "top": "red", "front": "red_dark", "back": "red_dark", "bottom": "red_deep"})
+    p.box((0.205, 0.345, 0.018), (0, 0, 1.57), "white")
+    draw_marks(p, WAITER_PARTS["Exclaim"][0][2])
+    return p
+
+
+def draw_cook(p):
+    """The cook: big and red-faced. White double-breasted jacket with the sleeves rolled up,
+    a blue-and-white striped butcher's apron over his belly, red neckerchief, a handlebar
+    moustache, a tall pleated toque, and a cleaver in his right hand. His right side is +X."""
+    for sx in (-1, 1):
+        p.part = "LegR" if sx > 0 else "LegL"
+        x = sx * 0.11
+        p.box((0.15, 0.24, 0.1), (x, 0.03, 0.05), {"side": "black", "top": "charcoal", "front": "black",
+                                                   "back": "black"}, bevel=0.03)
+        # Checked trousers.
+        p.box((0.12, 0.13, 0.42), (x, 0, 0.3), "chrome")
+        for row in range(5):
+            for col in range(2):
+                if (row + col) % 2:
+                    for face_y in (0.066, -0.066):
+                        p.box((0.05, 0.01, 0.07), (x + (col - 0.5) * 0.06, face_y, 0.14 + row * 0.08), "charcoal")
+
+    p.part = "Body"
+    jacket = {"front": "white", "back": "white", "top": "white", "side": "chrome_light", "bottom": "chrome_light"}
+    p.box((0.38, 0.26, 0.14), (0, 0, 0.5), "chrome")
+    p.prism_xz([(-0.24, 0.54), (0.24, 0.54), (0.3, 0.78), (0.37, 1.03), (0.22, 1.15), (-0.22, 1.15),
+                (-0.37, 1.03), (-0.3, 0.78)], -0.17, 0.17, jacket)
+    for sx in (-1, 1):
+        for z in (0.88, 0.98):
+            p.box((0.03, 0.01, 0.03), (sx * 0.085, 0.172, z), "chrome", rot=(0, 45, 0))
+    # Red neckerchief, knotted at the front.
+    p.box((0.22, 0.2, 0.05), (0, 0, 1.15), "red")
+    p.prism_xz([(-0.09, 1.15), (0.09, 1.15), (0.0, 1.04)], 0.168, 0.185, "red")
+    p.box((0.05, 0.03, 0.045), (0, 0.19, 1.13), "red_dark", rot=(0, 45, 0))
+    # Butcher's apron: broad blue stripes and thin white ones, bulging over the belly.
+    belly = [(0.165, 0.8), (0.235, 0.7), (0.255, 0.52), (0.215, 0.3), (0.16, 0.3)]
+    x = -0.226
+    for i in range(13):
+        w = 0.05 if i % 2 == 0 else 0.017
+        p.prism(belly, "yz", x, x + w, {"side": "navy", "front": "denim", "top": "denim", "back": "navy",
+                                         "bottom": "navy"} if i % 2 == 0 else "white")
+        x += w
+    p.box((0.62, 0.36, 0.045), (0, 0, 0.8), "navy")
+    # Red kitchen rag tucked into the apron strings.
+    p.box((0.08, 0.025, 0.2), (0.25, 0.15, 0.7), "red", rot=(0, 10, 0))
+
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        # Short white sleeve rolled to the elbow, then a thick bare forearm and a fist.
+        p.prism_xz([(sx * 0.29, 1.13), (sx * 0.43, 1.08), (sx * 0.42, 0.84), (sx * 0.33, 0.84)], -0.075, 0.075,
+                   jacket)
+        p.box((0.105, 0.16, 0.045), (sx * 0.375, 0, 0.845), "chrome_light")
+        p.box((0.09, 0.1, 0.24), (sx * 0.375, 0, 0.71), SKIN)
+        p.box((0.1, 0.11, 0.1), (sx * 0.375, 0.0, 0.56), "skin", bevel=0.02)
+    # The cleaver, held out in front with the blade down.
+    p.part = "ArmR"
+    p.box((0.035, 0.13, 0.035), (0.375, 0.1, 0.56), "wood")
+    p.box((0.02, 0.2, 0.15), (0.375, 0.26, 0.52), {"side": "chrome_light", "top": "chrome", "front": "chrome",
+                                                   "back": "chrome", "bottom": "white"})
+    p.box((0.024, 0.03, 0.03), (0.375, 0.32, 0.565), "chrome_dark")
+
+    p.part = "Head"
+    skin = {"front": "skin", "back": "skin", "top": "skin", "side": "skin_shadow", "bottom": "skin_shadow"}
+    p.box((0.13, 0.13, 0.06), (0, 0, 1.19), "skin")
+    p.prism_xz([(-0.12, 1.19), (0.12, 1.19), (0.175, 1.27), (0.16, 1.5), (-0.16, 1.5), (-0.175, 1.27)],
+               -0.15, 0.15, skin)
+    y = 0.15
+    for sx in (-1, 1):
+        # Small glaring eyes under thick brows that slope down to the middle.
+        p.prism_xz([(sx * 0.035, 1.365), (sx * 0.1, 1.385), (sx * 0.1, 1.355), (sx * 0.04, 1.345)],
+                   y, y + 0.01, "black")
+        p.box((0.11, 0.015, 0.035), (sx * 0.075, y + 0.006, 1.415), "black", rot=(0, -sx * 22, 0))
+        # Handlebar moustache, tips curled up.
+        p.prism_xz([(0.0, 1.295), (sx * 0.06, 1.29), (sx * 0.135, 1.32), (sx * 0.115, 1.265), (sx * 0.05, 1.255),
+                    (0.0, 1.265)], y, y + 0.02, "black")
+        p.box((0.02, 0.08, 0.1), (sx * 0.17, -0.03, 1.33), "skin_shadow")  # ears
+    p.prism([(y, 1.39), (y + 0.09, 1.31), (y, 1.28)], "yz", -0.04, 0.04, "blush")
+    p.box((0.07, 0.01, 0.015), (0, y + 0.004, 1.235), "red_deep")
+    # Toque: a band, then a puffed and pleated crown.
+    white = {"front": "white", "back": "white", "top": "white", "side": "chrome_light", "bottom": "chrome_light"}
+    p.box((0.35, 0.33, 0.08), (0, 0, 1.53), white)
+    crown = p.cylinder((0, 0, 1.57), 0.17, 0.22, "white", radius_top=0.23, segments=8)
+    pleat(p, crown, "white", "chrome_light", 8)
+    p.cylinder((0, 0, 1.79), 0.23, 0.06, "white", radius_top=0.15, segments=8)
+    draw_marks(p, COOK_PARTS["Exclaim"][0][2])
+    return p
+
+
+GUARDS = {
+    "waiter": (draw_waiter, WAITER_PARTS),
+    "cook": (draw_cook, COOK_PARTS),
+}
+
+
+def export_guard(name):
+    draw, parts = GUARDS[name]
+    export_rig(os.path.join(GUARD_DIR, name + ".glb"), draw, parts)
 
 
 def write_wrapper_scene(name):
@@ -634,15 +904,17 @@ def export(prop):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    names = argv or ["player", *CONCEPTS]
+    names = argv or ["player", *GUARDS, *CONCEPTS]
     os.makedirs(OUT_DIR, exist_ok=True)
     for name in names:
         if name == "player":
             export_player()
+        elif name in GUARDS:
+            export_guard(name)
         elif name in CONCEPTS:
             export(CONCEPTS[name]())
         else:
-            raise SystemExit(f"Unknown model {name!r}. Known: player, {', '.join(CONCEPTS)}")
+            raise SystemExit(f"Unknown model {name!r}. Known: player, {', '.join([*GUARDS, *CONCEPTS])}")
 
 
 if __name__ == "__main__":

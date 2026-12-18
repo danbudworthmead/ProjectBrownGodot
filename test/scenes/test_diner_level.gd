@@ -41,6 +41,11 @@ func test_player_starts_outside_the_building() -> void:
 	assert_gt(level.get_node("Player").global_position.z, -3.0, "player starts in front of the diner")
 
 
+func test_guards_are_a_waiter_and_a_cook() -> void:
+	assert_eq(level.get_node("Waiter").outfit, GuardModel.Outfit.WAITER)
+	assert_eq(level.get_node("Cook").outfit, GuardModel.Outfit.COOK)
+
+
 func test_guard_routes_are_on_the_navmesh() -> void:
 	var map: RID = level.get_node("Environment").get_world_3d().navigation_map
 	# The region joins the map on a later physics frame; until then queries return (0, 0, 0).

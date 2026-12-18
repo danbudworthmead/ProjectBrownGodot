@@ -15,6 +15,13 @@ signal caught_player(body: Node3D)
 @export var player: Node3D
 ## How close, measured along the ground, the guard has to get to a player it can see to catch them.
 @export var catch_distance: float = 1.0
+## Which member of staff this guard looks like. Only changes the model, not the behaviour.
+@export var outfit := GuardModel.Outfit.WAITER:
+	set(value):
+		outfit = value
+		var model := get_node_or_null("Model")
+		if model:
+			model.outfit = value
 
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -92,6 +99,19 @@ func update_can_see_player() -> void:
 	ray_to_player.target_position = to_local(ray_target_position)
 	
 	can_see_player = ray_to_player.is_colliding() == false
+
+
+## How alert the guard is, for his model to act out: chasing a player he can see,
+## searching where he last saw one (the behaviour tree's Alert sequence), or patrolling.
+func get_alertness() -> GuardModel.State:
+	if has_caught_player:
+		return GuardModel.State.CAUGHT
+	if can_see_player:
+		return GuardModel.State.CHASE
+	var tree := get_node_or_null("BeehaveTree")
+	if tree and tree.blackboard.has_value("last_known_player_location"):
+		return GuardModel.State.SEARCH
+	return GuardModel.State.PATROL
 
 
 # A player the guard can't see (behind a wall or inside a safe zone) can't be caught,
