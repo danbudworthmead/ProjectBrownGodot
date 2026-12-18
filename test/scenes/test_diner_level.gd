@@ -17,6 +17,9 @@ func before_each() -> void:
 	for err in get_errors():
 		if err.contains_text("invalid UID") and err.contains_text("using text path instead"):
 			err.handled = true
+	# A paused tree would stop GUT as well, so the end screens mustn't pause it.
+	for screen_name in ["GameOverScreen", "WinScreen"]:
+		level.get_node(screen_name).pause_game = false
 	add_child_autofree(level)
 
 
@@ -111,3 +114,5 @@ func test_level_can_be_completed_with_the_key() -> void:
 	var player: Node3D = level.get_node("Player")
 	var start: Area3D = level.get_node("Start")
 	assert_true(start.overlaps_body(player), "player made it back to Start")
+	assert_true(level.has_won, "getting back to Start wins")
+	assert_true(level.get_node("WinScreen").visible, "win screen is showing")

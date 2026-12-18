@@ -5,6 +5,7 @@ const BaseWorld := preload("res://scenes/worlds/base_world.tscn")
 
 var world: Node3D
 var player: CharacterBody3D
+var win_screen: EndScreen
 
 
 func before_each() -> void:
@@ -13,6 +14,8 @@ func before_each() -> void:
 	# spread them out; real levels place them themselves.
 	world.get_node("Goal").position = Vector3(20, 0, 0)
 	world.get_node("Start").position = Vector3(-20, 0, 0)
+	win_screen = world.get_node("WinScreen")
+	win_screen.pause_game = false  # a paused tree would stop GUT as well
 	player = world.get_node("Player")
 	player.position = Vector3(0, 0, 0)
 	add_child_autofree(world)
@@ -43,3 +46,20 @@ func test_goal_then_start_completes_the_run() -> void:
 	await _move_player_to("Goal")
 	await _move_player_to("Start")
 	assert_true(world.has_reached_goal)
+
+
+func test_win_screen_starts_hidden() -> void:
+	assert_false(win_screen.visible)
+
+
+func test_goal_then_start_shows_win_screen() -> void:
+	await _move_player_to("Goal")
+	await _move_player_to("Start")
+	assert_true(world.has_won)
+	assert_true(win_screen.visible, "win screen should be showing")
+	assert_false(world.get_node("GameOverScreen").visible)
+
+
+func test_start_alone_does_not_show_win_screen() -> void:
+	await _move_player_to("Start")
+	assert_false(win_screen.visible)

@@ -8,7 +8,7 @@ const GameOverScreenScene := preload("res://scenes/ui/game_over_screen.tscn")
 var world: World
 var player: CharacterBody3D
 var guard: CharacterBody3D
-var screen: GameOverScreen
+var screen: EndScreen
 
 
 func before_each() -> void:
@@ -61,7 +61,7 @@ func test_player_hidden_behind_wall_is_not_caught() -> void:
 
 
 func test_opening_screen_pauses_the_game() -> void:
-	var paused_screen: GameOverScreen = add_child_autofree(GameOverScreenScene.instantiate())
+	var paused_screen: EndScreen = add_child_autofree(GameOverScreenScene.instantiate())
 	paused_screen.open()
 	var was_paused := get_tree().paused
 	get_tree().paused = false  # unpause straight away so GUT carries on

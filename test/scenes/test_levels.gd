@@ -21,6 +21,11 @@ func _load_level(level_path: String) -> Node:
 	for err in get_errors():
 		if err.contains_text("invalid UID") and err.contains_text("using text path instead"):
 			err.handled = true
+	# A guard catching the player, or a win, would pause the tree and stop GUT as well.
+	for screen_name in ["GameOverScreen", "WinScreen"]:
+		var screen = level.get_node_or_null(screen_name)
+		if screen:
+			screen.pause_game = false
 	return level
 
 

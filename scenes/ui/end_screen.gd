@@ -1,6 +1,8 @@
-class_name GameOverScreen extends CanvasLayer
-## Shown when a guard catches the player. Pauses the game, and restarts the level
-## when the player presses ui_accept (Enter or Space).
+class_name EndScreen extends CanvasLayer
+## A full-screen message that ends a run: game_over_screen.tscn when a guard catches
+## the player, and win_screen.tscn (which inherits it) when the player escapes.
+## Pauses the game, and restarts the level when the player presses ui_accept
+## (Enter or Space).
 
 
 ## Seconds the screen takes to fade in.

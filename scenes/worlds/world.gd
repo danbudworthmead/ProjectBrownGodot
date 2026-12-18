@@ -3,6 +3,8 @@ class_name World extends Node3D
 
 ## Emitted once, when a guard in this world catches the player.
 signal game_over
+## Emitted once, when the player gets back to Start after reaching the Goal.
+signal won
 
 
 const GUARD_GROUP := &"guards"
@@ -13,7 +15,8 @@ var has_won := false
 var is_game_over := false
 
 
-@onready var game_over_screen: GameOverScreen = get_node_or_null("GameOverScreen")
+@onready var game_over_screen: EndScreen = get_node_or_null("GameOverScreen")
+@onready var win_screen: EndScreen = get_node_or_null("WinScreen")
 
 
 func _ready() -> void:
@@ -30,9 +33,13 @@ func _on_goal_body_entered(_body: Node3D) -> void:
 
 func _on_start_body_entered(_body: Node3D) -> void:
 	print("Player entered start")
-	if has_reached_goal:
-		print("Game won!")
-		has_won = true
+	if not has_reached_goal or has_won or is_game_over:
+		return
+	print("Game won!")
+	has_won = true
+	won.emit()
+	if win_screen:
+		win_screen.open()
 
 
 func _on_guard_caught_player(_body: Node3D) -> void:

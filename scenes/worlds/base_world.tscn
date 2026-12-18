@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://cmxw5b0khryow"]
+[gd_scene load_steps=11 format=3 uid="uid://cmxw5b0khryow"]
 
 [ext_resource type="Script" uid="uid://bxkhn4co2x57" path="res://scenes/worlds/world.gd" id="1_yknjy"]
 [ext_resource type="PackedScene" uid="uid://caikkcx8w556v" path="res://scenes/camera/camera_rig.tscn" id="2_7v435"]
 [ext_resource type="PackedScene" uid="uid://wt46ciq5bb1w" path="res://scenes/characters/player/player.tscn" id="3_58e0q"]
 [ext_resource type="PackedScene" uid="uid://cygsjy6t67dlc" path="res://scenes/areas/area.tscn" id="11_3l0nf"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over_screen.tscn" id="12_gover"]
+[ext_resource type="PackedScene" path="res://scenes/ui/win_screen.tscn" id="13_win"]
 
 [sub_resource type="Environment" id="Environment_2bcw3"]
 tonemap_mode = 2
@@ -40,6 +41,7 @@ SPEED = 5.0
 navigation_mesh = SubResource("NavigationMesh_3e7ew")
 
 [node name="Goal" parent="." instance=ExtResource("11_3l0nf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -12)
 
 [node name="Start" parent="." instance=ExtResource("11_3l0nf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
@@ -70,6 +72,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -1)
 shape = SubResource("BoxShape3D_w3yfk")
 
 [node name="GameOverScreen" parent="." instance=ExtResource("12_gover")]
+
+[node name="WinScreen" parent="." instance=ExtResource("13_win")]
 
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
 [connection signal="body_entered" from="Start" to="." method="_on_start_body_entered"]

@@ -58,3 +58,35 @@ func test_cannot_be_caught_after_winning() -> void:
 	assert_true(world.has_won)
 	assert_false(world.is_game_over)
 	assert_signal_not_emitted(world, "game_over")
+
+
+func test_goal_then_start_wins() -> void:
+	watch_signals(world)
+	world._on_goal_body_entered(body)
+	world._on_start_body_entered(body)
+	assert_true(world.has_won)
+	assert_signal_emitted(world, "won")
+
+
+func test_start_without_goal_does_not_win() -> void:
+	watch_signals(world)
+	world._on_start_body_entered(body)
+	assert_false(world.has_won)
+	assert_signal_not_emitted(world, "won")
+
+
+func test_winning_happens_once() -> void:
+	watch_signals(world)
+	world._on_goal_body_entered(body)
+	world._on_start_body_entered(body)
+	world._on_start_body_entered(body)
+	assert_signal_emit_count(world, "won", 1)
+
+
+func test_cannot_win_after_being_caught() -> void:
+	watch_signals(world)
+	world._on_goal_body_entered(body)
+	world._on_guard_caught_player(body)
+	world._on_start_body_entered(body)
+	assert_false(world.has_won)
+	assert_signal_not_emitted(world, "won")
