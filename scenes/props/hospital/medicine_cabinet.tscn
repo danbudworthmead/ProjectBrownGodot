@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/hospital/medicine_cabinet.glb" id="1_model"]
+
+[node name="MedicineCabinet" instance=ExtResource("1_model")]

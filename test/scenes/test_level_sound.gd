@@ -1,5 +1,5 @@
 extends GutTest
-## The sound of levels 1 to 15: their songs, what their floors are made of, and what hums.
+## The sound of levels 1 to 25: their songs, what their floors are made of, and what hums.
 
 const LEVELS := {
 	"1_diner_world": &"diner",
@@ -17,12 +17,22 @@ const LEVELS := {
 	"13_scaffold_yard_world": &"building_site",
 	"14_crane_yard_world": &"high_rise",
 	"15_high_rise_world": &"high_rise",
+	"16_toy_museum_world": &"museum",
+	"17_art_gallery_world": &"museum",
+	"18_maritime_museum_world": &"museum",
+	"19_dinosaur_hall_world": &"night_museum",
+	"20_national_museum_world": &"night_museum",
+	"21_health_centre_world": &"clinic",
+	"22_dental_practice_world": &"clinic",
+	"23_childrens_ward_world": &"clinic",
+	"24_accident_emergency_world": &"hospital",
+	"25_general_hospital_world": &"hospital",
 }
 ## What has to be humming in every level of a set. The restaurants are the first five.
-const HUMS := [[&"fridge", &"sizzle", &"ac_unit"], [&"ac_unit"], [&"motor"]]
+const HUMS := [[&"fridge", &"sizzle", &"ac_unit"], [&"ac_unit"], [&"motor"], [], [&"ac_unit"]]
 ## Rooms that really do have bare concrete floors, which is what an unknown floor sounds like.
 const CONCRETE := [&"StoreroomFloor", &"PantryFloor"]
-## Nobody sits about on a building site.
+## Only the restaurants and offices have people sitting about.
 const LAST_WITH_PEOPLE := 10
 
 var level: World

@@ -1,5 +1,5 @@
 extends GutTest
-## The windows the player can look through in levels 1 to 15: each shows the room behind it,
+## The windows the player can look through in levels 1 to 25: each shows the room behind it,
 ## he can get to it, and most of the others are covered.
 
 const LEVELS := [
@@ -18,6 +18,16 @@ const LEVELS := [
 	"13_scaffold_yard_world",
 	"14_crane_yard_world",
 	"15_high_rise_world",
+	"16_toy_museum_world",
+	"17_art_gallery_world",
+	"18_maritime_museum_world",
+	"19_dinosaur_hall_world",
+	"20_national_museum_world",
+	"21_health_centre_world",
+	"22_dental_practice_world",
+	"23_childrens_ward_world",
+	"24_accident_emergency_world",
+	"25_general_hospital_world",
 ]
 ## By file name, since each set of levels has its own copies of the wall pieces.
 const WALL_WINDOW := "wall_window.tscn"

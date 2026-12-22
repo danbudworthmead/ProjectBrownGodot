@@ -10,7 +10,7 @@ const PICTURES := "res://assets/level_pictures/%s.webp"
 const TILT := -50.0
 const TURN := -14.0
 ## The ground in a picture, around the level's origin, and room for what stands on it.
-const GROUND := Rect2(-21.0, -36.6, 42.0, 50.6)
+const GROUND := Rect2(-23.0, -36.6, 46.0, 50.6)
 const TALLEST := 5.0
 const PIXELS_PER_METRE := 36.0
 

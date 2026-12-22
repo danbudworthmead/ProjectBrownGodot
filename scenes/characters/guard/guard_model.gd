@@ -19,9 +19,10 @@ extends Node3D
 ## A foot has come down: the left or the right.
 signal stepped(left: bool)
 
-## The diners have waiters and cooks, the offices security guards and a boss, and the building
-## sites a foreman and builders.
-enum Outfit { WAITER, COOK, SECURITY, BOSS, FOREMAN, BUILDER }
+## The diners have waiters and cooks, the offices security guards and a boss, the building
+## sites a foreman and builders, the museums watchmen and a curator, and the hospitals doctors,
+## nurses and porters.
+enum Outfit { WAITER, COOK, SECURITY, BOSS, FOREMAN, BUILDER, WATCHMAN, CURATOR, DOCTOR, NURSE, PORTER }
 ## What the guard is up to, as far as his body language goes.
 enum State { PATROL, SEARCH, CHASE, CAUGHT }
 
@@ -32,6 +33,11 @@ const RIGS := {
 	Outfit.BOSS: preload("res://assets/characters/guards/boss.glb"),
 	Outfit.FOREMAN: preload("res://assets/characters/guards/foreman.glb"),
 	Outfit.BUILDER: preload("res://assets/characters/guards/builder.glb"),
+	Outfit.WATCHMAN: preload("res://assets/characters/guards/watchman.glb"),
+	Outfit.CURATOR: preload("res://assets/characters/guards/curator.glb"),
+	Outfit.DOCTOR: preload("res://assets/characters/guards/doctor.glb"),
+	Outfit.NURSE: preload("res://assets/characters/guards/nurse.glb"),
+	Outfit.PORTER: preload("res://assets/characters/guards/porter.glb"),
 }
 
 ## How each outfit moves. Angles are in degrees; arm swings are fractions of the leg swing.
@@ -86,12 +92,55 @@ const STYLES := {
 		carry_arm = "ArmR", carry_swing = 0.6,
 		carry_search = 35.0, carry_chase = 140.0, carry_caught = 160.0, carry_shake = 10.0,
 	},
+	# Shuffles along on bad knees with his lantern held out in front of him.
+	Outfit.WATCHMAN: {
+		stride_rate = 4.6, leg_swing = 22.0, run_leg_swing = 36.0,
+		arm_swing = 0.7, run_arm_swing = 1.3,
+		lean = 7.0, run_lean = 15.0, sway = 5.0, bob = 0.025, chin = -2.0,
+		carry_arm = "ArmR", carry_swing = 0.12,
+		carry_search = 25.0, carry_chase = 40.0, carry_caught = 55.0, carry_shake = 8.0,
+	},
+	# Minces about dusting things, and brandishes the feather duster like a sword.
+	Outfit.CURATOR: {
+		stride_rate = 5.0, leg_swing = 24.0, run_leg_swing = 40.0,
+		arm_swing = 0.5, run_arm_swing = 1.3,
+		lean = 1.0, run_lean = 13.0, sway = 2.5, bob = 0.02, chin = 9.0,
+		carry_arm = "ArmR", carry_swing = 0.3,
+		carry_search = 45.0, carry_chase = 120.0, carry_caught = 100.0, carry_shake = 16.0,
+	},
+	# Strides along with his clipboard under his arm: he has somewhere to be.
+	Outfit.DOCTOR: {
+		stride_rate = 4.1, leg_swing = 32.0, run_leg_swing = 42.0,
+		arm_swing = 0.9, run_arm_swing = 1.4,
+		lean = 3.0, run_lean = 14.0, sway = 1.5, bob = 0.03, chin = 5.0,
+		carry_arm = "ArmL", carry_swing = 0.05,
+		carry_search = 5.0, carry_chase = 60.0, carry_caught = 80.0, carry_shake = 10.0,
+	},
+	# Quick little steps, and a very big syringe when there's trouble.
+	Outfit.NURSE: {
+		stride_rate = 5.2, leg_swing = 26.0, run_leg_swing = 40.0,
+		arm_swing = 0.8, run_arm_swing = 1.4,
+		lean = 3.0, run_lean = 14.0, sway = 2.5, bob = 0.03, chin = 2.0,
+		carry_arm = "ArmR", carry_swing = 0.3,
+		carry_search = 45.0, carry_chase = 85.0, carry_caught = 100.0, carry_shake = 6.0,
+	},
+	# Slopes along pushing his mop, and couches it like a lance in a chase.
+	Outfit.PORTER: {
+		stride_rate = 3.7, leg_swing = 28.0, run_leg_swing = 42.0,
+		arm_swing = 0.9, run_arm_swing = 1.2,
+		lean = -2.0, run_lean = 13.0, sway = 5.0, bob = 0.04, chin = 0.0,
+		carry_arm = "ArmR", carry_swing = 0.1,
+		carry_search = 12.0, carry_chase = 75.0, carry_caught = 85.0, carry_shake = 6.0,
+	},
 }
 
 ## Seconds of the hop when he first spots the player.
 const SURPRISE_TIME := 0.35
 ## Seconds he takes to hand a dish to a customer, or take a plate, as he walks past.
 const SERVE_TIME := 0.7
+## Seconds he takes to nod to a colleague, and how far his head dips, in degrees.
+const NOD_TIME := 0.7
+const NOD := 28.0
 ## Spring that pops the marks in and out (with a little overshoot).
 const MARK_STIFFNESS := 320.0
 const MARK_DAMPING := 15.0
@@ -136,6 +185,8 @@ var _time := 0.0
 var _surprise := 0.0
 ## Seconds left of handing over a dish.
 var _serving := 0.0
+## Seconds left of nodding hello.
+var _nodding := 0.0
 var _body_rest: Vector3
 var _mark_rest: float
 var _exclaim_size := 0.0
@@ -173,6 +224,8 @@ func _build_rig() -> void:
 	_mark_rest = exclaim.position.y
 	exclaim.visible = false
 	question.visible = false
+	# So the player can see him coming when the lights are out.
+	LightSwitch.never_dark(_rig)
 
 
 func _physics_process(delta: float) -> void:
@@ -218,6 +271,7 @@ func animate(velocity: Vector3, look_yaw: float, new_state: State, delta: float)
 	_time += delta
 	_surprise = maxf(_surprise - delta / SURPRISE_TIME, 0.0)
 	_serving = maxf(_serving - delta, 0.0) if state == State.PATROL else 0.0
+	_nodding = maxf(_nodding - delta, 0.0)
 
 	_pose_legs_and_arms()
 	_pose_body()
@@ -233,6 +287,11 @@ func serve() -> bool:
 		return false
 	_serving = SERVE_TIME
 	return true
+
+
+## Nods to someone he takes for a colleague.
+func nod() -> void:
+	_nodding = NOD_TIME
 
 
 ## Where dishes come from and go back to, in the world: the hand of his carrying arm, which
@@ -292,6 +351,7 @@ func _pose_head(look_yaw: float) -> void:
 	# Keep the eyes level against the body's lean, chin up when calm.
 	var lean := -body.rotation.x
 	head.rotation.x = lean * 0.6 + deg_to_rad(style.chin) * (1.0 - chase_blend)
+	head.rotation.x -= sin(PI * _nodding / NOD_TIME) * deg_to_rad(NOD)
 
 
 func _pose_marks(delta: float) -> void:

@@ -151,11 +151,11 @@ func build_guards() -> void:
 		Vector3(-8.6, 0, -6.5),
 		Vector3(8.6, 0, -6.5),
 	])
-	# Manager: walks the corridor end to end, 3 s each way. Cross it or slip through a
-	# far door (z = -15) while he walks away north; he turns 3 m past them.
+	# Manager: walks the corridor end to end and out into the dining room, 4 s each way. Cross
+	# it behind him, whichever way he's going: he turns at least 3 m past the doors.
 	add_guard("Manager", WAITER, 3.0, [
 		Vector3(0, 0, -18.0),
-		Vector3(0, 0, -9.0),
+		Vector3(0, 0, -6.6),
 	])
 	# Cook: round the kitchen island.
 	add_guard("Cook", COOK, 3.0, [
@@ -164,13 +164,15 @@ func build_guards() -> void:
 		Vector3(-3.2, 0, -12.8),
 		Vector3(-8.5, 0, -12.8),
 	])
-	# Second cook: on a break. Walks over to the key shelf, back, and into the kitchen
-	# through the gap. Take the key while his back is turned.
+	# Second cook: on a break. Walks over to the key shelf, back, and right through the kitchen,
+	# which leaves the staff room empty for long enough to take the key and get out.
 	add_guard("BreakCook", COOK, 2.8, [
-		Vector3(-3.4, 0, -16.8),
 		Vector3(-6.6, 0, -16.8),
 		Vector3(-7.0, 0, -12.8),
+		Vector3(-7.0, 0, -9.6),
+		Vector3(-7.0, 0, -12.8),
 		Vector3(-6.6, 0, -16.8),
+		Vector3(-3.4, 0, -16.8),
 	])
 
 

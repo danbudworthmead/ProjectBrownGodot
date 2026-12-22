@@ -1,5 +1,5 @@
 extends GutTest
-## Levels 2 to 15 (built by tools/levels/build_*_level.gd): they chain from the diner to
+## Levels 2 to 25 (built by tools/levels/build_*_level.gd): they chain from the diner to
 ## the last level, their Goal sits in a restroom safe zone, every locked door has a key
 ## that opens it and blocks the way until then, the guards' routes are on the navmesh
 ## and joined up, and a scripted route through each level collects the keys in order,
@@ -24,10 +24,22 @@ const ROADWORKS := "res://scenes/worlds/levels/12_roadworks_world.tscn"
 const SCAFFOLD_YARD := "res://scenes/worlds/levels/13_scaffold_yard_world.tscn"
 const CRANE_YARD := "res://scenes/worlds/levels/14_crane_yard_world.tscn"
 const HIGH_RISE := "res://scenes/worlds/levels/15_high_rise_world.tscn"
+const TOY_MUSEUM := "res://scenes/worlds/levels/16_toy_museum_world.tscn"
+const ART_GALLERY := "res://scenes/worlds/levels/17_art_gallery_world.tscn"
+const MARITIME_MUSEUM := "res://scenes/worlds/levels/18_maritime_museum_world.tscn"
+const DINOSAUR_HALL := "res://scenes/worlds/levels/19_dinosaur_hall_world.tscn"
+const NATIONAL_MUSEUM := "res://scenes/worlds/levels/20_national_museum_world.tscn"
+const HEALTH_CENTRE := "res://scenes/worlds/levels/21_health_centre_world.tscn"
+const DENTAL_PRACTICE := "res://scenes/worlds/levels/22_dental_practice_world.tscn"
+const CHILDRENS_WARD := "res://scenes/worlds/levels/23_childrens_ward_world.tscn"
+const ACCIDENT_EMERGENCY := "res://scenes/worlds/levels/24_accident_emergency_world.tscn"
+const GENERAL_HOSPITAL := "res://scenes/worlds/levels/25_general_hospital_world.tscn"
 
 ## The order the win screen walks through the levels. The last one replays itself.
 const CHAIN := [DINER, TRUCK_STOP, NIGHT_SHIFT, BANQUET_HALL, GRAND_HOTEL, STARTUP_OFFICE, CALL_CENTRE,
-	LAW_FIRM, HEADQUARTERS, EXECUTIVE_TOWER, BUILDING_PLOT, ROADWORKS, SCAFFOLD_YARD, CRANE_YARD, HIGH_RISE]
+	LAW_FIRM, HEADQUARTERS, EXECUTIVE_TOWER, BUILDING_PLOT, ROADWORKS, SCAFFOLD_YARD, CRANE_YARD, HIGH_RISE,
+	TOY_MUSEUM, ART_GALLERY, MARITIME_MUSEUM, DINOSAUR_HALL, NATIONAL_MUSEUM, HEALTH_CENTRE, DENTAL_PRACTICE,
+	CHILDRENS_WARD, ACCIDENT_EMERGENCY, GENERAL_HOSPITAL]
 
 ## Per level: the restroom's floor (x0, z0, x1, z1), the guards, each locked door with
 ## the key that opens it (paths from the level root), and a route on the ground (x, z)
@@ -223,6 +235,164 @@ const LEVELS := {
 			[5, -13], [5, -17.5], [1, -17.5], [1, -24.6], [0, -25.4],  # restroom key
 			[1, -24.6], [1, -18], [9, -18], [9, -26.2],  # the Goal
 			[9, -18], [-2.2, -18], [-2.2, -6], [0, -4.5], [0, 1],
+		],
+	},
+	TOY_MUSEUM: {
+		"restroom": [0, -14, 8, -19],
+		"guards": ["Watchman1", "Watchman2"],
+		"locks": {
+			"Environment/InnerWalls/RestroomDoor": "Environment/Workshop/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [5, -7],
+			[0.5, -7.75], [0.25, -8.5], [-2.5, -10.75], [-2.5, -12.5], [-3.25, -14.75], [-5.25, -17.5],
+			[-3, -14.25], [-3, -13.5], [-1.5, -9.75], [5, -10], [5, -14.5], [4, -17.25],
+			[5, -14], [4.75, -13.25], [2.5, -11.5], [2.5, -10], [0, -4.75], [0, 1],
+		],
+	},
+	ART_GALLERY: {
+		"restroom": [4, -10, 12, -17],
+		"guards": ["ModernWatchman", "SculptureWatchman1", "SculptureWatchman2", "Curator"],
+		"locks": {
+			"Environment/InnerWalls/RestroomDoor": "Environment/Modern/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [-3, -9],
+			[11, -5.25], [11, -4.25],
+			[8.5, -6], [2, -6.75], [-3.5, -6.75], [-3.5, -5.5], [-7, -6.25], [-7, -9],
+			[-4.25, -5.5], [1.5, -7.5], [1.5, -10.5], [3.75, -13], [8, -14], [8, -14.5],
+			[4, -13], [0.5, -11.5], [0, -0.75], [0, 1],
+		],
+	},
+	MARITIME_MUSEUM: {
+		"restroom": [-4, -16, 4, -21],
+		"guards": ["ShipWatchman1", "ShipWatchman2", "LighthouseWatchman", "Curator"],
+		"locks": {
+			"Environment/InnerWalls/DivingDoor": "Environment/Store/DivingKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/DivingRoom/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [6, -5.75], [6, -7],
+			[4.25, -5], [0.5, -5.75], [0.5, -8.5], [-8, -11.25], [-8, -13.25], [-9, -16], [-8.75, -16.75], [-7.5, -18.5],
+			[-9, -16.25], [-9, -15.5], [-4.25, -14.5], [3, -13.5],
+			[3.5, -11.5], [7, -12.25], [7.25, -13], [9, -15.75], [9.25, -18.25], [9.25, -19.75], [8, -20],
+			[9.25, -19.5], [9.25, -18], [9, -15.5], [4.25, -11.5], [1.5, -12.25], [1, -16.5], [0, -19.25],
+			[1.5, -14.25], [1.5, -10.75], [0, -2.75], [0, 1],
+		],
+	},
+	DINOSAUR_HALL: {
+		"restroom": [-4, -18, 4, -23],
+		"guards": ["HallWatchman1", "HallWatchman2", "HallWatchman3", "FossilWatchman", "Curator"],
+		"locks": {
+			"Environment/InnerWalls/IceAgeDoor": "Environment/Store/IceAgeKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/IceAge/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [-10, -6], [-10, -7],
+			[-13, -7.5], [-12.75, -14.25], [-11, -17.75], [-11, -18.5], [-7.5, -21.5],
+			[-11, -18.25], [-11, -17.5], [5.5, -8.5], [5.5, -7.5], [7.75, -5], [10, -5.5], [10, -7],
+			[13, -7.5], [13.25, -10.5], [13.25, -16], [13, -18.5], [7, -20], [7, -21.5],
+			[13, -21.25], [13, -17.5], [8.25, -13.5], [6.75, -14], [6.5, -14.25], [1, -17.5], [1, -18.5], [0, -21.25],
+			[1.25, -17.25], [4.5, -13.5], [4.5, -7.5], [4, -6], [0, -3.5], [0, 1],
+		],
+	},
+	NATIONAL_MUSEUM: {
+		"restroom": [-4, -18, 4, -25],
+		"guards": ["WorldWatchman1", "WorldWatchman2", "RotundaWatchman", "TreasureGuard", "Curator"],
+		"locks": {
+			"Environment/InnerWalls/ArchiveDoor": "Environment/Store/ArchiveKey",
+			"Environment/InnerWalls/SecurityDoor": "Environment/Archive/SecurityKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Security/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [-11, -6.25], [-11, -9],
+			[-14.5, -9.5], [-13, -18.25], [-9.75, -22.5],
+			[-13, -18.25], [-13, -17.5], [-8.25, -13.5], [7, -11],
+			[7.5, -12.5], [13, -17.75], [12.5, -22], [10.5, -23.5],
+			[13, -21.25], [13, -17.5], [5.5, -10.25], [5.75, -9.5], [7.75, -7], [12, -7.5],
+			[7.25, -7], [1, -17.75], [0, -22.75],
+			[1, -17.75], [4.5, -11.25], [4.5, -9.5], [3.75, -7.75], [0, -3.25], [0, 1],
+		],
+	},
+	HEALTH_CENTRE: {
+		"restroom": [2, -14, 8, -19],
+		"guards": ["Doctor1", "Doctor2", "Nurse"],
+		"locks": {
+			"Environment/InnerWalls/RestroomDoor": "Environment/Surgery2/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [-1.75, -5.75], [-5, -7],
+			[-1.25, -7.5], [-1.25, -16.75], [-2, -17], [-4.5, -16], [-4.75, -15.25], [-5.75, -15.25],
+			[-2.75, -16], [-2.5, -17], [5.5, -17], [5.5, -17.25],
+			[0, -16.75], [0, 1],
+		],
+	},
+	DENTAL_PRACTICE: {
+		"restroom": [4, -10, 12, -17],
+		"guards": ["Dentist1", "Dentist2", "Dentist3", "Nurse1", "Nurse2"],
+		"locks": {
+			"Environment/InnerWalls/RestroomDoor": "Environment/Surgery/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [3.75, -6.5], [9, -9],
+			[3.75, -7.5], [-3.5, -6.5], [-3.5, -5.5], [-6, -6], [-6, -7.25], [-7, -9],
+			[-10.5, -9.5], [-10.5, -10.5], [-9.25, -14.5], [-7.5, -16],
+			[-7.25, -15.75], [3.25, -14], [3.5, -13], [8, -13.5], [8, -14.5],
+			[4, -13], [1.5, -12], [1.5, -9.5], [2.5, -6], [2.25, -5], [0, -3.5], [0, 1],
+		],
+	},
+	CHILDRENS_WARD: {
+		"restroom": [-4, -16, 4, -21],
+		"guards": ["WardNurse1", "WardNurse2", "ReceptionNurse", "Porter1", "Porter2"],
+		"locks": {
+			"Environment/InnerWalls/PlayroomDoor": "Environment/Laundry/PlayroomKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Playroom/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [4, -5], [11, -5.5],
+			[7, -7.5], [7, -8.5], [5, -11.25],
+			[7, -8.25], [7, -7.5], [6, -6.25], [4.25, -5], [-9, -6], [-9, -16.5], [-8, -19],
+			[-9, -16], [-8.75, -15.25], [-7, -13.5], [1.5, -8.25], [2, -6.25], [3.75, -5], [11, -5.5],
+			[7, -7.5], [7, -8.5], [11, -14], [11, -16.5], [6.25, -17.5], [6.5, -20], [8.5, -20],
+			[6.25, -19.75], [6.5, -17.25], [11, -16.5], [11, -15.5], [5, -12.25], [5, -11.25],
+			[7, -8.25], [7, -7.5], [6, -6.25], [4.25, -5], [1, -5.75], [1, -16.5], [0, -19.25],
+			[1, -16], [0, -1.75], [0, 1],
+		],
+	},
+	ACCIDENT_EMERGENCY: {
+		"restroom": [-4, -16, 4, -21],
+		"guards": ["Security", "Doctor1", "Doctor2", "Nurse1", "Nurse2", "Porter"],
+		"locks": {
+			"Environment/InnerWalls/TheatreDoor": "Environment/Pharmacy/TheatreKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Theatre/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [8.25, -5], [15, -5], [15, -6],
+			[13, -7.75], [10.5, -18.25], [10.5, -19.5],
+			[11, -15.5], [8.25, -13.25], [1, -13.25], [1, -14],
+			[0.5, -11.5], [-11, -13.5], [-11, -16.5], [-10.5, -19.5],
+			[-11, -15.5], [-9.25, -13.25], [-3, -13.25], [-3, -16.5], [1, -19],
+			[-3, -16.5], [-3, -15.5], [-4.5, -7.5], [-1.75, -7], [-1.75, -5.75], [0, -3.25], [0, 1],
+		],
+	},
+	GENERAL_HOSPITAL: {
+		"restroom": [-4, -18, 4, -25],
+		"guards": ["ReceptionSecurity", "Porter1", "Porter2", "Nurse1", "Nurse2", "XRaySecurity1", "XRaySecurity2", "Surgeon1", "Surgeon2"],
+		"locks": {
+			"Environment/InnerWalls/OfficeDoor": "Environment/Laundry/OfficeKey",
+			"Environment/InnerWalls/TheatreDoor": "Environment/XRay/TheatreKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Theatre/RestroomKey",
+		},
+		"route": [
+			[0, -3.5], [-15, -6.25], [-15, -7],
+			[-13, -9.75], [-13.5, -13.5], [-13, -18.5], [-10, -23],
+			[-13, -18.25], [-13, -17.5], [-8.25, -13.5], [10.75, -12.25], [13, -10.25], [13, -9.5], [15, -8],
+			[10.5, -9],
+			[13, -9.5], [13.5, -14.25], [13.5, -15.5], [12, -16],
+			[13, -17.75], [13, -18.5], [11.25, -23.5], [9.75, -24],
+			[13, -22.75], [13, -17.5], [9, -15.5],
+			[8.5, -13.5], [1, -15], [1, -18.5], [0, -22.75],
+			[1, -17.75], [4.5, -10], [4.25, -9.5], [1.75, -8], [1.75, -6.5], [0, -3.25], [0, 1],
 		],
 	},
 }

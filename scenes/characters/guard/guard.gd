@@ -3,12 +3,26 @@ class_name Player extends CharacterBody3D
 
 ## Emitted once, when the guard gets within catch_distance of a player it can see.
 signal caught_player(body: Node3D)
+## Emitted when the guard first sees the player in a uniform like his own, and thinks nothing of it.
+signal greeted
+
+
+## How far a guard sees by torchlight in a room where the lights are out (LightSwitch), in
+## metres, and half the width of the beam, in degrees.
+const TORCH_RANGE := 3.2
+const TORCH_HALF_VIEW := 28.0
+## He notices anyone this close in the dark, whichever way he's facing.
+const DARK_REACH := 1.2
+## How fast a sentry turns to face the right way once he's back at his post, in radians a second.
+const SENTRY_TURN := 5.0
 
 
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 @onready var ray_to_player: RayCast3D = $RayToPlayer
 
 
+## His round, as the children of a node. With only one, he's a sentry: he stands there, facing
+## the way it does (-Z), and goes back to it whenever he has nothing better to do.
 @export var patrol_path: Node
 @export var speed: float
 @export var turn_speed: float
@@ -29,6 +43,10 @@ var player_in_area := false
 var can_see_player := false
 var patrol_path_index = 0
 var has_caught_player := false
+## Whether he's looking at the player and taking him for one of his own.
+var is_fooled := false
+## The spot he's standing on or going back to, if he's a sentry with nothing better to do.
+var post: Node3D
 
 
 func _physics_process(delta):
@@ -45,6 +63,11 @@ func _physics_process(delta):
 
 
 func update_velocity(delta: float) -> void:
+	if is_at_post():
+		var facing := post.global_rotation.y
+		rotation = Vector3(0, rotate_toward(rotation.y, facing, SENTRY_TURN * delta), 0)
+		velocity = velocity.move_toward(Vector3.ZERO, delta * turn_speed)
+		return
 	if agent.target_position != global_position:
 		look_at(agent.target_position)
 	
@@ -73,12 +96,23 @@ func follow_path() -> void:
 	
 	var new_position = patrol_node.global_position
 	var distance_remaining = set_target_position(new_position)
-	if distance_remaining < 1.0:
+	if patrol_path.get_child_count() == 1:
+		post = patrol_node
+	elif distance_remaining < 1.0:
 		patrol_path_index += 1
+
+
+## Whether he's a sentry, standing where he should be.
+func is_at_post() -> bool:
+	if post == null:
+		return false
+	var offset := post.global_position - global_position
+	return Vector2(offset.x, offset.z).length() < 0.2
 
 
 # return the distance squared to the target
 func set_target_position(target_position: Vector3) -> float:
+	post = null
 	var new_pos = target_position
 	new_pos.y = global_position.y
 	agent.target_position = new_pos
@@ -99,6 +133,7 @@ func investigate(place: Vector3, seconds: float) -> void:
 func update_can_see_player() -> void:
 	if player_in_area == false:
 		can_see_player = false
+		is_fooled = false
 		return
 	
 	# The ray only collides with walls, safe zones and door panels: if it hits
@@ -108,7 +143,29 @@ func update_can_see_player() -> void:
 	# ray_target_position.y = ray_to_player.global_position.y
 	ray_to_player.target_position = to_local(ray_target_position)
 	
-	can_see_player = ray_to_player.is_colliding() == false
+	var in_view := ray_to_player.is_colliding() == false and can_make_out(player.global_position)
+	# A uniform doesn't help once he's given chase, until he loses the player.
+	var was_fooled := is_fooled
+	is_fooled = in_view and not can_see_player and is_taken_in()
+	can_see_player = in_view and not is_fooled
+	if is_fooled and not was_fooled:
+		greeted.emit()
+
+
+## Whether there's light enough to see someone at a place: always, unless the lights are out
+## there and he's not in the torchlight.
+func can_make_out(place: Vector3) -> bool:
+	if not LightSwitch.is_dark_at(self, place):
+		return true
+	var to := to_local(place)
+	to.y = 0
+	return to.length() <= DARK_REACH or (to.length() <= TORCH_RANGE
+			and absf(atan2(to.x, -to.z)) <= deg_to_rad(TORCH_HALF_VIEW))
+
+
+## Whether the player is dressed like this guard.
+func is_taken_in() -> bool:
+	return "disguise" in player and Disguise.fools(player.disguise, outfit)
 
 
 ## How alert the guard is, for his model to act out: chasing a player he can see,

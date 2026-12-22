@@ -1,4 +1,4 @@
-"""Makes the office and building site walls from the diner's, by recolouring them.
+"""Makes every other set of levels' walls from the diner's, by recolouring them.
 
     & "C:\\Program Files\\Blender Foundation\\Blender 5.3\\5.3\\python\\bin\\python.exe" tools/levels/build_wall_kits.py
 
@@ -27,6 +27,10 @@ KITS = {
     "office": {19: "#484a77", 20: "#4d65b4", 62: "#c7dcd0", 63: "#d6e6dd"},
     # Bare blockwork below, boarded with two shades of ply above.
     "site": {19: "#625565", 20: "#7f708a", 62: "#ab947a", 63: "#bda78c", 9: "#f9c22b"},
+    # A gallery: deep green over mahogany.
+    "museum": {19: "#6e2727", 20: "#7a3045", 62: "#165a4c", 63: "#1b6555", 9: "#c7dcd0"},
+    # White tiles with a teal band along the bottom.
+    "hospital": {19: "#0b8a8f", 20: "#0eaf9b", 62: "#e4f0ea", 63: "#ffffff"},
 }
 
 

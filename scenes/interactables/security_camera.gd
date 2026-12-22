@@ -92,6 +92,9 @@ func _physics_process(delta: float) -> void:
 
 ## Advances it by delta seconds.
 func step(delta: float) -> void:
+	# In the dark it's blind (LightSwitch), and its beam goes out.
+	_beam.visible = not LightSwitch.is_dark_at(self, global_transform * Vector3(0, 0, -1))
+	_lamp.visible = _beam.visible
 	var seen := can_see(_find_player())
 	suspicion = clampf(suspicion + delta / notice_time * (1.0 if seen else -FORGET_RATE), 0.0, 1.0)
 	if state == State.WATCHING:
@@ -112,7 +115,7 @@ func step(delta: float) -> void:
 
 ## Whether a player there is in the beam with nothing tall in the way.
 func can_see(player: Node3D) -> bool:
-	if state == State.OFF or player == null:
+	if state == State.OFF or player == null or LightSwitch.is_dark_at(self, player.global_position):
 		return false
 	var to := player.global_position - global_position
 	# Standing up on a scaffold, he's over its head.

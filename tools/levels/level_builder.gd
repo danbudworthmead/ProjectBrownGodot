@@ -509,6 +509,15 @@ func add_guard(name: String, outfit: GuardModel.Outfit, speed: float, waypoints:
 	return guard
 
 
+## A guard who stands at one spot and watches, facing rot_y: 0 is north, 180 south, 90 west and
+## -90 east. He only leaves it to chase someone or to see to something, and then comes back.
+func add_sentry(name: String, outfit: GuardModel.Outfit, speed: float, x: float, z: float, rot_y: float) -> Node3D:
+	var guard := add_guard(name, outfit, speed, [Vector3(x, 0, z)])
+	guard.rotation_degrees.y = rot_y
+	guard.patrol_path.get_child(0).rotation_degrees.y = rot_y
+	return guard
+
+
 ## A security camera on a wall. (x, z) is on the wall's centre line, and rot_y the way it faces: 0 is
 ## north, 180 south, 90 west and -90 east. `sweep` is how far it turns each way.
 func camera(name: String, x: float, z: float, rot_y: float, sweep := 45.0, reach := 6.0, start := 0.0,

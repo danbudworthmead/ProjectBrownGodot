@@ -56,6 +56,16 @@ SONGS = {
                           comp="chick", comp_with=s.twang, drums="hammers"),
     "high_rise": dict(key=33, bpm=124, swing=False, bass="tango", lead=s.muted_trumpet, lead_up=24, lead_gain=.36,
                       comp="march", comp_with=s.pizzicato, drums="hammers"),
+    # The museums at night: a music box and the tick of a long-case clock.
+    "museum": dict(key=37, bpm=100, swing=False, bass="two", lead=s.music_box, lead_up=36, lead_gain=.34,
+                   comp="chick", comp_with=s.pizzicato, drums="clock"),
+    "night_museum": dict(key=32, bpm=96, swing=False, bass="tango", lead=s.flute, lead_up=36, lead_gain=.32,
+                         comp="pads", comp_with=s.vibes, drums="clock"),
+    # The hospitals: everything is in time with somebody's heart monitor.
+    "clinic": dict(key=40, bpm=116, swing=True, bass="walk", lead=s.marimba, lead_up=24, lead_gain=.42,
+                   comp="stabs", comp_with=s.nylon, drums="monitor"),
+    "hospital": dict(key=35, bpm=122, swing=False, bass="bossa", lead=s.muted_trumpet, lead_up=24, lead_gain=.36,
+                     comp="march", comp_with=s.marimba, drums="monitor"),
 }
 
 
@@ -189,6 +199,31 @@ def _drums(st, bar, kind, r):
         st.hit(bar, 2.5 if bar % 2 else 2, s.kick(r), 0.32)
         if bar % 8 == 7:
             st.hit(bar, 2, s.rim(r), 0.4, 0.1, 0.5)
+
+
+    elif kind == "clock":
+        # Tick, tock, and the half hour struck every eight bars.
+        for beat in range(BEATS):
+            st.hit(bar, beat, s.modes(.06, [2300, 3400] if beat % 2 == 0 else [1700, 2500], [1, .5], [.012, .008]), 0.24, 0.3 - .6 * (beat % 2), 0.4)
+        st.hit(bar, 0, s.kick(r), 0.26)
+        st.hit(bar, 2.5, s.shaker(r), 0.12, -0.3)
+        if bar % 8 == 7:
+            chime = s.hz(st.song["key"] + 36)
+            for beat in (0, 2):
+                st.hit(bar, beat, s.fade(s.modes(1.6, [chime, chime * 2.4, chime * 4.1], [1, .5, .25], [.7, .35, .15]), .001, .2), 0.16, -0.2, 0.7)
+    elif kind == "monitor":
+        t = s.times(.09)
+        blip = s.fade(np.sin(s.TAU * s.hz(st.song["key"] + 48) * t), .004, .02)
+        for beat in (0, 2):
+            st.hit(bar, beat, blip, 0.075, 0.45, 0.3)
+            st.hit(bar, beat, s.kick(r), 0.34)
+        for beat in (1, 3):
+            st.hit(bar, beat, s.brush(r), 0.32, -0.2)
+        for i in range(8):
+            st.hit(bar, i / 2, s.hat(r), 0.14 if i % 2 else 0.08, -0.35)
+        if bar % 8 == 7:
+            for i, beat in enumerate((2.5, 3, 3.5)):
+                st.hit(bar, beat, s.bongo(r, 200 + 50 * i), 0.22, 0.1)
 
 
 def search(name):

@@ -7,7 +7,7 @@ class_name Town extends Node3D
 ## commuter runs to wherever the menus send him, and the camera follows.
 
 ## How far apart levels stand along a street, and the streets from each other.
-const ALONG := 46.0
+const ALONG := 50.0
 const BETWEEN := 64.0
 ## A street, from the front of its plots at Z = 14 to the far kerb.
 const ROAD_NEAR := 14.2
@@ -38,7 +38,7 @@ const STRETCH := 1.25
 const HIS_SIZE := 1.9
 ## What the camera takes in on the title screen and at a level, in metres across and up.
 const TITLE_VIEW := Vector2(66.0, 46.0)
-const LEVEL_VIEW := Vector2(60.0, 43.0)
+const LEVEL_VIEW := Vector2(64.0, 46.0)
 ## Where it looks from its subject.
 const TITLE_CENTRE := Vector3(-46.0, 0, -9.0)
 const LEVEL_CENTRE := Vector3(0.0, 0, -2.5)
@@ -246,7 +246,7 @@ func _light() -> void:
 
 
 func _ground() -> void:
-	_patch(Rect2(-190, -120, 520, 420), -0.06, GRASS)
+	_patch(Rect2(-190, -120, 520, 200 + MainMenu.SETS.size() * BETWEEN), -0.06, GRASS)
 	for row in MainMenu.SETS.size():
 		var z := row * BETWEEN
 		var west := CAR_PARK.position.x - 60
@@ -322,7 +322,8 @@ func _paint_name(i: int) -> void:
 
 ## Trees between and behind the plots, thicker away from the road.
 func _greenery() -> void:
-	var kinds := [["tree_round", "tree_blossom", "tree_round"], ["tree_round", "topiary_ball", "tree_blossom"], ["tree_pine", "tree_pine", "tree_round"]]
+	var kinds := [["tree_round", "tree_blossom", "tree_round"], ["tree_round", "topiary_ball", "tree_blossom"], ["tree_pine", "tree_pine", "tree_round"],
+			["tree_round", "topiary_ball", "tree_pine"], ["tree_round", "tree_blossom", "tree_blossom"]]
 	for row in MainMenu.SETS.size():
 		var x := -110.0
 		while x < 235.0:

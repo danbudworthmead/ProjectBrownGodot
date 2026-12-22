@@ -179,6 +179,42 @@ def _(r, i):
     return s.mix(1.2, (0, .9, clunk), (.05, .35, s.fade(down)))
 
 
+@sound("lights_off")
+def _(r, i):
+    # A big old lever thrown, and the hum of the lamps dying away.
+    clunk = s.modes(.3, [140, 390, 910, 2100], [1, .8, .5, .3], [.07, .04, .02, .01])
+    click = s.modes(.08, [1900, 3100], [1, .6], [.012, .008])
+    n = .9
+    t = s.times(n)
+    f = 118 * np.exp(-t * 1.1) + 30
+    hum = sum(np.sin(np.cumsum(f * k) * s.TAU / s.SR) / k for k in (1, 2, 3, 5)) * s.curve(s.secs(n), [(0, 1), (.3, .6), (1, 0)])
+    return s.mix(1.1, (0, .5, click), (.05, .9, clunk), (.07, .3, s.fade(hum)))
+
+
+@sound("lights_on")
+def _(r, i):
+    # The lever again, then the lamps blinking on one after another.
+    clunk = s.modes(.3, [170, 460, 1050, 2300], [1, .8, .5, .3], [.06, .04, .02, .01])
+    parts = [(0, .8, clunk)]
+    for k, at in enumerate((.14, .24, .31, .5)):
+        n = .5 - .05 * k
+        t = s.times(n)
+        buzz = sum(np.sin(s.TAU * 120 * h * t) / h for h in (1, 2, 4, 7)) * s.curve(s.secs(n), [(0, 1), (.15, .35), (1, 0)])
+        parts += [(at, .4, s.modes(.05, [2600 + 300 * k, 4100], [1, .5], [.01, .006])), (at, .16, s.fade(buzz))]
+    return s.mix(1.1, *parts)
+
+
+@sound("change_clothes", 2)
+def _(r, i):
+    # Cloth over a head, a shake, and a popper done up.
+    parts = []
+    for at, length, lo, gain in ((0, .22, 500, .6), (.2, .16, 900, .8), (.38, .12, 700, .5)):
+        n = s.secs(length)
+        parts.append((at, gain, s.filt(s.noise(length, r), lo, 5200) * np.sin(np.pi * np.arange(n) / n) ** 1.5))
+    parts.append((.52, .5, s.modes(.05, [1500 + 200 * i, 3300], [1, .5], [.012, .006])))
+    return s.mix(.62, *parts)
+
+
 @sound("splash", 2)
 def _(r, i):
     # Into wet cement: a slap, a gulp and some glooping.
@@ -317,6 +353,11 @@ MEN = {
     "boss": dict(base=150, size=.92, growl=.3),
     "foreman": dict(base=178, size=1.02, growl=.35),
     "builder": dict(base=98, size=.86, growl=.6),
+    "watchman": dict(base=116, size=.9, growl=.75),
+    "curator": dict(base=205, size=1.08, growl=.05),
+    "doctor": dict(base=142, size=1.0, growl=.08),
+    "nurse": dict(base=236, size=1.16, growl=.03),
+    "porter": dict(base=92, size=.84, growl=.3),
 }
 
 
@@ -353,8 +394,19 @@ def _voices(who):
         return s.mix(.8, (0, .28, got), (.17, .5, _breath(r)), (.22, .3, cha))
 
 
+def _greeting(who):
+    @sound(who + "_hello", 2)
+    def _(r, i):
+        # "Mm-hm", to somebody they take for one of their own.
+        mm = _man(r, who, .15, [(0, .95), (1, .9)], [(0, "m"), (1, "m")], [(0, 0), (.2, .8), (1, 0)])
+        hm = _man(r, who, .28, [(0, 1.05), (.4, 1.35 + .1 * i), (1, 1.15)], [(0, "m"), (.4, "e" if i else "m"), (1, "m")], [(0, 0), (.15, 1), (.6, .7), (1, 0)])
+        return s.mix(.5, (0, .3, mm), (.17, .3, hm))
+
+
 for _who in MEN:
     _voices(_who)
+for _who in ("doctor", "nurse", "porter"):
+    _greeting(_who)
 
 
 # -- customers -----------------------------------------------------------------

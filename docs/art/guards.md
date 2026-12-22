@@ -1,6 +1,6 @@
 # Guards: design and animation
 
-The guards are the staff of wherever the level is, drawn in the same faceted, angular style as the player's commuter: one flat Resurrect 64 colour per face, sharp shoulders, six-sided heads with pointed or square jaws. They're built from code by `tools/blender/build_characters.py` (`-- waiter cook security boss foreman builder`) into `assets/characters/guards/`, and animated from code by `scenes/characters/guard/guard_model.gd`. There are no imported animations.
+The guards are the staff of wherever the level is, drawn in the same faceted, angular style as the player's commuter: one flat Resurrect 64 colour per face, sharp shoulders, six-sided heads with pointed or square jaws. They're built from code by `tools/blender/build_characters.py` (`-- waiter cook security boss foreman builder watchman curator doctor nurse porter`) into `assets/characters/guards/`, and animated from code by `scenes/characters/guard/guard_model.gd`. There are no imported animations.
 
 ## The restaurants' guards
 
@@ -26,6 +26,16 @@ Both are about 1.7 to 1.9 m tall with their hats, so they stand a little over th
 | Prop | Torch in his right hand | Mug of coffee in his left, cigar | Clipboard under his left arm | Lump hammer in his right fist |
 
 They're the same guard underneath: `outfit` only changes the model, its gait (`GuardModel.STYLES`) and its voice and footsteps (`GuardSounds`).
+
+## The museums' and hospitals' guards
+
+| | Watchman | Curator | Doctor | Nurse | Porter |
+| --- | --- | --- | --- | --- | --- |
+| Build | Old and stooped | Thin and prim | Tidy, in a hurry | Brisk | Big and slow |
+| From above | Flat cap, brown greatcoat | Tufts of white hair, plum jacket | Silver hair, white coat | Mint scrubs and cap | Burgundy pillbox cap and shoulders |
+| Prop | Lantern in his right hand | Feather duster | Clipboard under the left arm | An enormous syringe | Mop |
+
+The doctor, nurse and porter are blocked out in one colour each, because the player has to match them to the uniforms on the rails (`docs/levels/hospitals.md`). In a dark room every guard has a torch beam on the floor in front of him (`GuardTorch`, `docs/levels/museums.md`).
 
 ## Rig
 

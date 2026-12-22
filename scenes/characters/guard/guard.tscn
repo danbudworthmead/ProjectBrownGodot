@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://h7o86mbkkyeb" path="res://scenes/characters/guard/ai/leaves/blackboard_erase_key_action.gd" id="10_yxlcd"]
 [ext_resource type="Script" path="res://scenes/characters/guard/guard_model.gd" id="11_model"]
 [ext_resource type="Script" path="res://scenes/characters/guard/guard_sounds.gd" id="12_sounds"]
+[ext_resource type="Script" path="res://scenes/characters/guard/guard_torch.gd" id="13_torch"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_32h6g"]
 radius = 0.3
@@ -101,6 +102,9 @@ script = ExtResource("9_nr55y")
 
 [node name="GuardSounds" type="Node" parent="."]
 script = ExtResource("12_sounds")
+
+[node name="Torch" type="MeshInstance3D" parent="."]
+script = ExtResource("13_torch")
 
 [connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
 [connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]

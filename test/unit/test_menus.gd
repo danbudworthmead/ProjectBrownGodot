@@ -101,12 +101,12 @@ func test_arrow_keys_reach_every_level() -> void:
 		_press(menu, "ui_right")
 	assert_eq(LevelSelect.last_level, MainMenu.LEVELS.size() - 1, "and stops at the last")
 	_press(menu, "ui_up")
-	assert_eq(LevelSelect.last_level, 9, "up is the street behind")
+	assert_eq(LevelSelect.last_level, 19, "up is the street behind")
 	_press(menu, "ui_up")
 	_press(menu, "ui_up")
-	assert_eq(LevelSelect.last_level, 4)
-	_press(menu, "ui_down")
 	assert_eq(LevelSelect.last_level, 9)
+	_press(menu, "ui_down")
+	assert_eq(LevelSelect.last_level, 14)
 
 
 func test_a_locked_level_keeps_him_out() -> void:

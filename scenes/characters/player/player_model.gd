@@ -10,6 +10,18 @@ extends Node3D
 ## A foot has come down: the left or the right.
 signal stepped(left: bool)
 
+## The same commuter in each uniform. They have the same joints, so changing his clothes only
+## means swapping the parts' meshes.
+const CLOTHES := {
+	Disguise.Kind.NONE: preload("res://assets/characters/player/commuter.glb"),
+	Disguise.Kind.COAT: preload("res://assets/characters/player/commuter_coat.glb"),
+	Disguise.Kind.SCRUBS: preload("res://assets/characters/player/commuter_scrubs.glb"),
+	Disguise.Kind.PORTER: preload("res://assets/characters/player/commuter_porter.glb"),
+}
+const PARTS := [^"Body", ^"Body/Head", ^"Body/ArmL", ^"Body/ArmR", ^"LegL", ^"LegR"]
+## Seconds he takes to spin round into his new clothes.
+const CHANGE_TIME := 0.45
+
 ## Radians of walk cycle per metre travelled. One full cycle is two steps.
 @export var stride_rate := 4.5
 ## Furthest the legs swing from vertical, in degrees.
@@ -36,16 +48,28 @@ var walk_blend := 0.0
 var _phase := 0.0
 var _idle_time := 0.0
 var _body_rest: Vector3
+## Seconds left of changing his clothes.
+var _changing := 0.0
 
 
 func _ready() -> void:
 	_body_rest = body.position
+	LightSwitch.never_dark(self)
 
 
 func _physics_process(delta: float) -> void:
 	var mover := get_parent() as CharacterBody3D
 	if mover:
 		animate(mover.velocity, delta)
+
+
+## Puts on a uniform, with a twirl.
+func wear(kind: Disguise.Kind) -> void:
+	var clothes: Node = CLOTHES[kind].instantiate()
+	for part: NodePath in PARTS:
+		(get_node(part) as MeshInstance3D).mesh = (clothes.get_node(part) as MeshInstance3D).mesh
+	clothes.free()
+	_changing = CHANGE_TIME
 
 
 ## Advances the animation by delta seconds for a character moving at velocity (world space).
@@ -77,7 +101,10 @@ func animate(velocity: Vector3, delta: float) -> void:
 	var still := 1.0 - walk_blend
 	var bob := absf(sin(_phase)) * 0.05 * walk_blend
 	var breathe := sin(_idle_time * 2.2) * 0.008 * still
-	body.position = _body_rest + Vector3(0.0, bob + breathe, 0.0)
+	_changing = maxf(_changing - delta, 0.0)
+	var change := 1.0 - _changing / CHANGE_TIME
+	body.position = _body_rest + Vector3(0.0, bob + breathe + sin(PI * change) * 0.12, 0.0)
+	body.rotation.y = TAU * change
 	# Negative X rotation tips the top of the body forward (towards -Z).
 	body.rotation.x = -deg_to_rad(lean_degrees) * walk_blend
 	# Nervous glances left and right while waiting; eyes front when on the move.

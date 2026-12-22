@@ -38,6 +38,16 @@ const LEVELS := {
 		# The lift shaft, and the far side of the store's pit.
 		"building": [-14, -3, 14, -29], "safe_rooms": [[-14, -20, -4, -29], [11.8, -10, 14, -16]],
 	},
+	"res://scenes/worlds/levels/16_toy_museum_world.tscn": {"building": [-8, -3, 8, -19], "safe_rooms": []},
+	"res://scenes/worlds/levels/17_art_gallery_world.tscn": {"building": [-12, -3, 12, -17], "safe_rooms": []},
+	"res://scenes/worlds/levels/18_maritime_museum_world.tscn": {"building": [-12, -3, 12, -21], "safe_rooms": []},
+	"res://scenes/worlds/levels/19_dinosaur_hall_world.tscn": {"building": [-16, -3, 16, -23], "safe_rooms": []},
+	"res://scenes/worlds/levels/20_national_museum_world.tscn": {"building": [-16, -3, 16, -25], "safe_rooms": []},
+	"res://scenes/worlds/levels/21_health_centre_world.tscn": {"building": [-8, -3, 8, -19], "safe_rooms": []},
+	"res://scenes/worlds/levels/22_dental_practice_world.tscn": {"building": [-12, -3, 12, -17], "safe_rooms": []},
+	"res://scenes/worlds/levels/23_childrens_ward_world.tscn": {"building": [-12, -3, 12, -21], "safe_rooms": []},
+	"res://scenes/worlds/levels/24_accident_emergency_world.tscn": {"building": [-16, -3, 16, -21], "safe_rooms": []},
+	"res://scenes/worlds/levels/25_general_hospital_world.tscn": {"building": [-16, -3, 16, -25], "safe_rooms": []},
 }
 
 ## Fine enough to get through the 1 m doorways. Every other spot is checked.

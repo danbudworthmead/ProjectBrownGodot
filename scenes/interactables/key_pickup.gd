@@ -39,6 +39,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	body_entered.connect(_on_body_entered)
+	LightSwitch.never_dark(self)
 
 
 func _process(delta: float) -> void:

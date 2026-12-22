@@ -3,7 +3,7 @@
 There's no menu screen. The menus happen in the town the game is set in.
 
 - **The title** is painted on a car park, with Play, Levels, Sound and Quit in its bays. The commuter runs to the bay that's picked.
-- **The levels** stand along three streets, one for each set. He runs along the road to the one that's picked, with its name painted in front. Left and right go along the street and on to the next one, and up and down go to the same place on the next street. Enter sends him in through the front door. Left from the first level is the car park, so it goes back to the title.
+- **The levels** stand along five streets, one for each set. He runs along the road to the one that's picked, with its name painted in front. Left and right go along the street and on to the next one, and up and down go to the same place on the next street. Enter sends him in through the front door. Left from the first level is the car park, so it goes back to the title.
 - **The pause and end screens** use the same lettering and colours over a dimmed level.
 
 ## Stars and locks
@@ -13,7 +13,7 @@ There's no menu screen. The menus happen in the town the game is set in.
 - In a level, three stars on a strip of tarmac in the corner drain one after another. What's left is what he earns. There's no stopwatch.
 - In the town, his stars are painted after the level's name, with the ones he hasn't got in faint paint. A locked level has its lights out, its name in faint paint and how many of the stars it needs he has, like 6/16. He can go and look at it, but not in.
 - Play goes to the next level he hasn't finished. If that's locked it goes to the levels.
-- The pars are about 1.6 times the quickest way through without being seen, plus a few seconds, worked out by a search over the guards', cameras' and lifts' real movements. If a level's layout or guards change, its `par` in `MainMenu.LEVELS` may need to as well.
+- The pars are about 1.6 times the quickest way through without being seen, plus 5 seconds, worked out by a search over the guards', cameras' and lifts' real movements. If a level's layout or guards change, its `par` in `MainMenu.LEVELS` may need to as well.
 
 ## Rules
 

@@ -220,10 +220,17 @@ func _add_floor(mesh: MeshInstance3D, in_building: bool) -> void:
 func _floor_at(at: Vector3) -> Dictionary:
 	var point := Vector2(at.x, at.z)
 	for candidate in _floors:
-		if not candidate.area.has_point(point):
-			continue
-		var faces: PackedVector2Array = candidate.faces
-		for i in range(0, faces.size(), 3):
-			if Geometry2D.point_is_inside_triangle(point, faces[i], faces[i + 1], faces[i + 2]):
-				return candidate
+		# A point on the very edge between two triangles is in neither, so look just beside it too.
+		if _covers(candidate, point) or _covers(candidate, point + Vector2(0.01, 0)):
+			return candidate
 	return {}
+
+
+func _covers(candidate: Dictionary, point: Vector2) -> bool:
+	if not candidate.area.has_point(point):
+		return false
+	var faces: PackedVector2Array = candidate.faces
+	for i in range(0, faces.size(), 3):
+		if Geometry2D.point_is_inside_triangle(point, faces[i], faces[i + 1], faces[i + 2]):
+			return true
+	return false

@@ -23,6 +23,16 @@ const LEVELS := {
 	"res://scenes/worlds/levels/13_scaffold_yard_world.tscn": [12, -21],
 	"res://scenes/worlds/levels/14_crane_yard_world.tscn": [14, -25],
 	"res://scenes/worlds/levels/15_high_rise_world.tscn": [14, -29],
+	"res://scenes/worlds/levels/16_toy_museum_world.tscn": [8, -19],
+	"res://scenes/worlds/levels/17_art_gallery_world.tscn": [12, -17],
+	"res://scenes/worlds/levels/18_maritime_museum_world.tscn": [12, -21],
+	"res://scenes/worlds/levels/19_dinosaur_hall_world.tscn": [16, -23],
+	"res://scenes/worlds/levels/20_national_museum_world.tscn": [16, -25],
+	"res://scenes/worlds/levels/21_health_centre_world.tscn": [8, -19],
+	"res://scenes/worlds/levels/22_dental_practice_world.tscn": [12, -17],
+	"res://scenes/worlds/levels/23_childrens_ward_world.tscn": [12, -21],
+	"res://scenes/worlds/levels/24_accident_emergency_world.tscn": [16, -21],
+	"res://scenes/worlds/levels/25_general_hospital_world.tscn": [16, -25],
 }
 ## Props with no collider: scattered greenery, and anything hung on a wall.
 const NO_COLLISION := ["grass_tuft", "flowers_white", "flowers_pink", "window_box", "facade_diner",

@@ -12,43 +12,65 @@ const SCENE := "res://scenes/ui/main_menu.tscn"
 const RESTAURANTS := "Restaurants"
 const OFFICES := "Offices"
 const SITES := "Construction Sites"
+const MUSEUMS := "Museums"
+const HOSPITALS := "Hospitals"
 ## The town has a street for each of these.
-const SETS: Array[String] = [RESTAURANTS, OFFICES, SITES]
+const SETS: Array[String] = [RESTAURANTS, OFFICES, SITES, MUSEUMS, HOSPITALS]
 
 ## The campaign, in order. `par` is the time in seconds for three stars, about 1.6 times the
 ## quickest way through without being seen, and `needs` is how many stars open the level (see
 ## Progress).
 const LEVELS: Array[Dictionary] = [
 	{"name": "Diner", "set": RESTAURANTS, "scene": "res://scenes/worlds/levels/1_diner_world.tscn",
-			"par": 20, "needs": 0},
+			"par": 40, "needs": 0},
 	{"name": "Truck Stop", "set": RESTAURANTS, "scene": "res://scenes/worlds/levels/2_truck_stop_world.tscn",
-			"par": 25, "needs": 1},
+			"par": 35, "needs": 1},
 	{"name": "Night Shift", "set": RESTAURANTS, "scene": "res://scenes/worlds/levels/3_night_shift_world.tscn",
-			"par": 35, "needs": 3},
+			"par": 60, "needs": 3},
 	{"name": "Banquet Hall", "set": RESTAURANTS, "scene": "res://scenes/worlds/levels/4_banquet_hall_world.tscn",
-			"par": 35, "needs": 4},
+			"par": 40, "needs": 4},
 	{"name": "Grand Hotel", "set": RESTAURANTS, "scene": "res://scenes/worlds/levels/5_grand_hotel_world.tscn",
-			"par": 55, "needs": 6},
+			"par": 70, "needs": 6},
 	{"name": "Startup Office", "set": OFFICES, "scene": "res://scenes/worlds/levels/6_startup_office_world.tscn",
 			"par": 30, "needs": 8},
 	{"name": "Call Centre", "set": OFFICES, "scene": "res://scenes/worlds/levels/7_call_centre_world.tscn",
-			"par": 40, "needs": 10},
+			"par": 45, "needs": 10},
 	{"name": "Law Firm", "set": OFFICES, "scene": "res://scenes/worlds/levels/8_law_firm_world.tscn",
-			"par": 40, "needs": 12},
+			"par": 80, "needs": 12},
 	{"name": "Headquarters", "set": OFFICES, "scene": "res://scenes/worlds/levels/9_headquarters_world.tscn",
-			"par": 45, "needs": 14},
+			"par": 55, "needs": 14},
 	{"name": "Executive Tower", "set": OFFICES, "scene": "res://scenes/worlds/levels/10_executive_tower_world.tscn",
-			"par": 60, "needs": 16},
+			"par": 80, "needs": 16},
 	{"name": "Building Plot", "set": SITES, "scene": "res://scenes/worlds/levels/11_building_plot_world.tscn",
-			"par": 45, "needs": 18},
+			"par": 65, "needs": 18},
 	{"name": "Roadworks", "set": SITES, "scene": "res://scenes/worlds/levels/12_roadworks_world.tscn",
-			"par": 70, "needs": 20},
+			"par": 105, "needs": 20},
 	{"name": "Scaffold Yard", "set": SITES, "scene": "res://scenes/worlds/levels/13_scaffold_yard_world.tscn",
-			"par": 85, "needs": 22},
+			"par": 95, "needs": 22},
 	{"name": "Crane Yard", "set": SITES, "scene": "res://scenes/worlds/levels/14_crane_yard_world.tscn",
-			"par": 65, "needs": 24},
+			"par": 70, "needs": 24},
 	{"name": "High Rise", "set": SITES, "scene": "res://scenes/worlds/levels/15_high_rise_world.tscn",
-			"par": 125, "needs": 26},
+			"par": 185, "needs": 26},
+	{"name": "Toy Museum", "set": MUSEUMS, "scene": "res://scenes/worlds/levels/16_toy_museum_world.tscn",
+			"par": 60, "needs": 28},
+	{"name": "Art Gallery", "set": MUSEUMS, "scene": "res://scenes/worlds/levels/17_art_gallery_world.tscn",
+			"par": 65, "needs": 30},
+	{"name": "Maritime Museum", "set": MUSEUMS, "scene": "res://scenes/worlds/levels/18_maritime_museum_world.tscn",
+			"par": 100, "needs": 32},
+	{"name": "Dinosaur Hall", "set": MUSEUMS, "scene": "res://scenes/worlds/levels/19_dinosaur_hall_world.tscn",
+			"par": 110, "needs": 34},
+	{"name": "National Museum", "set": MUSEUMS, "scene": "res://scenes/worlds/levels/20_national_museum_world.tscn",
+			"par": 130, "needs": 36},
+	{"name": "Health Centre", "set": HOSPITALS, "scene": "res://scenes/worlds/levels/21_health_centre_world.tscn",
+			"par": 40, "needs": 38},
+	{"name": "Dental Practice", "set": HOSPITALS, "scene": "res://scenes/worlds/levels/22_dental_practice_world.tscn",
+			"par": 55, "needs": 40},
+	{"name": "Children's Ward", "set": HOSPITALS, "scene": "res://scenes/worlds/levels/23_childrens_ward_world.tscn",
+			"par": 75, "needs": 42},
+	{"name": "A&E", "set": HOSPITALS, "scene": "res://scenes/worlds/levels/24_accident_emergency_world.tscn",
+			"par": 55, "needs": 44},
+	{"name": "General Hospital", "set": HOSPITALS, "scene": "res://scenes/worlds/levels/25_general_hospital_world.tscn",
+			"par": 95, "needs": 46},
 ]
 
 

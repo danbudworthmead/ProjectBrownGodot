@@ -34,7 +34,7 @@ var restroom_door: Node3D
 func _init() -> void:
 	out_path = OUT
 	root_name = "HighRiseWorld"
-	next_level = ""
+	next_level = "res://scenes/worlds/levels/16_toy_museum_world.tscn"
 	song = &"high_rise"
 	pits = [Rect2(-13.9, -15.6, 9.7, 6), Rect2(6.2, -15.9, 5.6, 5.8)]
 

@@ -69,13 +69,16 @@ func build() -> void:
 		Vector3(6.4, 0, -4.2),
 		Vector3(-6.8, 0, -4.2),
 	])
+	# Out through the break room and back in at the front, so the meeting room is empty while
+	# he goes round.
 	add_guard("Boss", BOSS, 2.2, [
 		Vector3(-3.2, 0, -11.2),
 		Vector3(-7.3, 0, -11.2),
 		Vector3(-3.0, 0, -11.2),
 		Vector3(-3.0, 0, -13.0),
 		Vector3(-0.6, 0, -13.0),
-		Vector3(-3.0, 0, -13.0),
+		Vector3(-1.0, 0, -9.2),
+		Vector3(-3.0, 0, -9.2),
 	])
 	build_exterior()
 	overview_camera(8, -15)

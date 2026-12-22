@@ -3,6 +3,8 @@ extends CharacterBody3D
 
 ## He's gone into a pit.
 signal fell
+## He's changed into another uniform (a Disguise.Kind).
+signal changed(kind: int)
 
 
 @export var SPEED: float
@@ -21,6 +23,9 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _safe_spot: Vector3
 ## Seconds left in the pit he's in, or 0.
 var _sinking := 0.0
+
+## The uniform he's in: a Disguise.Kind. It fools the staff who wear the same.
+var disguise := Disguise.Kind.NONE
 
 
 func _ready() -> void:
@@ -66,6 +71,16 @@ func fall_in() -> void:
 	_sinking = FALL_TIME
 	Sounds.play_at(&"splash", self, 0.5)
 	fell.emit()
+
+
+## Changes into a uniform.
+func wear(kind: Disguise.Kind) -> void:
+	if disguise == kind:
+		return
+	disguise = kind
+	$PlayerModel.wear(kind)
+	Sounds.play_at(&"change_clothes", self)
+	changed.emit(kind)
 
 
 func is_sinking() -> bool:

@@ -33,13 +33,13 @@ The building is 20 × 16 (x −10 to 10, z −3 to −19).
 | Guard | Speed | Route |
 | --- | --- | --- |
 | Waiter | 2.6 | The dining room aisle, end to end, past the corridor's mouth. |
-| Manager | 3.0 | The corridor from z −9 to z −18 and back, 3 s each way. The far doors are 3 m short of where he turns, so you can slip through one while he walks on past it. |
+| Manager | 3.0 | The corridor from z −18 out into the dining room (z −6.6) and back, 4 s each way. He turns at least 3 m past the doors, so you can slip through one behind him. |
 | Cook | 3.0 | Round the kitchen island. |
-| BreakCook | 2.8 | Walks over to the key shelf in the staff room, back, and into the kitchen through the gap. |
+| BreakCook | 2.8 | From the key shelf in the staff room through the gap, down the west side of the kitchen and back. The staff room is empty while he's gone. |
 
 ## How to play it
 
-The storeroom is the safe spot: once you have its key, nobody comes in. The two corridor crossings are the hard part. From the kitchen's side door (z −11) the storeroom door is straight across, 4 m away. Cross while the manager walks north. To reach the restroom, wait in the storeroom until he passes its door heading north, then run the 4 m up to the restroom door at z −15 before he turns at z −18.
+The storeroom is the safe spot: once you have its key, nobody comes in. The two corridor crossings are the hard part. From the kitchen's side door (z −11) the storeroom door is straight across, 4 m away. Cross behind the manager, while he walks north or once he's on his way out to the dining room. Take the first key while the second cook is down in the kitchen. To reach the restroom, wait in the storeroom until he passes its door heading north, then run the 4 m up to the restroom door at z −15 before he turns at z −18.
 
 ## Windows
 

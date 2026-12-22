@@ -48,14 +48,14 @@ The building is 28 × 24 (x −14 to 14, z −3 to −27).
 | --- | --- | --- |
 | WestGuard | 2.6 | Round the west cubicles. |
 | EastGuard | 2.6 | Round the east cubicles. |
-| HallGuard | 2.8 | Up and down the hall, with a look into the archive. |
-| CorridorGuard | 3.0 | The top corridor, end to end. |
-| DeskGuard | 2.4 | The security room, and out into the hall. |
-| ChiefExecutive | 2.4 | From the boardroom to his own front door and back. |
+| HallGuard | 2.8 | Up the hall, into the archive between the shelves and back. The top end of the hall is empty while he's in there. |
+| CorridorGuard | 2.8 | The top corridor, end to end. |
+| DeskGuard | 2.4 | Round the security room, with his back to the switch half the time. |
+| ChiefExecutive | 2.4 | Round the boardroom table. He can see out through the glass. |
 
 ## How to play it
 
-It can be done with every camera on, but each corridor crossing then has two beams and two guards in it. The security room is on the way from the archive to the server room, so the detour is short. Go in while the desk guard is out in the hall. The suite and the server room are the places to wait.
+It can be done with every camera on, but that means a lot of waiting: the corridor has two beams in it as well as its guard. The security room is on the way from the archive to the server room, so the detour is short. Go in behind the desk guard as he walks away from the door. The suite and the server room are the places to wait.
 
 ## Windows
 

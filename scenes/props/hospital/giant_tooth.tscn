@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/hospital/giant_tooth.glb" id="1_model"]
+
+[node name="GiantTooth" instance=ExtResource("1_model")]

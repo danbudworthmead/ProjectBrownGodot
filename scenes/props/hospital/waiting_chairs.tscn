@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/hospital/waiting_chairs.glb" id="1_model"]
+
+[node name="WaitingChairs" instance=ExtResource("1_model")]

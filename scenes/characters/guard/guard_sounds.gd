@@ -8,6 +8,9 @@ const VOICES := {
 	GuardModel.Outfit.WAITER: "waiter", GuardModel.Outfit.COOK: "cook",
 	GuardModel.Outfit.SECURITY: "security", GuardModel.Outfit.BOSS: "boss",
 	GuardModel.Outfit.FOREMAN: "foreman", GuardModel.Outfit.BUILDER: "builder",
+	GuardModel.Outfit.WATCHMAN: "watchman", GuardModel.Outfit.CURATOR: "curator",
+	GuardModel.Outfit.DOCTOR: "doctor", GuardModel.Outfit.NURSE: "nurse",
+	GuardModel.Outfit.PORTER: "porter",
 }
 ## Each outfit's footsteps: louder or quieter in dB, and higher or lower.
 const STEPS := {
@@ -17,6 +20,11 @@ const STEPS := {
 	GuardModel.Outfit.BOSS: {gain = 0.5, pitch = 1.0},
 	GuardModel.Outfit.FOREMAN: {gain = 1.0, pitch = 0.95},
 	GuardModel.Outfit.BUILDER: {gain = 3.0, pitch = 0.72},
+	GuardModel.Outfit.WATCHMAN: {gain = 0.5, pitch = 0.85},
+	GuardModel.Outfit.CURATOR: {gain = -1.0, pitch = 1.12},
+	GuardModel.Outfit.DOCTOR: {gain = 0.5, pitch = 1.02},
+	GuardModel.Outfit.NURSE: {gain = -1.0, pitch = 1.15},
+	GuardModel.Outfit.PORTER: {gain = 2.0, pitch = 0.8},
 }
 ## How much harder he runs than he walks, in dB.
 const RUNNING := 4.0
@@ -36,6 +44,7 @@ func _ready() -> void:
 	_guard.get_node("Model").stepped.connect(_on_stepped)
 	# Not left to _physics_process: the game over screen pauses the game at once.
 	_guard.caught_player.connect(_on_caught_player)
+	_guard.greeted.connect(_on_greeted)
 
 
 func _physics_process(delta: float) -> void:
@@ -63,6 +72,12 @@ func _say(words: String, through_pause := false) -> void:
 
 func _on_caught_player(_body: Node3D) -> void:
 	_say("caught", true)
+
+
+## He's seen the player in a uniform like his own.
+func _on_greeted() -> void:
+	_guard.get_node("Model").nod()
+	_say("hello")
 
 
 func _on_stepped(_left: bool) -> void:

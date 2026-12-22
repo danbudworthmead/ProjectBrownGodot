@@ -30,6 +30,11 @@ Every level plays one tune in its own style, and the menu plays it too. It's 32 
 | `head_office` | Swing, 92 (levels 8 to 10) | Flute |
 | `building_site` | Two-beat, 112 (levels 11 to 13) | Accordion |
 | `high_rise` | Tango, 124 (levels 14 and 15) | Muted trumpet |
+| `museum` | Two-beat with a ticking clock, 100 (levels 16 to 18) | Music box |
+| `night_museum` | Tango with a ticking clock, 96 (levels 19 and 20) | Flute |
+| `clinic` | Swing in time with a heart monitor, 116 (levels 21 to 23) | Marimba |
+| `hospital` | Bossa nova with a heart monitor, 122 (levels 24 and 25) | Muted trumpet |
+
 Each level's song has three stems of exactly the same length, always playing in step:
 
 - `calm` plays all the time.

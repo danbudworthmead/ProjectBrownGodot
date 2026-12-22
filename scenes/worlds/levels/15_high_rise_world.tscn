@@ -473,6 +473,7 @@ size = Vector3(0.5, 3, 48)
 size = Vector3(0.5, 3, 48)
 
 [node name="HighRiseWorld" unique_id=241747301 instance=ExtResource("1_base")]
+next_level = "res://scenes/worlds/levels/16_toy_museum_world.tscn"
 song = &"high_rise"
 
 [node name="Environment" parent="." index="4"]

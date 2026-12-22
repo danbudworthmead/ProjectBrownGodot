@@ -57,6 +57,14 @@ kit.PAL.update({
     "tan": 4,
     "bark": 3,
     "gold": 23,
+    "olive": 25,
+    "leaf_pale": 32,
+    "purple": 51,
+    "plum": 49,
+    "pink": 57,
+    "wine": 19,
+    "teal": 41,
+    "scrubs": 42,
     "lime_dark": 26,
     "lime": 27,
     "iron": 34,
@@ -398,10 +406,18 @@ def commuter_angular():
     return draw_commuter_angular(Prop("commuter_angular"))
 
 
-def draw_commuter_angular(p):
+# The player in the hospitals' uniforms, by the name to build them with.
+DISGUISES = {"player_coat": "coat", "player_scrubs": "scrubs", "player_porter": "porter"}
+WHITE_CLOTH = {"top": "white", "side": "chrome_light", "front": "white", "back": "white", "bottom": "chrome"}
+
+
+def draw_commuter_angular(p, uniform=None):
     """Draws the angular commuter into p: a Prop for one static mesh, or a PartRouter for the
     jointed player model. Setting p.part picks the body part the next pieces belong to; a
-    plain Prop just ignores it. His right side is +X (he faces +Y)."""
+    plain Prop just ignores it. His right side is +X (he faces +Y).
+    `uniform` dresses him as hospital staff: "coat", "scrubs" or "porter"."""
+    if uniform:
+        return _draw_disguised(p, uniform)
     for sx in (-1, 1):
         p.part = "LegR" if sx > 0 else "LegL"
         x = sx * 0.08
@@ -440,6 +456,76 @@ def draw_commuter_angular(p):
             {"side": "wood", "top": "wood", "front": "wood", "back": "wood", "bottom": "maroon"})
     p.prism([(0.1, 1.5), (0.31, 1.49), (0.12, 1.55)], "yz", -0.15, 0.15, "maroon")
     p.box((0.05, 0.05, 0.05), (-0.22, 0.1, 1.42), glow("neon_blue"), rot=(0, 45, 0))
+    return p
+
+
+def _draw_disguised(p, uniform):
+    """The commuter in a hospital uniform that doesn't fit: the same man, joints and newspaper,
+    in the colours of the staff it fools (draw_doctor(), draw_nurse(), draw_porter())."""
+    cloth, shade, trouser = {"coat": ("white", "chrome_light", "coffee"), "scrubs": ("scrubs", "teal", "teal"),
+                             "porter": ("wine", "maroon", "charcoal")}[uniform]
+    c = {"front": cloth, "back": cloth, "top": cloth, "side": shade, "bottom": shade}
+    for sx in (-1, 1):
+        p.part = "LegR" if sx > 0 else "LegL"
+        x = sx * 0.08
+        p.prism([(-0.08, 0.0), (0.2, 0.0), (0.04, 0.08), (-0.08, 0.08)], "yz", x - 0.05, x + 0.05, "black")
+        p.box((0.08 if uniform == "coat" else 0.1, 0.09, 0.42), (x, 0, 0.29), trouser, rot=(0, sx * 4, 0))
+    p.part = "Body"
+    hem = {"coat": 0.3, "scrubs": 0.5, "porter": 0.48}[uniform]
+    p.prism_xz([(-0.24, hem), (0.24, hem), (0.26, 0.78), (0.34, 1.1), (0.2, 1.16), (-0.2, 1.16),
+                (-0.34, 1.1), (-0.26, 0.78)], -0.14, 0.14, c)
+    if uniform == "coat":
+        p.prism_xz([(-0.035, 0.31), (0.035, 0.31), (0.09, 1.16), (-0.09, 1.16)], 0.141, 0.147, "sky")
+        p.prism_xz([(-0.02, 1.14), (0.02, 1.14), (0.0, 0.8)], 0.147, 0.155, "red_dark")
+        for sx in (-1, 1):
+            stroke(p, sx * 0.13, 1.15, sx * 0.1, 0.94, 0.15, 0.165, "charcoal", 0.022)
+            p.box((0.1, 0.012, 0.1), (sx * 0.15, 0.146, 0.6), "chrome_light")
+        p.box((0.055, 0.03, 0.055), (0.1, 0.16, 0.9), "chrome", rot=(0, 45, 0))
+    elif uniform == "scrubs":
+        p.box((0.2, 0.18, 0.1), (0, 0, 0.5), "teal")
+        p.prism_xz([(-0.09, 1.16), (0.09, 1.16), (0.0, 0.98)], 0.141, 0.148, "skin")
+        p.box((0.12, 0.012, 0.1), (-0.13, 0.146, 0.92), "teal")
+    else:
+        p.box((0.2, 0.18, 0.1), (0, 0, 0.48), "charcoal")
+        p.box((0.54, 0.3, 0.05), (0, 0, 0.74), "gold")
+        p.box((0.014, 0.012, 0.34), (0, 0.145, 0.95), "gold")
+        p.box((0.12, 0.012, 0.05), (-0.16, 0.146, 1.0), "white")
+    short = uniform == "scrubs"
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        if short:
+            p.prism_xz([(sx * 0.3, 1.1), (sx * 0.4, 1.08), (sx * 0.39, 0.88), (sx * 0.31, 0.88)], -0.065, 0.065, c)
+            p.box((0.055, 0.08, 0.3), (sx * 0.347, 0, 0.75), SKIN)
+        else:
+            p.prism_xz([(sx * 0.3, 1.1), (sx * 0.39, 1.08), (sx * 0.38, 0.6), (sx * 0.31, 0.6)], -0.06, 0.06, c)
+        if uniform == "porter":
+            p.box((0.09, 0.14, 0.035), (sx * 0.345, 0, 0.64), "gold")
+        p.box((0.07, 0.07, 0.07), (sx * 0.345, 0, 0.57), "skin", rot=(0, 45, 0))
+    p.part = "ArmR"
+    p.box((0.03, 0.26, 0.2), (0.43, 0.0, 0.86), {"side": "white", "top": "chrome_light"}, rot=(0, -12, 0))
+    p.part = "Head"
+    p.prism_xz([(-0.05, 1.17), (0.05, 1.17), (0.17, 1.28), (0.16, 1.5), (-0.16, 1.5), (-0.17, 1.28)], -0.15, 0.15, SKIN)
+    y = 0.15
+    p.prism([(y, 1.37), (y + 0.1, 1.29), (y, 1.27)], "yz", -0.025, 0.025, "skin_shadow")
+    for sx in (-1, 1):
+        p.prism_xz([(sx * 0.03, 1.39), (sx * 0.12, 1.355), (sx * 0.1, 1.32), (sx * 0.04, 1.34)], y, y + 0.01, "black")
+        p.box((0.09, 0.01, 0.018), (sx * 0.085, y + 0.005, 1.44), "coffee", rot=(0, sx * 20, 0))
+    if uniform == "coat":
+        # His own hair for once, and the mirror.
+        p.prism([(-0.18, 1.34), (-0.13, 1.34), (-0.1, 1.49), (0.17, 1.49), (0.14, 1.58), (-0.1, 1.61), (-0.18, 1.52)], "yz", -0.175, 0.175,
+                {"top": "coffee", "side": "wood", "front": "coffee", "back": "wood", "bottom": "wood"})
+        p.box((0.36, 0.36, 0.03), (0, -0.005, 1.505), "charcoal")
+        p.cylinder((0, 0.17, 1.53), 0.065, 0.02, {"top": "chrome_light", "side": "chrome_dark"}, segments=10, rot=(-90, 0, 0))
+        p.prism_xz([(-0.05, 1.22), (0.05, 1.22), (0.0, 1.25)], y, y + 0.01, "red_deep")
+    elif uniform == "scrubs":
+        p.box((0.35, 0.33, 0.09), (0, -0.005, 1.53), "teal")
+        p.prism_xz([(-0.17, 1.575), (0.17, 1.575), (0.12, 1.66), (-0.12, 1.66)], -0.15, 0.14, c)
+        # The mask hides most of him.
+        p.prism([(y - 0.01, 1.32), (y + 0.115, 1.3), (y + 0.06, 1.19), (y - 0.01, 1.18)], "yz", -0.14, 0.14, WHITE_CLOTH)
+    else:
+        p.cylinder((0, 0, 1.49), 0.19, 0.12, {"side": "wine", "top": "wine"}, radius_top=0.18, segments=10)
+        p.cylinder((0, 0, 1.505), 0.196, 0.035, "gold", segments=10)
+        p.prism_xz([(-0.05, 1.22), (0.05, 1.22), (0.0, 1.25)], y, y + 0.01, "red_deep")
     return p
 
 
@@ -623,8 +709,14 @@ def export_player():
     export_rig(PLAYER_GLB, draw_commuter_angular, PLAYER_PARTS)
 
 
+def export_disguise(uniform):
+    """Writes the player in one of the hospitals' uniforms, commuter_<uniform>.glb. Same joints,
+    so the game can swap the parts' meshes (player_model.gd)."""
+    export_rig(PLAYER_GLB.replace(".glb", "_%s.glb" % uniform), lambda p: draw_commuter_angular(p, uniform), PLAYER_PARTS)
+
+
 # ---------------------------------------------------------------------------
-# The guards: the staff of the diners, offices and building sites, in the commuter's angular style and jointed the same
+# The guards: the staff of every kind of level, in the commuter's angular style and jointed the same
 # way, so scenes/characters/guard/guard_model.gd can animate them from code. Each also
 # carries two alert marks, "!" and "?", that float over his head.
 # ---------------------------------------------------------------------------
@@ -654,6 +746,11 @@ SECURITY_PARTS = guard_parts(0.095, 0.52, 1.2, 0.33, 1.1, 1.88)
 BOSS_PARTS = guard_parts(0.1, 0.52, 1.18, 0.34, 1.08, 1.76)
 FOREMAN_PARTS = guard_parts(0.09, 0.52, 1.19, 0.3, 1.1, 1.86)
 BUILDER_PARTS = guard_parts(0.12, 0.5, 1.17, 0.37, 1.08, 1.84)
+WATCHMAN_PARTS = guard_parts(0.09, 0.52, 1.18, 0.31, 1.08, 1.8)
+CURATOR_PARTS = guard_parts(0.075, 0.54, 1.21, 0.25, 1.12, 1.84)
+DOCTOR_PARTS = guard_parts(0.085, 0.54, 1.2, 0.3, 1.11, 1.84)
+NURSE_PARTS = guard_parts(0.085, 0.5, 1.16, 0.28, 1.08, 1.84)
+PORTER_PARTS = guard_parts(0.115, 0.5, 1.17, 0.36, 1.08, 1.82)
 
 
 def stroke(p, x0, z0, x1, z1, y0, y1, col, th, overlap=None):
@@ -1089,6 +1186,240 @@ def draw_builder(p):
     return p
 
 
+def draw_watchman(p):
+    """The night watchman: old, stooped and wrapped up. A long brown greatcoat, a muffler, a
+    flat cap, a walrus moustache, a ring of keys, and a lantern in his right hand."""
+    _legs(p, 0.09, "charcoal", "black", "black", 0.11)
+    p.part = "Body"
+    coat = {"front": "bark", "back": "bark", "top": "bark", "side": "coffee", "bottom": "coffee"}
+    p.prism_xz([(-0.25, 0.3), (0.25, 0.3), (0.21, 0.78), (0.3, 1.05), (0.18, 1.16), (-0.18, 1.16), (-0.3, 1.05),
+                (-0.21, 0.78)], -0.15, 0.15, coat)
+    p.box((0.46, 0.32, 0.05), (0, 0, 0.75), "coffee")
+    p.box((0.08, 0.02, 0.07), (0, 0.165, 0.75), "gold")
+    for z in (0.42, 0.56, 0.88, 1.0):
+        for sx in (-1, 1):
+            p.box((0.035, 0.014, 0.035), (sx * 0.07, 0.155, z), "gold")
+    p.box((0.32, 0.33, 0.1), (0, 0.0, 1.14), {"side": "leaf_dark", "front": "leaf", "back": "leaf", "top": "leaf"}, bevel=0.03)
+    p.box((0.1, 0.03, 0.3), (-0.09, 0.17, 1.0), "leaf", rot=(0, 6, 0))
+    p.box((0.1, 0.034, 0.05), (-0.105, 0.17, 0.87), "leaf_pale", rot=(0, 6, 0))
+    for i in range(3):
+        p.box((0.022, 0.02, 0.13), (-0.21 + i * 0.03, 0.17, 0.65), "gold", rot=(0, 14 * (i - 1), 0))
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        p.prism_xz([(sx * 0.25, 1.12), (sx * 0.38, 1.05), (sx * 0.38, 0.66), (sx * 0.29, 0.66)], -0.07, 0.07, coat)
+        p.box((0.11, 0.15, 0.05), (sx * 0.335, 0, 0.69), "coffee")
+        diamond_hand(p, (sx * 0.335, 0, 0.6), 0.08)
+    p.part = "ArmR"
+    stroke(p, 0.29, 0.52, 0.335, 0.58, 0.03, 0.05, "black", 0.014)
+    stroke(p, 0.38, 0.52, 0.335, 0.58, 0.03, 0.05, "black", 0.014)
+    p.cylinder((0.335, 0.04, 0.48), 0.07, 0.04, "charcoal", radius_top=0.03, segments=8)
+    p.cylinder((0.335, 0.04, 0.34), 0.055, 0.14, {"side": glow("mustard"), "top": glow("mustard")}, segments=8)
+    p.cylinder((0.335, 0.04, 0.3), 0.075, 0.04, "charcoal", segments=8)
+    p.part = "Head"
+    p.prism_xz([(-0.1, 1.2), (0.1, 1.2), (0.15, 1.27), (0.15, 1.5), (-0.15, 1.5), (-0.15, 1.27)], -0.14, 0.14, SKIN)
+    y = 0.14
+    _face(p, y, 1.4, "chrome_light", -8)
+    p.prism([(y, 1.39), (y + 0.09, 1.32), (y, 1.3)], "yz", -0.035, 0.035, "blush")
+    for sx in (-1, 1):
+        p.prism_xz([(0, 1.315), (sx * 0.12, 1.29), (sx * 0.135, 1.21), (sx * 0.02, 1.25)], y, y + 0.03, "chrome_light")
+        p.box((0.02, 0.08, 0.1), (sx * 0.157, 0, 1.38), "skin_shadow")
+        p.box((0.035, 0.12, 0.13), (sx * 0.145, -0.04, 1.43), "chrome_light")
+    p.box((0.306, 0.05, 0.16), (0, -0.135, 1.42), "chrome_light")
+    # Flat cap, with its peak pulled down.
+    p.prism([(-0.2, 1.48), (0.2, 1.48), (0.17, 1.56), (-0.12, 1.62), (-0.2, 1.58)], "yz", -0.185, 0.185,
+            {"side": "olive", "top": "coffee", "front": "olive", "back": "olive", "bottom": "black"})
+    p.box((0.27, 0.13, 0.025), (0, 0.24, 1.485), {"top": "olive", "side": "coffee"}, rot=(-12, 0, 0))
+    draw_marks(p, WATCHMAN_PARTS["Exclaim"][0][2])
+    return p
+
+
+def draw_curator(p):
+    """The curator: thin, prim and horrified. A plum velvet jacket and a spotted bow tie, tufts
+    of white hair, half-moon glasses, white gloves, and a feather duster in his right hand."""
+    _legs(p, 0.075, "charcoal", "black", "black", 0.085, 0.54)
+    p.part = "Body"
+    p.box((0.26, 0.2, 0.12), (0, 0, 0.55), "charcoal")
+    velvet = {"front": "purple", "back": "purple", "top": "purple", "side": "plum", "bottom": "plum"}
+    p.prism_xz([(-0.2, 0.52), (0.2, 0.52), (0.16, 0.8), (0.25, 1.1), (0.15, 1.18), (-0.15, 1.18), (-0.25, 1.1),
+                (-0.16, 0.8)], -0.12, 0.12, velvet)
+    p.prism_xz([(-0.08, 1.18), (0.08, 1.18), (0.0, 0.86)], 0.121, 0.13, "white")
+    p.prism_xz([(-0.045, 0.98), (0.045, 0.98), (0.0, 0.8)], 0.13, 0.137, "gold")
+    for sx in (-1, 1):
+        p.prism_xz([(0, 1.13), (sx * 0.1, 1.18), (sx * 0.1, 1.07)], 0.126, 0.155, "mint")
+        p.prism_xz([(sx * 0.02, 0.84), (sx * 0.12, 1.18), (sx * 0.08, 1.18)], 0.13, 0.139, "plum")
+    p.box((0.05, 0.03, 0.05), (0, 0.15, 1.125), "leaf")
+    p.box((0.08, 0.012, 0.05), (-0.13, 0.126, 1.0), "mint")
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        p.prism_xz([(sx * 0.21, 1.14), (sx * 0.31, 1.09), (sx * 0.31, 0.7), (sx * 0.24, 0.7)], -0.055, 0.055, velvet)
+        p.box((0.08, 0.12, 0.03), (sx * 0.275, 0, 0.69), "white")
+        p.box((0.075, 0.075, 0.075), (sx * 0.275, 0, 0.63), "white", rot=(0, 45, 0))
+    p.part = "ArmR"
+    limb(p, (0.275, -0.06, 0.63), (0.275, 0.24, 0.63), (0.025, 0.025), "wood")
+    for i, c in enumerate(("pink", "white", "neon_pink", "white", "pink", "white", "neon_pink")):
+        a = 2 * math.pi * i / 7
+        limb(p, (0.275, 0.22, 0.63), (0.275 + 0.09 * math.cos(a), 0.48, 0.63 + 0.09 * math.sin(a)), (0.08, 0.05), c)
+    limb(p, (0.275, 0.24, 0.63), (0.275, 0.53, 0.63), (0.09, 0.09), "white")
+    p.part = "Head"
+    p.box((0.09, 0.09, 0.08), (0, 0, 1.21), "skin")
+    p.prism_xz([(-0.05, 1.22), (0.05, 1.22), (0.13, 1.33), (0.15, 1.54), (0.09, 1.64), (-0.09, 1.64), (-0.15, 1.54),
+                (-0.13, 1.33)], -0.14, 0.14, SKIN)
+    y = 0.14
+    _face(p, y, 1.45, "white", -20)
+    p.prism([(y, 1.46), (y + 0.1, 1.37), (y, 1.35)], "yz", -0.022, 0.022, "skin_shadow")
+    p.box((0.07, 0.01, 0.016), (0, y + 0.004, 1.285), "red_deep")
+    for sx in (-1, 1):
+        p.box((0.095, 0.02, 0.016), (sx * 0.07, y + 0.03, 1.4), "gold")
+        p.box((0.09, 0.012, 0.035), (sx * 0.07, y + 0.03, 1.38), glow("neon_blue"))
+        p.box((0.012, 0.16, 0.014), (sx * 0.148, y - 0.05, 1.41), "gold")
+        p.box((0.02, 0.07, 0.1), (sx * 0.15, 0, 1.42), "skin_shadow")
+        for dz, dy in ((0.0, -0.02), (0.08, -0.07), (0.03, -0.12)):
+            p.box((0.12, 0.12, 0.12), (sx * 0.185, dy, 1.48 + dz), {"top": "white", "side": "chrome_light"}, rot=(20, 45, 20))
+    draw_marks(p, CURATOR_PARTS["Exclaim"][0][2])
+    return p
+
+
+def draw_doctor(p):
+    """The doctor: a long white coat worn open over a shirt and tie, a stethoscope, a mirror on
+    the forehead, silver hair, and a clipboard under the left arm."""
+    _legs(p, 0.085, "navy", "black", "coffee", 0.1, 0.54)
+    p.part = "Body"
+    p.box((0.3, 0.2, 0.14), (0, 0, 0.56), "navy")
+    coat = {"front": "white", "back": "white", "top": "white", "side": "chrome_light", "bottom": "chrome"}
+    p.prism_xz([(-0.25, 0.4), (0.25, 0.4), (0.21, 0.8), (0.3, 1.1), (0.18, 1.18), (-0.18, 1.18), (-0.3, 1.1),
+                (-0.21, 0.8)], -0.14, 0.14, coat)
+    p.prism_xz([(-0.06, 0.41), (0.06, 0.41), (0.1, 1.18), (-0.1, 1.18)], 0.141, 0.147, "sky")
+    p.prism_xz([(-0.07, 0.41), (0.07, 0.41), (0.065, 0.62), (-0.065, 0.62)], 0.147, 0.152, "navy")
+    p.prism_xz([(-0.022, 1.16), (0.022, 1.16), (0.036, 0.82), (0.0, 0.76), (-0.036, 0.82)], 0.147, 0.158, "red_dark")
+    for sx in (-1, 1):
+        p.prism_xz([(sx * 0.07, 0.8), (sx * 0.17, 1.18), (sx * 0.1, 1.18)], 0.147, 0.156, "chrome_light")
+        stroke(p, sx * 0.13, 1.17, sx * 0.1, 0.96, 0.157, 0.172, "charcoal", 0.022)
+        p.box((0.1, 0.012, 0.1), (sx * 0.15, 0.146, 0.66), "chrome_light")
+    stroke(p, 0.1, 0.96, 0.13, 0.86, 0.157, 0.172, "charcoal", 0.022)
+    p.box((0.055, 0.03, 0.055), (0.135, 0.165, 0.84), "chrome", rot=(0, 45, 0))
+    p.box((0.012, 0.02, 0.09), (-0.17, 0.15, 1.0), "blue")
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        if sx > 0:
+            p.prism_xz([(0.25, 1.14), (0.37, 1.08), (0.36, 0.68), (0.29, 0.68)], -0.06, 0.06, coat)
+            diamond_hand(p, (0.325, 0, 0.61), 0.08)
+        else:
+            limb(p, (-0.31, 0.0, 1.09), (-0.35, -0.03, 0.82), (0.11, 0.12), coat)
+            limb(p, (-0.35, -0.03, 0.82), (-0.26, 0.2, 0.8), (0.09, 0.1), coat)
+            p.box((0.08, 0.08, 0.08), (-0.25, 0.23, 0.8), "skin", rot=(0, 45, 0))
+            p.box((0.03, 0.3, 0.38), (-0.42, 0.13, 0.88), {"side": "crust_dark", "front": "crust_dark", "top": "crust_dark"}, rot=(0, 8, 0))
+            p.box((0.012, 0.25, 0.31), (-0.442, 0.13, 0.875), "white", rot=(0, 8, 0))
+            p.box((0.03, 0.1, 0.04), (-0.446, 0.13, 1.05), "chrome", rot=(0, 8, 0))
+    p.part = "Head"
+    p.box((0.1, 0.1, 0.07), (0, 0, 1.21), "skin")
+    p.prism_xz([(-0.07, 1.21), (0.07, 1.21), (0.15, 1.31), (0.145, 1.55), (-0.145, 1.55), (-0.15, 1.31)], -0.145, 0.145, SKIN)
+    y = 0.145
+    _face(p, y, 1.42, "chrome_dark", 10)
+    p.prism([(y, 1.42), (y + 0.085, 1.34), (y, 1.32)], "yz", -0.025, 0.025, "skin_shadow")
+    p.box((0.08, 0.01, 0.016), (0, y + 0.004, 1.265), "red_deep")
+    hair = {"top": "chrome_light", "side": "chrome", "front": "chrome_light", "back": "chrome", "bottom": "chrome_dark"}
+    p.prism([(-0.19, 1.36), (-0.14, 1.36), (-0.1, 1.53), (0.17, 1.53), (0.15, 1.63), (-0.1, 1.66), (-0.19, 1.56)], "yz", -0.165, 0.165, hair)
+    for sx in (-1, 1):
+        p.box((0.02, 0.07, 0.09), (sx * 0.159, -0.01, 1.4), "skin_shadow")
+        p.box((0.03, 0.1, 0.12), (sx * 0.15, -0.06, 1.48), "chrome")
+    p.box((0.345, 0.35, 0.03), (0, -0.01, 1.545), "charcoal")
+    p.cylinder((0.0, 0.165, 1.57), 0.07, 0.02, {"top": "chrome_light", "side": "chrome_dark"}, segments=10, rot=(-90, 0, 0))
+    p.cylinder((0.0, 0.18, 1.57), 0.02, 0.01, "black", segments=6, rot=(-90, 0, 0))
+    draw_marks(p, DOCTOR_PARTS["Exclaim"][0][2])
+    return p
+
+
+def draw_nurse(p):
+    """The nurse: brisk, in mint scrubs, with a bun under a paper cap, a fob watch, sensible
+    white shoes, and an enormous syringe in her right hand."""
+    _legs(p, 0.085, "teal", "teal_dark", "white", 0.105, 0.5)
+    p.part = "Body"
+    p.box((0.32, 0.22, 0.12), (0, 0, 0.52), "teal")
+    tunic = {"front": "scrubs", "back": "scrubs", "top": "scrubs", "side": "teal", "bottom": "teal"}
+    p.prism_xz([(-0.23, 0.52), (0.23, 0.52), (0.17, 0.8), (0.27, 1.06), (0.16, 1.14), (-0.16, 1.14), (-0.27, 1.06),
+                (-0.17, 0.8)], -0.13, 0.13, tunic)
+    p.box((0.37, 0.28, 0.05), (0, 0, 0.8), "white")
+    p.prism_xz([(-0.08, 1.14), (0.08, 1.14), (0.0, 1.0)], 0.131, 0.138, "skin")
+    p.box((0.05, 0.015, 0.06), (-0.12, 0.138, 0.98), "gold")
+    p.box((0.04, 0.02, 0.04), (-0.12, 0.139, 0.93), "white")
+    for sx in (-1, 1):
+        p.box((0.1, 0.012, 0.09), (sx * 0.12, 0.136, 0.64), "teal")
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        p.prism_xz([(sx * 0.22, 1.11), (sx * 0.34, 1.05), (sx * 0.33, 0.9), (sx * 0.25, 0.9)], -0.065, 0.065, tunic)
+        p.box((0.075, 0.085, 0.27), (sx * 0.295, 0, 0.78), SKIN)
+        diamond_hand(p, (sx * 0.295, 0, 0.6), 0.08)
+        p.part = "Body"
+    p.part = "ArmR"
+    p.cylinder((0.295, 0.0, 0.6), 0.045, 0.26, {"side": glow("leaf_light"), "top": "white"}, segments=8, rot=(-90, 0, 0))
+    p.cylinder((0.295, 0.26, 0.6), 0.05, 0.03, "white", segments=8, rot=(-90, 0, 0))
+    p.cylinder((0.295, 0.29, 0.6), 0.014, 0.16, "chrome_light", radius_top=0.004, segments=6, rot=(-90, 0, 0))
+    p.cylinder((0.295, -0.12, 0.6), 0.02, 0.12, "chrome", segments=6, rot=(-90, 0, 0))
+    p.cylinder((0.295, -0.14, 0.6), 0.05, 0.02, "white", segments=8, rot=(-90, 0, 0))
+    p.part = "Head"
+    p.box((0.1, 0.1, 0.07), (0, 0, 1.17), "skin")
+    p.prism_xz([(-0.06, 1.17), (0.06, 1.17), (0.145, 1.27), (0.15, 1.48), (-0.15, 1.48), (-0.145, 1.27)], -0.14, 0.14, SKIN)
+    y = 0.14
+    _face(p, y, 1.37, "wood", 14)
+    p.prism([(y, 1.37), (y + 0.06, 1.31), (y, 1.29)], "yz", -0.022, 0.022, "skin_shadow")
+    p.prism_xz([(-0.04, 1.235), (0.04, 1.235), (0.0, 1.215)], y, y + 0.01, "red")
+    hair = {"top": "crust_dark", "side": "wood", "front": "crust_dark", "back": "wood", "bottom": "wood"}
+    p.prism([(-0.18, 1.24), (-0.12, 1.24), (-0.06, 1.46), (0.165, 1.46), (0.14, 1.55), (-0.1, 1.57), (-0.18, 1.48)], "yz", -0.165, 0.165, hair)
+    p.box((0.18, 0.18, 0.18), (0, -0.21, 1.5), hair, bevel=0.05)
+    for sx in (-1, 1):
+        p.box((0.03, 0.1, 0.18), (sx * 0.152, 0.03, 1.4), "wood")
+    cap = {"front": "white", "back": "white", "top": "white", "side": "chrome_light", "bottom": "chrome"}
+    p.prism_xz([(-0.15, 1.55), (0.15, 1.55), (0.19, 1.68), (-0.19, 1.68)], -0.02, 0.14, cap)
+    p.box((0.09, 0.012, 0.03), (0, 0.146, 1.615), "red")
+    p.box((0.03, 0.0125, 0.09), (0, 0.1465, 1.615), "red")
+    draw_marks(p, NURSE_PARTS["Exclaim"][0][2])
+    return p
+
+
+def draw_porter(p):
+    """The porter: big and slow, in a burgundy jacket with a gold belt, a pillbox cap and a
+    lantern jaw, pushing a mop along with his right hand."""
+    _legs(p, 0.115, "charcoal", "black", "black", 0.13, 0.5)
+    p.part = "Body"
+    p.box((0.4, 0.27, 0.12), (0, 0, 0.51), "charcoal")
+    jacket = {"front": "wine", "back": "wine", "top": "wine", "side": "maroon", "bottom": "maroon"}
+    p.prism_xz([(-0.24, 0.54), (0.24, 0.54), (0.29, 0.82), (0.36, 1.05), (0.21, 1.16), (-0.21, 1.16), (-0.36, 1.05),
+                (-0.29, 0.82)], -0.17, 0.17, jacket)
+    p.box((0.54, 0.36, 0.05), (0, 0, 0.68), "gold")
+    p.box((0.014, 0.014, 0.44), (0, 0.174, 0.92), "gold")
+    p.prism_xz([(-0.1, 1.16), (0.1, 1.16), (0.0, 1.04)], 0.171, 0.177, "white")
+    p.box((0.13, 0.014, 0.05), (-0.17, 0.175, 0.98), "white")
+    for i in range(3):
+        p.box((0.022, 0.022, 0.12), (0.2 + i * 0.03, 0.185, 0.6), "gold", rot=(0, 12 * (i - 1), 0))
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        p.prism_xz([(sx * 0.29, 1.13), (sx * 0.44, 1.06), (sx * 0.42, 0.68), (sx * 0.33, 0.68)], -0.075, 0.075, jacket)
+        p.box((0.11, 0.17, 0.04), (sx * 0.378, 0, 0.7), "gold")
+        diamond_hand(p, (sx * 0.38, 0, 0.61), 0.1)
+    p.part = "ArmR"
+    limb(p, (0.38, -0.12, 1.12), (0.38, 0.22, 0.16), (0.035, 0.035), "crust")
+    p.box((0.16, 0.09, 0.05), (0.38, 0.235, 0.14), "blue", rot=(20, 0, 0))
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        limb(p, (0.38 + 0.04 * math.cos(a), 0.24, 0.14), (0.38 + 0.12 * math.cos(a), 0.27 + 0.11 * math.sin(a), 0.03),
+             (0.07, 0.05), "chrome_light" if i % 2 else "white")
+    p.part = "Head"
+    p.box((0.15, 0.14, 0.06), (0, 0, 1.18), "skin")
+    p.prism_xz([(-0.12, 1.17), (0.12, 1.17), (0.165, 1.25), (0.15, 1.48), (-0.15, 1.48), (-0.165, 1.25)], -0.145, 0.145, SKIN)
+    y = 0.145
+    _face(p, y, 1.38, "black", 4)
+    p.prism([(y, 1.38), (y + 0.08, 1.31), (y, 1.28)], "yz", -0.04, 0.04, "skin_shadow")
+    p.box((0.1, 0.012, 0.018), (0, y + 0.005, 1.23), "red_deep")
+    for sx in (-1, 1):
+        p.box((0.025, 0.08, 0.1), (sx * 0.165, -0.01, 1.36), "skin_shadow")
+        p.box((0.02, 0.09, 0.14), (sx * 0.155, 0.03, 1.38), "black")
+    p.box((0.3, 0.05, 0.18), (0, -0.14, 1.4), "black")
+    p.cylinder((0, 0, 1.48), 0.19, 0.13, {"side": "wine", "top": "wine"}, radius_top=0.18, segments=10)
+    p.cylinder((0, 0, 1.5), 0.196, 0.035, "gold", segments=10)
+    p.box((0.05, 0.02, 0.06), (0, 0.19, 1.57), "gold")
+    draw_marks(p, PORTER_PARTS["Exclaim"][0][2])
+    return p
+
+
 GUARDS = {
     "waiter": (draw_waiter, WAITER_PARTS),
     "cook": (draw_cook, COOK_PARTS),
@@ -1096,6 +1427,11 @@ GUARDS = {
     "boss": (draw_boss, BOSS_PARTS),
     "foreman": (draw_foreman, FOREMAN_PARTS),
     "builder": (draw_builder, BUILDER_PARTS),
+    "watchman": (draw_watchman, WATCHMAN_PARTS),
+    "curator": (draw_curator, CURATOR_PARTS),
+    "doctor": (draw_doctor, DOCTOR_PARTS),
+    "nurse": (draw_nurse, NURSE_PARTS),
+    "porter": (draw_porter, PORTER_PARTS),
 }
 
 
@@ -1134,17 +1470,19 @@ def export(prop):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    names = argv or ["player", *GUARDS, *CONCEPTS]
+    names = argv or ["player", *DISGUISES, *GUARDS, *CONCEPTS]
     os.makedirs(OUT_DIR, exist_ok=True)
     for name in names:
         if name == "player":
             export_player()
+        elif name in DISGUISES:
+            export_disguise(DISGUISES[name])
         elif name in GUARDS:
             export_guard(name)
         elif name in CONCEPTS:
             export(CONCEPTS[name]())
         else:
-            raise SystemExit(f"Unknown model {name!r}. Known: player, {', '.join([*GUARDS, *CONCEPTS])}")
+            raise SystemExit(f"Unknown model {name!r}. Known: player, {', '.join([*DISGUISES, *GUARDS, *CONCEPTS])}")
 
 
 if __name__ == "__main__":

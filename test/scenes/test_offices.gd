@@ -1,5 +1,5 @@
 extends GutTest
-## The people and the cameras in levels 6 to 10, and the cameras in level 15. The workers are
+## The people and the cameras in levels 6 to 10, and the cameras in levels 15 and 20. The workers are
 ## scenery on real chairs, and the cameras are on walls, watch the rooms they're in, and leave
 ## the player alone where he starts and where he's safe.
 
@@ -11,7 +11,7 @@ const OFFICES := [
 	"9_headquarters_world",
 	"10_executive_tower_world",
 ]
-const WITH_CAMERAS := OFFICES + ["15_high_rise_world"]
+const WITH_CAMERAS := OFFICES + ["15_high_rise_world", "20_national_museum_world"]
 const CHAIR := "res://scenes/props/office/office_chair.tscn"
 const LAYER_ENVIRONMENT := 1
 

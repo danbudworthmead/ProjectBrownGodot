@@ -107,18 +107,15 @@ func build() -> void:
 		Vector3(12.8, 0, -8.8), Vector3(12.8, 0, -4.3), Vector3(1.4, 0, -4.3), Vector3(1.4, 0, -8.8),
 	])
 	add_guard("HallGuard", SECURITY, 2.8, [
-		Vector3(-4.0, 0, -8.8), Vector3(-4.0, 0, -17.6), Vector3(-4.2, 0, -13.1), Vector3(-7.4, 0, -13.0),
-		Vector3(-4.2, 0, -13.1),
+		Vector3(-4.0, 0, -8.8), Vector3(-4.0, 0, -14.6), Vector3(-10.0, 0, -14.6), Vector3(-4.0, 0, -14.6),
 	])
-	add_guard("CorridorGuard", SECURITY, 3.0, [Vector3(12.8, 0, -18.0), Vector3(-12.8, 0, -18.0)])
+	add_guard("CorridorGuard", SECURITY, 2.8, [Vector3(12.8, 0, -18.0), Vector3(-12.8, 0, -18.0)])
 	add_guard("DeskGuard", SECURITY, 2.4, [
-		Vector3(2.4, 0, -14.0), Vector3(4.8, 0, -12.0), Vector3(0.0, 0, -13.0), Vector3(-4.0, 0, -13.4),
-		Vector3(0.0, 0, -13.0),
+		Vector3(2.4, 0, -14.0), Vector3(4.8, 0, -12.0), Vector3(0.0, 0, -13.0), Vector3(-1.0, 0, -13.0),
 	])
-	# The chief executive, from the boardroom to his own front door and back.
+	# The chief executive, pacing round the boardroom table. He sees out through the glass.
 	add_guard("ChiefExecutive", BOSS, 2.4, [
-		Vector3(-2.9, 0, -21.4), Vector3(1.0, 0, -21.4), Vector3(1.0, 0, -18.8), Vector3(-9.0, 0, -18.8),
-		Vector3(1.0, 0, -18.8), Vector3(1.0, 0, -21.4), Vector3(2.9, 0, -21.6), Vector3(1.0, 0, -21.4),
+		Vector3(-2.9, 0, -21.4), Vector3(2.9, 0, -21.4), Vector3(2.9, 0, -25.8), Vector3(2.9, 0, -21.4),
 	])
 	build_exterior()
 	overview_camera(14, -27)

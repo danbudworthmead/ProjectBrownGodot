@@ -31,8 +31,8 @@ func _forward() -> Vector3:
 	return -model.global_basis.z
 
 
-func test_both_outfits_have_jointed_parts() -> void:
-	for outfit in [GuardModel.Outfit.WAITER, GuardModel.Outfit.COOK]:
+func test_every_outfit_has_jointed_parts() -> void:
+	for outfit in GuardModel.Outfit.values():
 		var m := _make_model(outfit)
 		for path in PARTS:
 			assert_true(m.get_node_or_null("Rig/" + path) is MeshInstance3D, "%s has %s" % [outfit, path])
@@ -150,7 +150,7 @@ func test_guard_uses_the_model_and_keeps_its_capsule() -> void:
 	var guard := _make_guard()
 	assert_true(guard.get_node_or_null("Model") is GuardModel)
 	for child in guard.get_children():
-		assert_false(child is MeshInstance3D, "the placeholder capsule mesh is gone")
+		assert_false(child is MeshInstance3D and not child is GuardTorch, "the placeholder capsule mesh is gone")
 	var shape: CollisionShape3D = guard.get_node("CollisionShape3D")
 	assert_almost_eq(shape.shape.height, 1.6, 0.0001)
 

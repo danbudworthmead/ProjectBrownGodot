@@ -213,6 +213,19 @@ def vibes(midi, duration, r):
     return _release(out * (0.85 + 0.15 * np.sin(TAU * 5 * t)), len(t) / SR - 0.25, 0.25)
 
 
+def music_box(midi, duration, r):
+    """A comb of steel teeth: a pure note with a little tink on the front."""
+    f = hz(midi)
+    x = modes(1.4, [f, f * 2.0, f * 5.4, f * 9.1], [1, .25, .2, .08], [.5, .25, .06, .02])
+    return fade(x, .001, .1)
+
+
+def marimba(midi, duration, r):
+    f = hz(midi)
+    x = modes(.7, [f, f * 3.93, f * 9.4], [1, .35, .12], [.16, .05, .015])
+    return fade(x, .001, .05)
+
+
 def _blown(midi, duration, amps, attack, vibrato, sag=0.0):
     t = times(duration + 0.08)
     depth = vibrato * np.clip((t - 0.18) / 0.3, 0, 1)
