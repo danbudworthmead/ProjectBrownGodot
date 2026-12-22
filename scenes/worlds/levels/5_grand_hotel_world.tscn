@@ -96,37 +96,37 @@ size = Vector2(28, 4)
 albedo_color = Color(0.5882353, 0.42352942, 0.42352942, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7mr5d"]
-size = Vector2(10, 11)
+size = Vector2(10, 6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0eu4o"]
-albedo_color = Color(0.49803922, 0.4392157, 0.5411765, 1)
+albedo_color = Color(0.5882353, 0.42352942, 0.42352942, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_qa04g"]
-size = Vector2(4, 5)
+size = Vector2(6, 5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3bhiy"]
-albedo_color = Color(0.654902, 0.48235294, 0.35686275, 1)
+albedo_color = Color(0.49803922, 0.4392157, 0.5411765, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_foqhb"]
-size = Vector2(10, 11)
+size = Vector2(4, 5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5uxti"]
-albedo_color = Color(0.19607843, 0.2, 0.3254902, 1)
+albedo_color = Color(0.654902, 0.48235294, 0.35686275, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mweni"]
+size = Vector2(10, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aicc2"]
+albedo_color = Color(0.19607843, 0.2, 0.3254902, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_c8ehg"]
 size = Vector2(4, 11)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_aicc2"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_o8urq"]
 size = Vector2(4, 11)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c8ehg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yt2se"]
 albedo_color = Color(0.78039217, 0.8627451, 0.8156863, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_o8urq"]
-size = Vector3(0.12, 0.02, 3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_yt2se"]
-size = Vector3(0.12, 0.02, 3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_emug6"]
 size = Vector3(0.12, 0.02, 3)
@@ -161,816 +161,827 @@ size = Vector3(0.12, 0.02, 3)
 [sub_resource type="BoxMesh" id="BoxMesh_rf8g1"]
 size = Vector3(0.12, 0.02, 3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_tidh2"]
+[sub_resource type="BoxMesh" id="BoxMesh_tidh2"]
+size = Vector3(0.12, 0.02, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iovfx"]
+size = Vector3(0.12, 0.02, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jnq5"]
 size = Vector3(0.75, 1.76, 0.85)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_iovfx"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_0kkiu"]
 size = Vector3(4, 3, 11)
 
-[node name="GrandHotelWorld" unique_id=1505362123 instance=ExtResource("1_base")]
+[node name="GrandHotelWorld" unique_id=1432276089 instance=ExtResource("1_base")]
 
 [node name="Environment" parent="." index="4"]
 navigation_mesh = SubResource("NavigationMesh_6yvwh")
 
-[node name="Ground" type="Node3D" parent="Environment" index="0" unique_id=1191432921]
+[node name="Ground" type="Node3D" parent="Environment" index="0" unique_id=675004434]
 
-[node name="GroundBody" type="StaticBody3D" parent="Environment/Ground" index="0" unique_id=1252242652]
+[node name="GroundBody" type="StaticBody3D" parent="Environment/Ground" index="0" unique_id=569220341]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Ground/GroundBody" index="0" unique_id=65892644]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Ground/GroundBody" index="0" unique_id=1134279995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -12.5)
 shape = SubResource("BoxShape3D_7n5si")
 
-[node name="Grass" type="MeshInstance3D" parent="Environment/Ground" index="1" unique_id=1411530644]
+[node name="Grass" type="MeshInstance3D" parent="Environment/Ground" index="1" unique_id=472759408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -12.5)
 material_override = SubResource("StandardMaterial3D_dbhg4")
 mesh = SubResource("PlaneMesh_xngh8")
 
-[node name="ParkingLot" type="MeshInstance3D" parent="Environment/Ground" index="2" unique_id=514960063]
+[node name="ParkingLot" type="MeshInstance3D" parent="Environment/Ground" index="2" unique_id=1932763768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
 material_override = SubResource("StandardMaterial3D_0o750")
 mesh = SubResource("PlaneMesh_f4gb1")
 
-[node name="Sidewalk" type="MeshInstance3D" parent="Environment/Ground" index="3" unique_id=2097182528]
+[node name="Sidewalk" type="MeshInstance3D" parent="Environment/Ground" index="3" unique_id=1063354673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -1.4)
 material_override = SubResource("StandardMaterial3D_utv5y")
 mesh = SubResource("PlaneMesh_u2qhr")
 
-[node name="LobbyFloor" type="MeshInstance3D" parent="Environment/Ground" index="4" unique_id=312305945]
+[node name="LobbyFloor" type="MeshInstance3D" parent="Environment/Ground" index="4" unique_id=1289251497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -6.5)
 material_override = SubResource("StandardMaterial3D_bi1gq")
 mesh = SubResource("PlaneMesh_6jwqg")
 
-[node name="HallwayFloor" type="MeshInstance3D" parent="Environment/Ground" index="5" unique_id=158698521]
+[node name="HallwayFloor" type="MeshInstance3D" parent="Environment/Ground" index="5" unique_id=1024969860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -12)
 material_override = SubResource("StandardMaterial3D_0xhqv")
 mesh = SubResource("PlaneMesh_otr1u")
 
-[node name="KitchenFloor" type="MeshInstance3D" parent="Environment/Ground" index="6" unique_id=45348043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.01, -19.5)
+[node name="KitchenFloor" type="MeshInstance3D" parent="Environment/Ground" index="6" unique_id=787568741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.01, -17)
 material_override = SubResource("StandardMaterial3D_vvsj0")
 mesh = SubResource("PlaneMesh_7mr5d")
 
-[node name="PantryFloor" type="MeshInstance3D" parent="Environment/Ground" index="7" unique_id=886187043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.01, -22.5)
+[node name="KitchenFloorBack" type="MeshInstance3D" parent="Environment/Ground" index="7" unique_id=1115773782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.01, -22.5)
 material_override = SubResource("StandardMaterial3D_0eu4o")
 mesh = SubResource("PlaneMesh_qa04g")
 
-[node name="RestaurantFloor" type="MeshInstance3D" parent="Environment/Ground" index="8" unique_id=2127077250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.01, -19.5)
+[node name="PantryFloor" type="MeshInstance3D" parent="Environment/Ground" index="8" unique_id=2045328186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.01, -22.5)
 material_override = SubResource("StandardMaterial3D_3bhiy")
 mesh = SubResource("PlaneMesh_foqhb")
 
-[node name="OfficeFloor" type="MeshInstance3D" parent="Environment/Ground" index="9" unique_id=1922080070]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.01, -19.5)
+[node name="RestaurantFloor" type="MeshInstance3D" parent="Environment/Ground" index="9" unique_id=1234309499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.01, -19.5)
 material_override = SubResource("StandardMaterial3D_5uxti")
 mesh = SubResource("PlaneMesh_mweni")
 
-[node name="RestroomFloor" type="MeshInstance3D" parent="Environment/Ground" index="10" unique_id=1294241080]
+[node name="OfficeFloor" type="MeshInstance3D" parent="Environment/Ground" index="10" unique_id=218933982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.01, -19.5)
+material_override = SubResource("StandardMaterial3D_aicc2")
+mesh = SubResource("PlaneMesh_c8ehg")
+
+[node name="RestroomFloor" type="MeshInstance3D" parent="Environment/Ground" index="11" unique_id=1384783843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.01, -19.5)
 material_override = ExtResource("2_u6akt")
-mesh = SubResource("PlaneMesh_aicc2")
+mesh = SubResource("PlaneMesh_o8urq")
 
-[node name="Outside" type="Node3D" parent="Environment" index="1" unique_id=1181010381]
+[node name="Outside" type="Node3D" parent="Environment" index="1" unique_id=1972492313]
 
-[node name="BayLine0" type="MeshInstance3D" parent="Environment/Outside" index="0" unique_id=1553688071]
+[node name="BayLine0" type="MeshInstance3D" parent="Environment/Outside" index="0" unique_id=2016260590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
-mesh = SubResource("BoxMesh_o8urq")
-
-[node name="BayLine1" type="MeshInstance3D" parent="Environment/Outside" index="1" unique_id=326747219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
-mesh = SubResource("BoxMesh_yt2se")
-
-[node name="BayLine2" type="MeshInstance3D" parent="Environment/Outside" index="2" unique_id=223262857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_emug6")
 
-[node name="BayLine3" type="MeshInstance3D" parent="Environment/Outside" index="3" unique_id=341439308]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine1" type="MeshInstance3D" parent="Environment/Outside" index="1" unique_id=1280026518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_6gfr1")
 
-[node name="BayLine4" type="MeshInstance3D" parent="Environment/Outside" index="4" unique_id=1374152764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine2" type="MeshInstance3D" parent="Environment/Outside" index="2" unique_id=695122560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_n6tio")
 
-[node name="BayLine5" type="MeshInstance3D" parent="Environment/Outside" index="5" unique_id=1472899570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine3" type="MeshInstance3D" parent="Environment/Outside" index="3" unique_id=97470806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_y6cqy")
 
-[node name="BayLine6" type="MeshInstance3D" parent="Environment/Outside" index="6" unique_id=2040520489]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine4" type="MeshInstance3D" parent="Environment/Outside" index="4" unique_id=1671590321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_yja1e")
 
-[node name="BayLine7" type="MeshInstance3D" parent="Environment/Outside" index="7" unique_id=797147813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine5" type="MeshInstance3D" parent="Environment/Outside" index="5" unique_id=457273472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_x1pr5")
 
-[node name="BayLine8" type="MeshInstance3D" parent="Environment/Outside" index="8" unique_id=285237589]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine6" type="MeshInstance3D" parent="Environment/Outside" index="6" unique_id=2073573967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_tfedi")
 
-[node name="BayLine9" type="MeshInstance3D" parent="Environment/Outside" index="9" unique_id=1692074509]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine7" type="MeshInstance3D" parent="Environment/Outside" index="7" unique_id=982752711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_a8dwl")
 
-[node name="BayLine10" type="MeshInstance3D" parent="Environment/Outside" index="10" unique_id=222178163]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine8" type="MeshInstance3D" parent="Environment/Outside" index="8" unique_id=1794777195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_yc63j")
 
-[node name="BayLine11" type="MeshInstance3D" parent="Environment/Outside" index="11" unique_id=1477716772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine9" type="MeshInstance3D" parent="Environment/Outside" index="9" unique_id=1705671445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_l35cc")
 
-[node name="BayLine12" type="MeshInstance3D" parent="Environment/Outside" index="12" unique_id=674584191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.01, 4.6)
-material_override = SubResource("StandardMaterial3D_c8ehg")
+[node name="BayLine10" type="MeshInstance3D" parent="Environment/Outside" index="10" unique_id=538139978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
 mesh = SubResource("BoxMesh_rf8g1")
 
-[node name="PottedPlant" parent="Environment/Outside" index="13" unique_id=1409316500 instance=ExtResource("3_qjftr")]
+[node name="BayLine11" type="MeshInstance3D" parent="Environment/Outside" index="11" unique_id=208580507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
+mesh = SubResource("BoxMesh_tidh2")
+
+[node name="BayLine12" type="MeshInstance3D" parent="Environment/Outside" index="12" unique_id=2105585666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.01, 4.6)
+material_override = SubResource("StandardMaterial3D_yt2se")
+mesh = SubResource("BoxMesh_iovfx")
+
+[node name="PottedPlant" parent="Environment/Outside" index="13" unique_id=1167609011 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2.4)
 
-[node name="PottedPlant2" parent="Environment/Outside" index="14" unique_id=1387750159 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant2" parent="Environment/Outside" index="14" unique_id=445300902 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.4)
 
-[node name="TrashCan" parent="Environment/Outside" index="15" unique_id=225238075 instance=ExtResource("4_w8vto")]
+[node name="TrashCan" parent="Environment/Outside" index="15" unique_id=2057482208 instance=ExtResource("4_w8vto")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -2.4)
 
-[node name="NeonOpenSign" parent="Environment/Outside" index="16" unique_id=667528225 instance=ExtResource("5_k2hbn")]
+[node name="NeonOpenSign" parent="Environment/Outside" index="16" unique_id=1827118289 instance=ExtResource("5_k2hbn")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 1.1, -2.84)
 
-[node name="OuterWalls" type="Node3D" parent="Environment" index="2" unique_id=887400366]
+[node name="OuterWalls" type="Node3D" parent="Environment" index="2" unique_id=395791098]
 
-[node name="Wall_Window" parent="Environment/OuterWalls" index="0" unique_id=1993253991 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window" parent="Environment/OuterWalls" index="0" unique_id=728466392 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -3)
 
-[node name="Wall_Straight" parent="Environment/OuterWalls" index="1" unique_id=2050491961 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight" parent="Environment/OuterWalls" index="1" unique_id=319530834 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12, 0, -25)
 
-[node name="Wall_Straight2" parent="Environment/OuterWalls" index="2" unique_id=1040494142 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight2" parent="Environment/OuterWalls" index="2" unique_id=1221599767 instance=ExtResource("7_a6fko")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -3)
 
-[node name="Wall_Straight3" parent="Environment/OuterWalls" index="3" unique_id=54830730 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight3" parent="Environment/OuterWalls" index="3" unique_id=142788857 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10, 0, -25)
 
-[node name="Wall_Window2" parent="Environment/OuterWalls" index="4" unique_id=1939002931 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window2" parent="Environment/OuterWalls" index="4" unique_id=1672112723 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -3)
 
-[node name="Wall_Straight4" parent="Environment/OuterWalls" index="5" unique_id=244370105 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight4" parent="Environment/OuterWalls" index="5" unique_id=1698420855 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 0, -25)
 
-[node name="Wall_Straight5" parent="Environment/OuterWalls" index="6" unique_id=674451248 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight5" parent="Environment/OuterWalls" index="6" unique_id=384791124 instance=ExtResource("7_a6fko")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3)
 
-[node name="Wall_Window3" parent="Environment/OuterWalls" index="7" unique_id=1083756737 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window3" parent="Environment/OuterWalls" index="7" unique_id=1518788593 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, -25)
 
-[node name="Wall_Window4" parent="Environment/OuterWalls" index="8" unique_id=1550129814 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window4" parent="Environment/OuterWalls" index="8" unique_id=225363383 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3)
 
-[node name="Wall_Straight6" parent="Environment/OuterWalls" index="9" unique_id=1868243673 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight6" parent="Environment/OuterWalls" index="9" unique_id=714125218 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 0, -25)
 
-[node name="Wall_Straight7" parent="Environment/OuterWalls" index="10" unique_id=800867276 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight7" parent="Environment/OuterWalls" index="10" unique_id=1523287914 instance=ExtResource("7_a6fko")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3)
 
-[node name="Wall_Straight8" parent="Environment/OuterWalls" index="11" unique_id=1765428441 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight8" parent="Environment/OuterWalls" index="11" unique_id=598432397 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, -25)
 
-[node name="Wall_Door" parent="Environment/OuterWalls" index="12" unique_id=443267957 instance=ExtResource("8_brlbv")]
+[node name="Wall_Door" parent="Environment/OuterWalls" index="12" unique_id=5719096 instance=ExtResource("8_brlbv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
-[node name="Wall_Window5" parent="Environment/OuterWalls" index="13" unique_id=100288100 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window5" parent="Environment/OuterWalls" index="13" unique_id=1862445320 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -25)
 
-[node name="Wall_Straight9" parent="Environment/OuterWalls" index="14" unique_id=166978862 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight9" parent="Environment/OuterWalls" index="14" unique_id=1191184075 instance=ExtResource("7_a6fko")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
 
-[node name="Wall_Straight10" parent="Environment/OuterWalls" index="15" unique_id=1082967877 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight10" parent="Environment/OuterWalls" index="15" unique_id=1268265187 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -25)
 
-[node name="Wall_Window6" parent="Environment/OuterWalls" index="16" unique_id=1072840151 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window6" parent="Environment/OuterWalls" index="16" unique_id=1835781888 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3)
 
-[node name="Wall_Straight11" parent="Environment/OuterWalls" index="17" unique_id=2066101497 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight11" parent="Environment/OuterWalls" index="17" unique_id=1747679004 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0, -25)
 
-[node name="Wall_Straight12" parent="Environment/OuterWalls" index="18" unique_id=321468030 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight12" parent="Environment/OuterWalls" index="18" unique_id=468094643 instance=ExtResource("7_a6fko")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3)
 
-[node name="Wall_Straight13" parent="Environment/OuterWalls" index="19" unique_id=23983590 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight13" parent="Environment/OuterWalls" index="19" unique_id=1774641170 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, -25)
 
-[node name="Wall_Window7" parent="Environment/OuterWalls" index="20" unique_id=255762396 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window7" parent="Environment/OuterWalls" index="20" unique_id=1737973932 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -3)
 
-[node name="Wall_Straight14" parent="Environment/OuterWalls" index="21" unique_id=349153426 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight14" parent="Environment/OuterWalls" index="21" unique_id=549599764 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0, -25)
 
-[node name="Wall_Straight15" parent="Environment/OuterWalls" index="22" unique_id=880580807 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight15" parent="Environment/OuterWalls" index="22" unique_id=1206543276 instance=ExtResource("7_a6fko")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -3)
 
-[node name="Wall_Straight16" parent="Environment/OuterWalls" index="23" unique_id=1525036945 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight16" parent="Environment/OuterWalls" index="23" unique_id=729008948 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10, 0, -25)
 
-[node name="Wall_Window8" parent="Environment/OuterWalls" index="24" unique_id=1140172193 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window8" parent="Environment/OuterWalls" index="24" unique_id=2086775415 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -3)
 
-[node name="Wall_Straight17" parent="Environment/OuterWalls" index="25" unique_id=1449444992 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight17" parent="Environment/OuterWalls" index="25" unique_id=1890193324 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 0, -25)
 
-[node name="Wall_Window9" parent="Environment/OuterWalls" index="26" unique_id=2007900583 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window9" parent="Environment/OuterWalls" index="26" unique_id=458907120 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -5)
 
-[node name="Wall_Window10" parent="Environment/OuterWalls" index="27" unique_id=481042711 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window10" parent="Environment/OuterWalls" index="27" unique_id=372670150 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -5)
 
-[node name="Wall_Window11" parent="Environment/OuterWalls" index="28" unique_id=863893809 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window11" parent="Environment/OuterWalls" index="28" unique_id=961141958 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -7)
 
-[node name="Wall_Window12" parent="Environment/OuterWalls" index="29" unique_id=1163179869 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window12" parent="Environment/OuterWalls" index="29" unique_id=201098558 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -7)
 
-[node name="Wall_Straight18" parent="Environment/OuterWalls" index="30" unique_id=663519585 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight18" parent="Environment/OuterWalls" index="30" unique_id=1475326493 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -9)
 
-[node name="Wall_Straight19" parent="Environment/OuterWalls" index="31" unique_id=1330444542 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight19" parent="Environment/OuterWalls" index="31" unique_id=1244590154 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -9)
 
-[node name="Wall_Straight20" parent="Environment/OuterWalls" index="32" unique_id=240102680 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight20" parent="Environment/OuterWalls" index="32" unique_id=1321265697 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -11)
 
-[node name="Wall_Straight21" parent="Environment/OuterWalls" index="33" unique_id=616246415 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight21" parent="Environment/OuterWalls" index="33" unique_id=1317751244 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -11)
 
-[node name="Wall_Straight22" parent="Environment/OuterWalls" index="34" unique_id=178031059 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight22" parent="Environment/OuterWalls" index="34" unique_id=1198172301 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -13)
 
-[node name="Wall_Straight23" parent="Environment/OuterWalls" index="35" unique_id=1703955995 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight23" parent="Environment/OuterWalls" index="35" unique_id=752641545 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -13)
 
-[node name="Wall_Straight24" parent="Environment/OuterWalls" index="36" unique_id=366758709 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight24" parent="Environment/OuterWalls" index="36" unique_id=507741411 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -15)
 
-[node name="Wall_Straight25" parent="Environment/OuterWalls" index="37" unique_id=952316569 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight25" parent="Environment/OuterWalls" index="37" unique_id=1515949950 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -15)
 
-[node name="Wall_Straight26" parent="Environment/OuterWalls" index="38" unique_id=889170749 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight26" parent="Environment/OuterWalls" index="38" unique_id=1986919935 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -17)
 
-[node name="Wall_Window13" parent="Environment/OuterWalls" index="39" unique_id=1537646795 instance=ExtResource("6_jbbxx")]
+[node name="Wall_Window13" parent="Environment/OuterWalls" index="39" unique_id=1525721075 instance=ExtResource("6_jbbxx")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -17)
 
-[node name="Wall_Straight27" parent="Environment/OuterWalls" index="40" unique_id=1467881582 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight27" parent="Environment/OuterWalls" index="40" unique_id=157762828 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -19)
 
-[node name="Wall_Straight28" parent="Environment/OuterWalls" index="41" unique_id=1742466533 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight28" parent="Environment/OuterWalls" index="41" unique_id=1891255837 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -19)
 
-[node name="Wall_Straight29" parent="Environment/OuterWalls" index="42" unique_id=584335715 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight29" parent="Environment/OuterWalls" index="42" unique_id=102701942 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -21)
 
-[node name="Wall_Straight30" parent="Environment/OuterWalls" index="43" unique_id=1640236954 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight30" parent="Environment/OuterWalls" index="43" unique_id=129658302 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -21)
 
-[node name="Wall_Straight31" parent="Environment/OuterWalls" index="44" unique_id=846988580 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight31" parent="Environment/OuterWalls" index="44" unique_id=1811800665 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -23)
 
-[node name="Wall_Straight32" parent="Environment/OuterWalls" index="45" unique_id=1529002012 instance=ExtResource("7_a6fko")]
+[node name="Wall_Straight32" parent="Environment/OuterWalls" index="45" unique_id=1736571734 instance=ExtResource("7_a6fko")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -23)
 
-[node name="Wall_Corner" parent="Environment/OuterWalls" index="46" unique_id=1940883694 instance=ExtResource("9_80ktv")]
+[node name="Wall_Corner" parent="Environment/OuterWalls" index="46" unique_id=2112523073 instance=ExtResource("9_80ktv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -3)
 
-[node name="Wall_Corner2" parent="Environment/OuterWalls" index="47" unique_id=263720561 instance=ExtResource("9_80ktv")]
+[node name="Wall_Corner2" parent="Environment/OuterWalls" index="47" unique_id=240436759 instance=ExtResource("9_80ktv")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, -25)
 
-[node name="Wall_Corner3" parent="Environment/OuterWalls" index="48" unique_id=180786510 instance=ExtResource("9_80ktv")]
+[node name="Wall_Corner3" parent="Environment/OuterWalls" index="48" unique_id=60443247 instance=ExtResource("9_80ktv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14, 0, -25)
 
-[node name="Wall_Corner4" parent="Environment/OuterWalls" index="49" unique_id=299357951 instance=ExtResource("9_80ktv")]
+[node name="Wall_Corner4" parent="Environment/OuterWalls" index="49" unique_id=758242579 instance=ExtResource("9_80ktv")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14, 0, -3)
 
-[node name="FrontDoor" parent="Environment/OuterWalls" index="50" unique_id=199777606 instance=ExtResource("10_c1jgj")]
+[node name="FrontDoor" parent="Environment/OuterWalls" index="50" unique_id=659488841 instance=ExtResource("10_c1jgj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0, -3.02)
 
-[node name="InnerWalls" type="Node3D" parent="Environment" index="3" unique_id=1818996263]
+[node name="InnerWalls" type="Node3D" parent="Environment" index="3" unique_id=1050630876]
 
-[node name="Wall_Straight_Inner" parent="Environment/InnerWalls" index="0" unique_id=1116516461 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner" parent="Environment/InnerWalls" index="0" unique_id=513062345 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13, 0, -10)
 
-[node name="Wall_Straight_Inner2" parent="Environment/InnerWalls" index="1" unique_id=1989070448 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner2" parent="Environment/InnerWalls" index="1" unique_id=1555971909 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 0, -10)
 
-[node name="Wall_Straight_Inner3" parent="Environment/InnerWalls" index="2" unique_id=1805751247 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner3" parent="Environment/InnerWalls" index="2" unique_id=468754536 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 0, -10)
 
-[node name="Wall_Straight_Inner4" parent="Environment/InnerWalls" index="3" unique_id=1974807763 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner4" parent="Environment/InnerWalls" index="3" unique_id=381115466 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 0, -10)
 
-[node name="Wall_Straight_Inner5" parent="Environment/InnerWalls" index="4" unique_id=1127210155 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner5" parent="Environment/InnerWalls" index="4" unique_id=968802175 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 0, -10)
 
-[node name="Wall_Straight_Inner6" parent="Environment/InnerWalls" index="5" unique_id=380321964 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner6" parent="Environment/InnerWalls" index="5" unique_id=1632528922 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, -10)
 
-[node name="Wall_Straight_Inner7" parent="Environment/InnerWalls" index="6" unique_id=169085180 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner7" parent="Environment/InnerWalls" index="6" unique_id=672761463 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 0, -10)
 
-[node name="Wall_Straight_Inner8" parent="Environment/InnerWalls" index="7" unique_id=156240849 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner8" parent="Environment/InnerWalls" index="7" unique_id=2128296935 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, -10)
 
-[node name="Wall_Straight_Inner9" parent="Environment/InnerWalls" index="8" unique_id=116386944 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner9" parent="Environment/InnerWalls" index="8" unique_id=1271214846 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 0, -10)
 
-[node name="Wall_Straight_Inner10" parent="Environment/InnerWalls" index="9" unique_id=850047937 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner10" parent="Environment/InnerWalls" index="9" unique_id=1989720821 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, -10)
 
-[node name="Wall_Straight_Inner11" parent="Environment/InnerWalls" index="10" unique_id=28438703 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner11" parent="Environment/InnerWalls" index="10" unique_id=1843923738 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11, 0, -10)
 
-[node name="Wall_Straight_Inner12" parent="Environment/InnerWalls" index="11" unique_id=206242463 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner12" parent="Environment/InnerWalls" index="11" unique_id=1206981792 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 0, -10)
 
-[node name="Wall_Straight_Inner13" parent="Environment/InnerWalls" index="12" unique_id=406691497 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner13" parent="Environment/InnerWalls" index="12" unique_id=182691330 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13, 0, -14)
 
-[node name="Wall_Straight_Inner14" parent="Environment/InnerWalls" index="13" unique_id=821967674 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner14" parent="Environment/InnerWalls" index="13" unique_id=1164341183 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 0, -14)
 
-[node name="Wall_Straight_Inner15" parent="Environment/InnerWalls" index="14" unique_id=756581799 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner15" parent="Environment/InnerWalls" index="14" unique_id=1520382742 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 0, -14)
 
-[node name="Wall_Straight_Inner16" parent="Environment/InnerWalls" index="15" unique_id=555516991 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner16" parent="Environment/InnerWalls" index="15" unique_id=1095482487 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 0, -14)
 
-[node name="Wall_Straight_Inner17" parent="Environment/InnerWalls" index="16" unique_id=645426379 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner17" parent="Environment/InnerWalls" index="16" unique_id=1615618806 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, -14)
 
-[node name="Wall_Straight_Inner18" parent="Environment/InnerWalls" index="17" unique_id=551588201 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner18" parent="Environment/InnerWalls" index="17" unique_id=281526173 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 0, -14)
 
-[node name="Wall_Straight_Inner19" parent="Environment/InnerWalls" index="18" unique_id=1363750204 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner19" parent="Environment/InnerWalls" index="18" unique_id=196300687 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, -14)
 
-[node name="Wall_Door_Inner" parent="Environment/InnerWalls" index="19" unique_id=1465784896 instance=ExtResource("12_joelv")]
+[node name="Wall_Door_Inner" parent="Environment/InnerWalls" index="19" unique_id=30188436 instance=ExtResource("12_joelv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 0, -14)
 
-[node name="Wall_Straight_Inner20" parent="Environment/InnerWalls" index="20" unique_id=696305601 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner20" parent="Environment/InnerWalls" index="20" unique_id=1001288470 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, -14)
 
-[node name="Wall_Door_Inner2" parent="Environment/InnerWalls" index="21" unique_id=1521188109 instance=ExtResource("12_joelv")]
+[node name="Wall_Door_Inner2" parent="Environment/InnerWalls" index="21" unique_id=1829268547 instance=ExtResource("12_joelv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11, 0, -14)
 
-[node name="Wall_Straight_Inner21" parent="Environment/InnerWalls" index="22" unique_id=1933504456 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner21" parent="Environment/InnerWalls" index="22" unique_id=1795695913 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 0, -14)
 
-[node name="Wall_Straight_Inner22" parent="Environment/InnerWalls" index="23" unique_id=870635946 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 0, -15)
+[node name="Wall_Straight_Inner22" parent="Environment/InnerWalls" index="23" unique_id=562111032 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, -0.003, -15)
 
-[node name="Wall_Straight_Inner23" parent="Environment/InnerWalls" index="24" unique_id=2048609033 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 0, -17)
+[node name="Wall_Straight_Inner23" parent="Environment/InnerWalls" index="24" unique_id=551236129 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, -0.003, -17)
 
-[node name="Wall_Straight_Inner24" parent="Environment/InnerWalls" index="25" unique_id=1687859114 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 0, -21)
+[node name="Wall_Straight_Inner24" parent="Environment/InnerWalls" index="25" unique_id=384673085 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, -0.003, -21)
 
-[node name="Wall_Straight_Inner25" parent="Environment/InnerWalls" index="26" unique_id=772941276 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 0, -23)
+[node name="Wall_Straight_Inner25" parent="Environment/InnerWalls" index="26" unique_id=975014117 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, -0.003, -23)
 
-[node name="Wall_Straight_Inner_Half_01" parent="Environment/InnerWalls" index="27" unique_id=998104020 instance=ExtResource("13_c20ov")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 0, -25)
+[node name="Wall_Straight_Inner_Half_01" parent="Environment/InnerWalls" index="27" unique_id=1018993866 instance=ExtResource("13_c20ov")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, -0.003, -25)
 
-[node name="Wall_Straight_Inner26" parent="Environment/InnerWalls" index="28" unique_id=1177595903 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, -15)
+[node name="Wall_Straight_Inner26" parent="Environment/InnerWalls" index="28" unique_id=259924689 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, -0.003, -15)
 
-[node name="Wall_Straight_Inner27" parent="Environment/InnerWalls" index="29" unique_id=13331980 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, -17)
+[node name="Wall_Straight_Inner27" parent="Environment/InnerWalls" index="29" unique_id=1328316517 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, -0.003, -17)
 
-[node name="Wall_Straight_Inner28" parent="Environment/InnerWalls" index="30" unique_id=1234032116 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, -19)
+[node name="Wall_Straight_Inner28" parent="Environment/InnerWalls" index="30" unique_id=1543034275 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, -0.003, -19)
 
-[node name="Wall_Straight_Inner29" parent="Environment/InnerWalls" index="31" unique_id=2004674167 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, -21)
+[node name="Wall_Straight_Inner29" parent="Environment/InnerWalls" index="31" unique_id=632802809 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, -0.003, -21)
 
-[node name="Wall_Straight_Inner30" parent="Environment/InnerWalls" index="32" unique_id=1080009902 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, -23)
+[node name="Wall_Straight_Inner30" parent="Environment/InnerWalls" index="32" unique_id=1184703486 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, -0.003, -23)
 
-[node name="Wall_Straight_Inner_Half_02" parent="Environment/InnerWalls" index="33" unique_id=1573000494 instance=ExtResource("13_c20ov")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, -25)
+[node name="Wall_Straight_Inner_Half_02" parent="Environment/InnerWalls" index="33" unique_id=186594998 instance=ExtResource("13_c20ov")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, -0.003, -25)
 
-[node name="Wall_Straight_Inner31" parent="Environment/InnerWalls" index="34" unique_id=1070665311 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0, -15)
+[node name="Wall_Straight_Inner31" parent="Environment/InnerWalls" index="34" unique_id=296617136 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -0.003, -15)
 
-[node name="Wall_Straight_Inner32" parent="Environment/InnerWalls" index="35" unique_id=803901871 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0, -17)
+[node name="Wall_Straight_Inner32" parent="Environment/InnerWalls" index="35" unique_id=48409890 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -0.003, -17)
 
-[node name="Wall_Straight_Inner33" parent="Environment/InnerWalls" index="36" unique_id=1288430522 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0, -19)
+[node name="Wall_Straight_Inner33" parent="Environment/InnerWalls" index="36" unique_id=1839720405 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -0.003, -19)
 
-[node name="Wall_Straight_Inner34" parent="Environment/InnerWalls" index="37" unique_id=1262184110 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0, -21)
+[node name="Wall_Straight_Inner34" parent="Environment/InnerWalls" index="37" unique_id=537786560 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -0.003, -21)
 
-[node name="Wall_Straight_Inner35" parent="Environment/InnerWalls" index="38" unique_id=1924554077 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0, -23)
+[node name="Wall_Straight_Inner35" parent="Environment/InnerWalls" index="38" unique_id=1494823367 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -0.003, -23)
 
-[node name="Wall_Straight_Inner_Half_03" parent="Environment/InnerWalls" index="39" unique_id=504606245 instance=ExtResource("13_c20ov")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0, -25)
+[node name="Wall_Straight_Inner_Half_03" parent="Environment/InnerWalls" index="39" unique_id=1766822525 instance=ExtResource("13_c20ov")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -0.003, -25)
 
-[node name="Wall_Straight_Inner36" parent="Environment/InnerWalls" index="40" unique_id=388418431 instance=ExtResource("11_jdrtm")]
+[node name="Wall_Straight_Inner36" parent="Environment/InnerWalls" index="40" unique_id=1509780851 instance=ExtResource("11_jdrtm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13, 0, -20)
 
-[node name="Wall_Door_Inner3" parent="Environment/InnerWalls" index="41" unique_id=1357243632 instance=ExtResource("12_joelv")]
+[node name="Wall_Door_Inner3" parent="Environment/InnerWalls" index="41" unique_id=292568291 instance=ExtResource("12_joelv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 0, -20)
 
-[node name="Wall_Straight_Inner37" parent="Environment/InnerWalls" index="42" unique_id=2123360438 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 0, -21)
+[node name="Wall_Straight_Inner37" parent="Environment/InnerWalls" index="42" unique_id=1437758090 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -0.003, -21)
 
-[node name="Wall_Straight_Inner38" parent="Environment/InnerWalls" index="43" unique_id=604280543 instance=ExtResource("11_jdrtm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 0, -23)
+[node name="Wall_Straight_Inner38" parent="Environment/InnerWalls" index="43" unique_id=680702254 instance=ExtResource("11_jdrtm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -0.003, -23)
 
-[node name="Wall_Straight_Inner_Half_04" parent="Environment/InnerWalls" index="44" unique_id=1962809156 instance=ExtResource("13_c20ov")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 0, -25)
+[node name="Wall_Straight_Inner_Half_04" parent="Environment/InnerWalls" index="44" unique_id=466467664 instance=ExtResource("13_c20ov")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -0.003, -25)
 
-[node name="KitchenGapLink" type="NavigationLink3D" parent="Environment/InnerWalls" index="45" unique_id=338281675]
+[node name="KitchenGapLink" type="NavigationLink3D" parent="Environment/InnerWalls" index="45" unique_id=1233618001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -14)
 start_position = Vector3(0, 0, 1.2)
 end_position = Vector3(0, 0, -1.2)
 
-[node name="RestaurantGapLink" type="NavigationLink3D" parent="Environment/InnerWalls" index="46" unique_id=141862325]
+[node name="RestaurantGapLink" type="NavigationLink3D" parent="Environment/InnerWalls" index="46" unique_id=595803443]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -19)
 start_position = Vector3(1.2, 0, 0)
 end_position = Vector3(-1.2, 0, 0)
 
-[node name="OfficeDoor" parent="Environment/InnerWalls" index="47" unique_id=339796147 instance=ExtResource("14_ypisj")]
+[node name="OfficeDoor" parent="Environment/InnerWalls" index="47" unique_id=438585225 instance=ExtResource("14_ypisj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -14)
 locked = true
 mark_shape = 1
 mark_colour = Color(0.9098039, 0.23137255, 0.23137255, 1)
 
-[node name="RestroomDoor" parent="Environment/InnerWalls" index="48" unique_id=63219875 instance=ExtResource("14_ypisj")]
+[node name="RestroomDoor" parent="Environment/InnerWalls" index="48" unique_id=897267137 instance=ExtResource("14_ypisj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -14)
 locked = true
 mark_shape = 3
 mark_colour = Color(0.11764706, 0.7372549, 0.4509804, 1)
 
-[node name="PantryDoor" parent="Environment/InnerWalls" index="49" unique_id=1946015976 instance=ExtResource("14_ypisj")]
+[node name="PantryDoor" parent="Environment/InnerWalls" index="49" unique_id=676323425 instance=ExtResource("14_ypisj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -20)
 locked = true
 mark_shape = 2
 mark_colour = Color(0.3019608, 0.60784316, 0.9019608, 1)
 
-[node name="Lobby" type="Node3D" parent="Environment" index="4" unique_id=2127679701]
+[node name="Lobby" type="Node3D" parent="Environment" index="4" unique_id=463420336]
 
-[node name="BoothSeat" parent="Environment/Lobby" index="0" unique_id=1514051131 instance=ExtResource("15_y4vbq")]
+[node name="BoothSeat" parent="Environment/Lobby" index="0" unique_id=1848779729 instance=ExtResource("15_y4vbq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -6.1000004)
 
-[node name="BoothTable" parent="Environment/Lobby" index="1" unique_id=266190370 instance=ExtResource("16_5pomu")]
+[node name="BoothTable" parent="Environment/Lobby" index="1" unique_id=656609298 instance=ExtResource("16_5pomu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -6.8)
 
-[node name="BoothSeat2" parent="Environment/Lobby" index="2" unique_id=1390524726 instance=ExtResource("15_y4vbq")]
+[node name="BoothSeat2" parent="Environment/Lobby" index="2" unique_id=2009584782 instance=ExtResource("15_y4vbq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10, 0, -7.5)
 
-[node name="BoothSeat3" parent="Environment/Lobby" index="3" unique_id=1949362445 instance=ExtResource("15_y4vbq")]
+[node name="BoothSeat3" parent="Environment/Lobby" index="3" unique_id=1090588237 instance=ExtResource("15_y4vbq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -6.1000004)
 
-[node name="BoothTable2" parent="Environment/Lobby" index="4" unique_id=1958940782 instance=ExtResource("16_5pomu")]
+[node name="BoothTable2" parent="Environment/Lobby" index="4" unique_id=1494033176 instance=ExtResource("16_5pomu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -6.8)
 
-[node name="BoothSeat4" parent="Environment/Lobby" index="5" unique_id=1551051894 instance=ExtResource("15_y4vbq")]
+[node name="BoothSeat4" parent="Environment/Lobby" index="5" unique_id=1508168168 instance=ExtResource("15_y4vbq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.5, 0, -7.5)
 
-[node name="Jukebox" parent="Environment/Lobby" index="6" unique_id=618196820 instance=ExtResource("17_2vhc6")]
+[node name="Jukebox" parent="Environment/Lobby" index="6" unique_id=2008736979 instance=ExtResource("17_2vhc6")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.55, 0, -6.8)
 
-[node name="DinerCounter" parent="Environment/Lobby" index="7" unique_id=1611680001 instance=ExtResource("18_tjx6g")]
+[node name="DinerCounter" parent="Environment/Lobby" index="7" unique_id=894173772 instance=ExtResource("18_tjx6g")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, -7.6)
 
-[node name="DinerCounter2" parent="Environment/Lobby" index="8" unique_id=669827448 instance=ExtResource("18_tjx6g")]
+[node name="DinerCounter2" parent="Environment/Lobby" index="8" unique_id=39804669 instance=ExtResource("18_tjx6g")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, -7.6)
 
-[node name="DinerCounter3" parent="Environment/Lobby" index="9" unique_id=778323870 instance=ExtResource("18_tjx6g")]
+[node name="DinerCounter3" parent="Environment/Lobby" index="9" unique_id=1632892682 instance=ExtResource("18_tjx6g")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 0, -7.6)
 
-[node name="DinerCounter4" parent="Environment/Lobby" index="10" unique_id=1468244353 instance=ExtResource("18_tjx6g")]
+[node name="DinerCounter4" parent="Environment/Lobby" index="10" unique_id=1924778361 instance=ExtResource("18_tjx6g")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0, -7.6)
 
-[node name="DinerCounter5" parent="Environment/Lobby" index="11" unique_id=1713959 instance=ExtResource("18_tjx6g")]
+[node name="DinerCounter5" parent="Environment/Lobby" index="11" unique_id=1536987569 instance=ExtResource("18_tjx6g")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, -7.6)
 
-[node name="DinerCounter6" parent="Environment/Lobby" index="12" unique_id=1338118322 instance=ExtResource("18_tjx6g")]
+[node name="DinerCounter6" parent="Environment/Lobby" index="12" unique_id=1462538271 instance=ExtResource("18_tjx6g")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10, 0, -7.6)
 
-[node name="CashRegister" parent="Environment/Lobby" index="13" unique_id=126171878 instance=ExtResource("19_2rswo")]
+[node name="CashRegister" parent="Environment/Lobby" index="13" unique_id=48325872 instance=ExtResource("19_2rswo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.97, -7.65)
 
-[node name="CoffeeMachine" parent="Environment/Lobby" index="14" unique_id=1037838246 instance=ExtResource("20_7g7bw")]
+[node name="CoffeeMachine" parent="Environment/Lobby" index="14" unique_id=1864434902 instance=ExtResource("20_7g7bw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.97, -7.75)
 
-[node name="MenuBoard" parent="Environment/Lobby" index="15" unique_id=225042888 instance=ExtResource("21_twt37")]
+[node name="MenuBoard" parent="Environment/Lobby" index="15" unique_id=466291110 instance=ExtResource("21_twt37")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.5, 1.15, -9.84)
 
-[node name="OfficeKey" parent="Environment/Lobby" index="16" unique_id=519088074 node_paths=PackedStringArray("door") instance=ExtResource("22_auopy")]
+[node name="OfficeKey" parent="Environment/Lobby" index="16" unique_id=312780314 node_paths=PackedStringArray("door") instance=ExtResource("22_auopy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.9, 0.97, -7.75)
 door = NodePath("../../InnerWalls/OfficeDoor")
 
-[node name="CoatStand" parent="Environment/Lobby" index="17" unique_id=1776512351 instance=ExtResource("23_7bkpb")]
+[node name="CoatStand" parent="Environment/Lobby" index="17" unique_id=1681235365 instance=ExtResource("23_7bkpb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -3.6)
 
-[node name="CoatStand2" parent="Environment/Lobby" index="18" unique_id=1936183504 instance=ExtResource("23_7bkpb")]
+[node name="CoatStand2" parent="Environment/Lobby" index="18" unique_id=681358472 instance=ExtResource("23_7bkpb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -3.6)
 
-[node name="PottedPlant" parent="Environment/Lobby" index="19" unique_id=1170274666 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant" parent="Environment/Lobby" index="19" unique_id=987018603 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, -3.6)
 
-[node name="PottedPlant2" parent="Environment/Lobby" index="20" unique_id=145184966 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant2" parent="Environment/Lobby" index="20" unique_id=1252048817 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -3.6)
 
-[node name="PottedPlant3" parent="Environment/Lobby" index="21" unique_id=1184106712 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant3" parent="Environment/Lobby" index="21" unique_id=1995672172 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -9.4)
 
-[node name="TrashCan" parent="Environment/Lobby" index="22" unique_id=1053947825 instance=ExtResource("4_w8vto")]
+[node name="TrashCan" parent="Environment/Lobby" index="22" unique_id=1651553393 instance=ExtResource("4_w8vto")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -9.5)
 
-[node name="Hallway" type="Node3D" parent="Environment" index="5" unique_id=109346389]
+[node name="Hallway" type="Node3D" parent="Environment" index="5" unique_id=1580773972]
 
-[node name="PottedPlant" parent="Environment/Hallway" index="0" unique_id=840318328 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant" parent="Environment/Hallway" index="0" unique_id=764736557 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, -13.4)
 
-[node name="PottedPlant2" parent="Environment/Hallway" index="1" unique_id=1690349161 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant2" parent="Environment/Hallway" index="1" unique_id=2108292152 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -13.4)
 
-[node name="WetFloorSign" parent="Environment/Hallway" index="2" unique_id=1388631371 instance=ExtResource("24_4tmvv")]
+[node name="WetFloorSign" parent="Environment/Hallway" index="2" unique_id=1276129799 instance=ExtResource("24_4tmvv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -10.5)
 
-[node name="Kitchen" type="Node3D" parent="Environment" index="6" unique_id=631511237]
+[node name="Kitchen" type="Node3D" parent="Environment" index="6" unique_id=299579961]
 
-[node name="Counter_Bottom_01" parent="Environment/Kitchen" index="0" unique_id=1852335471 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_01" parent="Environment/Kitchen" index="0" unique_id=1085417472 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -14.6)
 
-[node name="Counter_Front_01" parent="Environment/Kitchen" index="1" unique_id=1602937372 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_01" parent="Environment/Kitchen" index="1" unique_id=1387435044 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -14.6)
 
-[node name="Counter_Top_01" parent="Environment/Kitchen" index="2" unique_id=337450431 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_01" parent="Environment/Kitchen" index="2" unique_id=1971635319 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -14.6)
 
-[node name="Counter_Bottom_02" parent="Environment/Kitchen" index="3" unique_id=330057288 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_02" parent="Environment/Kitchen" index="3" unique_id=1630749016 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -15.6)
 
-[node name="Counter_Front_02" parent="Environment/Kitchen" index="4" unique_id=2004572109 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_02" parent="Environment/Kitchen" index="4" unique_id=1317523974 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -15.6)
 
-[node name="Counter_Top_Hobs_01" parent="Environment/Kitchen" index="5" unique_id=177980914 instance=ExtResource("28_25oqv")]
+[node name="Counter_Top_Hobs_01" parent="Environment/Kitchen" index="5" unique_id=397412727 instance=ExtResource("28_25oqv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -15.6)
 
-[node name="Counter_Bottom_03" parent="Environment/Kitchen" index="6" unique_id=379209287 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_03" parent="Environment/Kitchen" index="6" unique_id=1309902320 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -16.6)
 
-[node name="Counter_Front_03" parent="Environment/Kitchen" index="7" unique_id=403994041 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_03" parent="Environment/Kitchen" index="7" unique_id=1546776983 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -16.6)
 
-[node name="Counter_Top_Hobs_02" parent="Environment/Kitchen" index="8" unique_id=492958869 instance=ExtResource("28_25oqv")]
+[node name="Counter_Top_Hobs_02" parent="Environment/Kitchen" index="8" unique_id=848164610 instance=ExtResource("28_25oqv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -16.6)
 
-[node name="Counter_Bottom_04" parent="Environment/Kitchen" index="9" unique_id=2129527699 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_04" parent="Environment/Kitchen" index="9" unique_id=1605348057 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -17.6)
 
-[node name="Counter_Front_04" parent="Environment/Kitchen" index="10" unique_id=972617982 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_04" parent="Environment/Kitchen" index="10" unique_id=855439584 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -17.6)
 
-[node name="Counter_Top_Sink_01" parent="Environment/Kitchen" index="11" unique_id=937415999 instance=ExtResource("29_k5xyo")]
+[node name="Counter_Top_Sink_01" parent="Environment/Kitchen" index="11" unique_id=1649264053 instance=ExtResource("29_k5xyo")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -17.6)
 
-[node name="Counter_Bottom_05" parent="Environment/Kitchen" index="12" unique_id=1576935701 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_05" parent="Environment/Kitchen" index="12" unique_id=1556074921 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -18.6)
 
-[node name="Counter_Front_05" parent="Environment/Kitchen" index="13" unique_id=213340700 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_05" parent="Environment/Kitchen" index="13" unique_id=1858147493 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -18.6)
 
-[node name="Counter_Top_02" parent="Environment/Kitchen" index="14" unique_id=1949618208 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_02" parent="Environment/Kitchen" index="14" unique_id=180042067 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -18.6)
 
-[node name="Counter_Bottom_06" parent="Environment/Kitchen" index="15" unique_id=17077630 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_06" parent="Environment/Kitchen" index="15" unique_id=458726387 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 0, -24.72)
 
-[node name="Counter_Front_06" parent="Environment/Kitchen" index="16" unique_id=372516599 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_06" parent="Environment/Kitchen" index="16" unique_id=258774984 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 0, -24.72)
 
-[node name="Counter_Top_Hobs_03" parent="Environment/Kitchen" index="17" unique_id=1217580882 instance=ExtResource("28_25oqv")]
+[node name="Counter_Top_Hobs_03" parent="Environment/Kitchen" index="17" unique_id=1444045631 instance=ExtResource("28_25oqv")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 0, -24.72)
 
-[node name="Counter_Bottom_07" parent="Environment/Kitchen" index="18" unique_id=121142854 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_07" parent="Environment/Kitchen" index="18" unique_id=1035376937 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -24.72)
 
-[node name="Counter_Front_07" parent="Environment/Kitchen" index="19" unique_id=262757111 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_07" parent="Environment/Kitchen" index="19" unique_id=160096318 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -24.72)
 
-[node name="Counter_Top_Hobs_04" parent="Environment/Kitchen" index="20" unique_id=1414320262 instance=ExtResource("28_25oqv")]
+[node name="Counter_Top_Hobs_04" parent="Environment/Kitchen" index="20" unique_id=335516610 instance=ExtResource("28_25oqv")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -24.72)
 
-[node name="Counter_Bottom_08" parent="Environment/Kitchen" index="21" unique_id=643994432 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_08" parent="Environment/Kitchen" index="21" unique_id=1610487127 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -24.72)
 
-[node name="Counter_Front_08" parent="Environment/Kitchen" index="22" unique_id=575900495 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_08" parent="Environment/Kitchen" index="22" unique_id=1503376653 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -24.72)
 
-[node name="Counter_Top_03" parent="Environment/Kitchen" index="23" unique_id=554321435 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_03" parent="Environment/Kitchen" index="23" unique_id=41438838 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -24.72)
 
-[node name="Counter_Bottom_09" parent="Environment/Kitchen" index="24" unique_id=488469873 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_09" parent="Environment/Kitchen" index="24" unique_id=782021358 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 0, -24.72)
 
-[node name="Counter_Front_09" parent="Environment/Kitchen" index="25" unique_id=1357060964 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_09" parent="Environment/Kitchen" index="25" unique_id=745865974 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 0, -24.72)
 
-[node name="Counter_Top_Sink_02" parent="Environment/Kitchen" index="26" unique_id=1369096121 instance=ExtResource("29_k5xyo")]
+[node name="Counter_Top_Sink_02" parent="Environment/Kitchen" index="26" unique_id=95192947 instance=ExtResource("29_k5xyo")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 0, -24.72)
 
-[node name="Counter_Bottom_10" parent="Environment/Kitchen" index="27" unique_id=261330181 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_10" parent="Environment/Kitchen" index="27" unique_id=149763102 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, -24.72)
 
-[node name="Counter_Front_10" parent="Environment/Kitchen" index="28" unique_id=318878046 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_10" parent="Environment/Kitchen" index="28" unique_id=1014873159 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, -24.72)
 
-[node name="Counter_Top_04" parent="Environment/Kitchen" index="29" unique_id=1943954068 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_04" parent="Environment/Kitchen" index="29" unique_id=641280397 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, -24.72)
 
-[node name="Counter_Bottom_11" parent="Environment/Kitchen" index="30" unique_id=1970663452 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_11" parent="Environment/Kitchen" index="30" unique_id=451841226 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.5, 0, -17.269)
 
-[node name="Counter_Front_11" parent="Environment/Kitchen" index="31" unique_id=1873745483 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_11" parent="Environment/Kitchen" index="31" unique_id=1773061465 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.5, 0, -17.269)
 
-[node name="Counter_Top_05" parent="Environment/Kitchen" index="32" unique_id=730511601 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_05" parent="Environment/Kitchen" index="32" unique_id=2008749231 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.5, 0, -17.269)
 
-[node name="Counter_Bottom_12" parent="Environment/Kitchen" index="33" unique_id=175260481 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_12" parent="Environment/Kitchen" index="33" unique_id=515731588 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.5, 0, -17.531)
 
-[node name="Counter_Front_12" parent="Environment/Kitchen" index="34" unique_id=1848487765 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_12" parent="Environment/Kitchen" index="34" unique_id=175455836 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.5, 0, -17.531)
 
-[node name="Counter_Top_06" parent="Environment/Kitchen" index="35" unique_id=1900238271 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_06" parent="Environment/Kitchen" index="35" unique_id=1918596335 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.5, 0, -17.531)
 
-[node name="Counter_Bottom_13" parent="Environment/Kitchen" index="36" unique_id=1205496604 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_13" parent="Environment/Kitchen" index="36" unique_id=1352969903 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0, -17.269)
 
-[node name="Counter_Front_13" parent="Environment/Kitchen" index="37" unique_id=588793703 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_13" parent="Environment/Kitchen" index="37" unique_id=999059050 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0, -17.269)
 
-[node name="Counter_Top_07" parent="Environment/Kitchen" index="38" unique_id=292494971 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_07" parent="Environment/Kitchen" index="38" unique_id=291939680 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0, -17.269)
 
-[node name="Counter_Bottom_14" parent="Environment/Kitchen" index="39" unique_id=809358062 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_14" parent="Environment/Kitchen" index="39" unique_id=2016240338 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, -17.531)
 
-[node name="Counter_Front_14" parent="Environment/Kitchen" index="40" unique_id=1217466348 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_14" parent="Environment/Kitchen" index="40" unique_id=1001293995 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, -17.531)
 
-[node name="Counter_Top_08" parent="Environment/Kitchen" index="41" unique_id=2076572903 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_08" parent="Environment/Kitchen" index="41" unique_id=1150593210 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, -17.531)
 
-[node name="Counter_Bottom_15" parent="Environment/Kitchen" index="42" unique_id=1662779719 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_15" parent="Environment/Kitchen" index="42" unique_id=1237779468 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.5, 0, -17.269)
 
-[node name="Counter_Front_15" parent="Environment/Kitchen" index="43" unique_id=1817115671 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_15" parent="Environment/Kitchen" index="43" unique_id=401119963 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.5, 0, -17.269)
 
-[node name="Counter_Top_09" parent="Environment/Kitchen" index="44" unique_id=1129053216 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_09" parent="Environment/Kitchen" index="44" unique_id=129846566 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.5, 0, -17.269)
 
-[node name="Counter_Bottom_16" parent="Environment/Kitchen" index="45" unique_id=386144533 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_16" parent="Environment/Kitchen" index="45" unique_id=1357671356 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -17.531)
 
-[node name="Counter_Front_16" parent="Environment/Kitchen" index="46" unique_id=319483867 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_16" parent="Environment/Kitchen" index="46" unique_id=1531115048 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -17.531)
 
-[node name="Counter_Top_10" parent="Environment/Kitchen" index="47" unique_id=390281947 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_10" parent="Environment/Kitchen" index="47" unique_id=1546858200 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -17.531)
 
-[node name="PlateStack" parent="Environment/Kitchen" index="48" unique_id=332283245 instance=ExtResource("30_d6in3")]
+[node name="PlateStack" parent="Environment/Kitchen" index="48" unique_id=1339849772 instance=ExtResource("30_d6in3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.73, -17.4)
 
-[node name="PieStand" parent="Environment/Kitchen" index="49" unique_id=79540019 instance=ExtResource("31_j2ktm")]
+[node name="PieStand" parent="Environment/Kitchen" index="49" unique_id=1422522724 instance=ExtResource("31_j2ktm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.73, -17.35)
 
-[node name="CoffeeMachine" parent="Environment/Kitchen" index="50" unique_id=707899157 instance=ExtResource("20_7g7bw")]
+[node name="CoffeeMachine" parent="Environment/Kitchen" index="50" unique_id=985659146 instance=ExtResource("20_7g7bw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 0.73, -24.55)
 
-[node name="TrashCan" parent="Environment/Kitchen" index="51" unique_id=113528901 instance=ExtResource("4_w8vto")]
+[node name="TrashCan" parent="Environment/Kitchen" index="51" unique_id=1419382398 instance=ExtResource("4_w8vto")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -14.6)
 
-[node name="Pantry" type="Node3D" parent="Environment" index="7" unique_id=818388133]
+[node name="Pantry" type="Node3D" parent="Environment" index="7" unique_id=538587128]
 
-[node name="Counter_Bottom_01" parent="Environment/Pantry" index="0" unique_id=445605197 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_01" parent="Environment/Pantry" index="0" unique_id=905698974 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -21)
 
-[node name="Counter_Front_01" parent="Environment/Pantry" index="1" unique_id=108035339 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_01" parent="Environment/Pantry" index="1" unique_id=627045146 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -21)
 
-[node name="Counter_Top_01" parent="Environment/Pantry" index="2" unique_id=913734535 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_01" parent="Environment/Pantry" index="2" unique_id=369407777 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -21)
 
-[node name="Counter_Bottom_02" parent="Environment/Pantry" index="3" unique_id=155906408 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_02" parent="Environment/Pantry" index="3" unique_id=572158318 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -22)
 
-[node name="Counter_Front_02" parent="Environment/Pantry" index="4" unique_id=1770120092 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_02" parent="Environment/Pantry" index="4" unique_id=1344949588 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -22)
 
-[node name="Counter_Top_02" parent="Environment/Pantry" index="5" unique_id=2063582390 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_02" parent="Environment/Pantry" index="5" unique_id=1808982353 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -22)
 
-[node name="Counter_Bottom_03" parent="Environment/Pantry" index="6" unique_id=1975176959 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_03" parent="Environment/Pantry" index="6" unique_id=1107686718 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -23)
 
-[node name="Counter_Front_03" parent="Environment/Pantry" index="7" unique_id=1831661376 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_03" parent="Environment/Pantry" index="7" unique_id=868420255 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -23)
 
-[node name="Counter_Top_03" parent="Environment/Pantry" index="8" unique_id=20660034 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_03" parent="Environment/Pantry" index="8" unique_id=365106139 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -23)
 
-[node name="Counter_Bottom_04" parent="Environment/Pantry" index="9" unique_id=476369943 instance=ExtResource("25_vhuno")]
+[node name="Counter_Bottom_04" parent="Environment/Pantry" index="9" unique_id=140781476 instance=ExtResource("25_vhuno")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -24)
 
-[node name="Counter_Front_04" parent="Environment/Pantry" index="10" unique_id=923825416 instance=ExtResource("26_4uf6q")]
+[node name="Counter_Front_04" parent="Environment/Pantry" index="10" unique_id=977475498 instance=ExtResource("26_4uf6q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -24)
 
-[node name="Counter_Top_04" parent="Environment/Pantry" index="11" unique_id=467970926 instance=ExtResource("27_s1nr5")]
+[node name="Counter_Top_04" parent="Environment/Pantry" index="11" unique_id=736794857 instance=ExtResource("27_s1nr5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.73, 0, -24)
 
-[node name="Fridge" parent="Environment/Pantry" index="12" unique_id=417279315 instance=ExtResource("32_aeuyc")]
+[node name="Fridge" parent="Environment/Pantry" index="12" unique_id=1462592182 instance=ExtResource("32_aeuyc")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.7, 0, -24.45)
 
-[node name="FridgeBody" type="StaticBody3D" parent="Environment/Pantry/Fridge" index="0" unique_id=597426673]
+[node name="FridgeBody" type="StaticBody3D" parent="Environment/Pantry/Fridge" index="0" unique_id=1717826716]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Pantry/Fridge/FridgeBody" index="0" unique_id=1110034952]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Pantry/Fridge/FridgeBody" index="0" unique_id=1150834991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, 0.88, 0)
-shape = SubResource("BoxShape3D_tidh2")
+shape = SubResource("BoxShape3D_2jnq5")
 
-[node name="PlateStack" parent="Environment/Pantry" index="13" unique_id=2073746783 instance=ExtResource("30_d6in3")]
+[node name="PlateStack" parent="Environment/Pantry" index="13" unique_id=1648421760 instance=ExtResource("30_d6in3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.7, 0.73, -21.5)
 
-[node name="RestroomKey" parent="Environment/Pantry" index="14" unique_id=1855144852 node_paths=PackedStringArray("door") instance=ExtResource("22_auopy")]
+[node name="RestroomKey" parent="Environment/Pantry" index="14" unique_id=596340600 node_paths=PackedStringArray("door") instance=ExtResource("22_auopy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.7, 0.73, -24)
 door = NodePath("../../InnerWalls/RestroomDoor")
 
-[node name="Restaurant" type="Node3D" parent="Environment" index="8" unique_id=597262127]
+[node name="Restaurant" type="Node3D" parent="Environment" index="8" unique_id=1577571303]
 
-[node name="Table_01" parent="Environment/Restaurant" index="0" unique_id=318089671 instance=ExtResource("33_2xx4a")]
+[node name="Table_01" parent="Environment/Restaurant" index="0" unique_id=1663664745 instance=ExtResource("33_2xx4a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -17.3)
 
-[node name="Table_02" parent="Environment/Restaurant" index="1" unique_id=1733127582 instance=ExtResource("33_2xx4a")]
+[node name="Table_02" parent="Environment/Restaurant" index="1" unique_id=279659415 instance=ExtResource("33_2xx4a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -22)
 
-[node name="Table_03" parent="Environment/Restaurant" index="2" unique_id=36551724 instance=ExtResource("33_2xx4a")]
+[node name="Table_03" parent="Environment/Restaurant" index="2" unique_id=2064571462 instance=ExtResource("33_2xx4a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -17.3)
 
-[node name="Table_04" parent="Environment/Restaurant" index="3" unique_id=1311454601 instance=ExtResource("33_2xx4a")]
+[node name="Table_04" parent="Environment/Restaurant" index="3" unique_id=1272433013 instance=ExtResource("33_2xx4a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -22)
 
-[node name="PottedPlant" parent="Environment/Restaurant" index="4" unique_id=1021801905 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant" parent="Environment/Restaurant" index="4" unique_id=1668671147 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -24.4)
 
-[node name="PottedPlant2" parent="Environment/Restaurant" index="5" unique_id=2020864091 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant2" parent="Environment/Restaurant" index="5" unique_id=1216362777 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -24.4)
 
-[node name="Office" type="Node3D" parent="Environment" index="9" unique_id=1165922178]
+[node name="Office" type="Node3D" parent="Environment" index="9" unique_id=1059950786]
 
-[node name="Table_01" parent="Environment/Office" index="0" unique_id=1553245580 instance=ExtResource("33_2xx4a")]
+[node name="Table_01" parent="Environment/Office" index="0" unique_id=1309939948 instance=ExtResource("33_2xx4a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0, -19.5)
 
-[node name="PantryKey" parent="Environment/Office" index="1" unique_id=1884281688 node_paths=PackedStringArray("door") instance=ExtResource("22_auopy")]
+[node name="PantryKey" parent="Environment/Office" index="1" unique_id=1092270808 node_paths=PackedStringArray("door") instance=ExtResource("22_auopy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0.78, -19.5)
 door = NodePath("../../InnerWalls/PantryDoor")
 
-[node name="CoatStand" parent="Environment/Office" index="2" unique_id=918795439 instance=ExtResource("23_7bkpb")]
+[node name="CoatStand" parent="Environment/Office" index="2" unique_id=1919791098 instance=ExtResource("23_7bkpb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, -14.6)
 
-[node name="PottedPlant" parent="Environment/Office" index="3" unique_id=670441191 instance=ExtResource("3_qjftr")]
+[node name="PottedPlant" parent="Environment/Office" index="3" unique_id=327133831 instance=ExtResource("3_qjftr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, -24.4)
 
-[node name="TrashCan" parent="Environment/Office" index="4" unique_id=1112469727 instance=ExtResource("4_w8vto")]
+[node name="TrashCan" parent="Environment/Office" index="4" unique_id=451102732 instance=ExtResource("4_w8vto")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -16.5)
 
-[node name="Restroom" type="Node3D" parent="Environment" index="10" unique_id=800995678]
+[node name="Restroom" type="Node3D" parent="Environment" index="10" unique_id=1859715264]
 
-[node name="Toilet" parent="Environment/Restroom" index="0" unique_id=2022584060 instance=ExtResource("34_jydb3")]
+[node name="Toilet" parent="Environment/Restroom" index="0" unique_id=1513210423 instance=ExtResource("34_jydb3")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 0, -24.5)
 
-[node name="RestroomSink" parent="Environment/Restroom" index="1" unique_id=834809804 instance=ExtResource("35_yfdcj")]
+[node name="RestroomSink" parent="Environment/Restroom" index="1" unique_id=466853815 instance=ExtResource("35_yfdcj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.63, 0, -17)
 
-[node name="RestroomSink2" parent="Environment/Restroom" index="2" unique_id=1448205458 instance=ExtResource("35_yfdcj")]
+[node name="RestroomSink2" parent="Environment/Restroom" index="2" unique_id=1365149364 instance=ExtResource("35_yfdcj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.63, 0, -18.2)
 
 [node name="Goal" parent="." index="5"]
@@ -981,7 +992,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, -19.5)
 
 [node name="CollisionShape3D" parent="ToiiletSafeZone" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("BoxShape3D_iovfx")
+shape = SubResource("BoxShape3D_0kkiu")
 
 [node name="GameOverScreen" parent="." index="9"]
 visible = false
@@ -989,125 +1000,128 @@ visible = false
 [node name="WinScreen" parent="." index="10"]
 visible = false
 
-[node name="PatrolPaths" type="Node3D" parent="." index="11" unique_id=1234599868]
+[node name="PauseMenu" parent="." index="11"]
+visible = false
 
-[node name="ReceptionistPath" type="Node3D" parent="PatrolPaths" index="0" unique_id=1579432037]
+[node name="PatrolPaths" type="Node3D" parent="." index="12" unique_id=1160239833]
 
-[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/ReceptionistPath" index="0" unique_id=2111051755]
+[node name="ReceptionistPath" type="Node3D" parent="PatrolPaths" index="0" unique_id=2086644230]
+
+[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/ReceptionistPath" index="0" unique_id=120709778]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0, -9)
 
-[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/ReceptionistPath" index="1" unique_id=457119054]
+[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/ReceptionistPath" index="1" unique_id=794576938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -9)
 
-[node name="BellhopPath" type="Node3D" parent="PatrolPaths" index="1" unique_id=813170608]
+[node name="BellhopPath" type="Node3D" parent="PatrolPaths" index="1" unique_id=537727459]
 
-[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/BellhopPath" index="0" unique_id=254617785]
+[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/BellhopPath" index="0" unique_id=1069210888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -4.6)
 
-[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/BellhopPath" index="1" unique_id=1781669871]
+[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/BellhopPath" index="1" unique_id=413570655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -4.6)
 
-[node name="Waypoint3" type="Marker3D" parent="PatrolPaths/BellhopPath" index="2" unique_id=437758271]
+[node name="Waypoint3" type="Marker3D" parent="PatrolPaths/BellhopPath" index="2" unique_id=1611407745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -9.1)
 
-[node name="Waypoint4" type="Marker3D" parent="PatrolPaths/BellhopPath" index="3" unique_id=632836692]
+[node name="Waypoint4" type="Marker3D" parent="PatrolPaths/BellhopPath" index="3" unique_id=1773902432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -9.1)
 
-[node name="PorterPath" type="Node3D" parent="PatrolPaths" index="2" unique_id=1449209431]
+[node name="PorterPath" type="Node3D" parent="PatrolPaths" index="2" unique_id=1074743010]
 
-[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/PorterPath" index="0" unique_id=1192298490]
+[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/PorterPath" index="0" unique_id=1081085730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, -12)
 
-[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/PorterPath" index="1" unique_id=2136054422]
+[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/PorterPath" index="1" unique_id=862889159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, -12)
 
-[node name="RestaurantWaiterPath" type="Node3D" parent="PatrolPaths" index="3" unique_id=5759816]
+[node name="RestaurantWaiterPath" type="Node3D" parent="PatrolPaths" index="3" unique_id=1667554130]
 
-[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/RestaurantWaiterPath" index="0" unique_id=1139043642]
+[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/RestaurantWaiterPath" index="0" unique_id=1229090527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -19.65)
 
-[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/RestaurantWaiterPath" index="1" unique_id=1998675979]
+[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/RestaurantWaiterPath" index="1" unique_id=307773906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -19.65)
 
-[node name="Waypoint3" type="Marker3D" parent="PatrolPaths/RestaurantWaiterPath" index="2" unique_id=1420125458]
+[node name="Waypoint3" type="Marker3D" parent="PatrolPaths/RestaurantWaiterPath" index="2" unique_id=875271019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -15)
 
-[node name="Waypoint4" type="Marker3D" parent="PatrolPaths/RestaurantWaiterPath" index="3" unique_id=1323324654]
+[node name="Waypoint4" type="Marker3D" parent="PatrolPaths/RestaurantWaiterPath" index="3" unique_id=1470472543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -15)
 
-[node name="Cook1Path" type="Node3D" parent="PatrolPaths" index="4" unique_id=1966816395]
+[node name="Cook1Path" type="Node3D" parent="PatrolPaths" index="4" unique_id=1467577884]
 
-[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/Cook1Path" index="0" unique_id=773332853]
+[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/Cook1Path" index="0" unique_id=1547789335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -15.4)
 
-[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/Cook1Path" index="1" unique_id=1394695272]
+[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/Cook1Path" index="1" unique_id=171018957]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -15.4)
 
-[node name="Waypoint3" type="Marker3D" parent="PatrolPaths/Cook1Path" index="2" unique_id=1617684431]
+[node name="Waypoint3" type="Marker3D" parent="PatrolPaths/Cook1Path" index="2" unique_id=1703492295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -19.4)
 
-[node name="Waypoint4" type="Marker3D" parent="PatrolPaths/Cook1Path" index="3" unique_id=71601343]
+[node name="Waypoint4" type="Marker3D" parent="PatrolPaths/Cook1Path" index="3" unique_id=1669675772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -19.4)
 
-[node name="Cook2Path" type="Node3D" parent="PatrolPaths" index="5" unique_id=1713392049]
+[node name="Cook2Path" type="Node3D" parent="PatrolPaths" index="5" unique_id=1898931819]
 
-[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/Cook2Path" index="0" unique_id=820588297]
+[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/Cook2Path" index="0" unique_id=553666526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -22.6)
 
-[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/Cook2Path" index="1" unique_id=2107260550]
+[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/Cook2Path" index="1" unique_id=2040341087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, -22.6)
 
-[node name="Waypoint3" type="Marker3D" parent="PatrolPaths/Cook2Path" index="2" unique_id=2048817016]
+[node name="Waypoint3" type="Marker3D" parent="PatrolPaths/Cook2Path" index="2" unique_id=1385466201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -19.6)
 
-[node name="Waypoint4" type="Marker3D" parent="PatrolPaths/Cook2Path" index="3" unique_id=1556431238]
+[node name="Waypoint4" type="Marker3D" parent="PatrolPaths/Cook2Path" index="3" unique_id=140157227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, -22.6)
 
-[node name="ManagerPath" type="Node3D" parent="PatrolPaths" index="6" unique_id=662242302]
+[node name="ManagerPath" type="Node3D" parent="PatrolPaths" index="6" unique_id=299528041]
 
-[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/ManagerPath" index="0" unique_id=1977862561]
+[node name="Waypoint1" type="Marker3D" parent="PatrolPaths/ManagerPath" index="0" unique_id=464912556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -15.4)
 
-[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/ManagerPath" index="1" unique_id=329167365]
+[node name="Waypoint2" type="Marker3D" parent="PatrolPaths/ManagerPath" index="1" unique_id=1384391151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -23.8)
 
-[node name="Receptionist" parent="." index="12" unique_id=1899891811 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
+[node name="Receptionist" parent="." index="13" unique_id=2130613141 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0, -9)
 patrol_path = NodePath("../PatrolPaths/ReceptionistPath")
 speed = 2.5
 
-[node name="Bellhop" parent="." index="13" unique_id=349199445 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
+[node name="Bellhop" parent="." index="14" unique_id=1595184579 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -4.6)
 patrol_path = NodePath("../PatrolPaths/BellhopPath")
 speed = 3.2
 
-[node name="Porter" parent="." index="14" unique_id=1350491059 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
+[node name="Porter" parent="." index="15" unique_id=1359973297 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, -12)
 patrol_path = NodePath("../PatrolPaths/PorterPath")
 speed = 3.5
 
-[node name="RestaurantWaiter" parent="." index="15" unique_id=834432983 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
+[node name="RestaurantWaiter" parent="." index="16" unique_id=46335181 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -19.65)
 patrol_path = NodePath("../PatrolPaths/RestaurantWaiterPath")
 
-[node name="Cook1" parent="." index="16" unique_id=427104143 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
+[node name="Cook1" parent="." index="17" unique_id=227811779 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -15.4)
 patrol_path = NodePath("../PatrolPaths/Cook1Path")
 speed = 3.2
 outfit = 1
 
-[node name="Cook2" parent="." index="17" unique_id=1117257548 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
+[node name="Cook2" parent="." index="18" unique_id=609912322 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -22.6)
 patrol_path = NodePath("../PatrolPaths/Cook2Path")
 speed = 3.2
 outfit = 1
 
-[node name="Manager" parent="." index="18" unique_id=998974746 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
+[node name="Manager" parent="." index="19" unique_id=1459343689 node_paths=PackedStringArray("patrol_path") instance=ExtResource("36_ajfpe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -15.4)
 patrol_path = NodePath("../PatrolPaths/ManagerPath")
 speed = 2.5
 
-[node name="OverviewCamera" type="Camera3D" parent="." index="19" unique_id=300616939]
+[node name="OverviewCamera" type="Camera3D" parent="." index="20" unique_id=319514655]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 38.63703, -1.6472378)
 projection = 1
 size = 31.0
