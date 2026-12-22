@@ -767,8 +767,8 @@ def draw_waiter(p):
     # Pencil moustache and a small pursed mouth.
     p.prism_xz([(-0.075, 1.29), (0.075, 1.29), (0.06, 1.302), (-0.06, 1.302)], y, y + 0.012, "black")
     p.box((0.045, 0.012, 0.012), (0, y + 0.005, 1.255), "red_deep")
-    # Slicked-back black hair under the cap.
-    p.box((0.31, 0.29, 0.04), (0, -0.005, 1.55), "black")
+    # Slicked-back black hair under the cap, its front just proud of the forehead.
+    p.box((0.31, 0.293, 0.04), (0, -0.0035, 1.55), "black")
     p.box((0.3, 0.05, 0.22), (0, -0.13, 1.44), "black")
     for sx in (-1, 1):
         p.box((0.02, 0.07, 0.11), (sx * 0.152, -0.03, 1.42), "black")

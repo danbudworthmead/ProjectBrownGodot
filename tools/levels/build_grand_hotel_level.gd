@@ -43,7 +43,9 @@ func build() -> void:
 	var marble := checker_material(Color("#c7dcd0"), Color("#9babb2"), 1.0)
 	room_floor(ground, "LobbyFloor", -14, -3, 14, -10, marble)
 	room_floor(ground, "HallwayFloor", -14, -10, 14, -14, colour_material(CARPET_RED))
-	room_floor(ground, "KitchenFloor", -14, -14, -4, -25, colour_material(KITCHEN_TILE))
+	# The kitchen is L-shaped, round the pantry in its back corner.
+	room_floor(ground, "KitchenFloor", -14, -14, -4, -20, colour_material(KITCHEN_TILE))
+	room_floor(ground, "KitchenFloorBack", -10, -20, -4, -25, colour_material(KITCHEN_TILE))
 	room_floor(ground, "PantryFloor", -14, -20, -10, -25, colour_material(CONCRETE))
 	room_floor(ground, "RestaurantFloor", -4, -14, 6, -25, colour_material(WOOD))
 	room_floor(ground, "OfficeFloor", 6, -14, 10, -25, colour_material(CARPET_BLUE))

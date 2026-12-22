@@ -311,8 +311,9 @@ def booth_seat():
     # Kick plinth and seat box.
     p.box((w - 0.04, 0.5, 0.1), (0, 0.02, 0.05), "black")
     p.box((w, 0.5, 0.32), (0, 0.05, 0.26), {"top": "red", "side": "red_dark"})
-    # Chrome piping along the seat front.
-    p.box((w, 0.03, 0.04), (0, 0.3, 0.4), "chrome_light")
+    # Chrome piping along the seat front, a little proud of the seat box on every side so
+    # the two do not z-fight.
+    p.box((w + 0.01, 0.03, 0.044), (0, 0.3, 0.402), "chrome_light")
     # Cushion.
     p.box((w - 0.06, 0.46, 0.08), (0, 0.05, 0.46), {"top": "red", "side": "red_dark"}, bevel=0.03)
     # Backrest: dark core with tufted pleats standing proud of it.
@@ -399,11 +400,12 @@ def diner_counter():
     # Body: front face at y = +0.3, top overhangs to +0.4 for knees.
     p.box((w, 0.7, 0.9), (0, -0.05, 0.45), {"front": "cream", "side": "cream", "back": "chrome_dark",
                                            "top": "cream"})
-    # Black kick plate, chrome stripes and a red band on the front.
-    p.box((w, 0.03, 0.12), (0, 0.31, 0.06), "black")
-    p.box((w, 0.025, 0.025), (0, 0.31, 0.62), "chrome_light")
+    # Black kick plate, chrome stripes and a red band on the front. They sit on the face of
+    # the body (y = 0.3), not sunk into it, or their ends would z-fight with its ends.
+    p.box((w, 0.025, 0.12), (0, 0.3125, 0.06), "black")
+    p.box((w, 0.0225, 0.025), (0, 0.31125, 0.62), "chrome_light")
     p.box((w, 0.02, 0.09), (0, 0.31, 0.68), {"front": "red", "side": "red_dark", "top": "red_dark"})
-    p.box((w, 0.025, 0.025), (0, 0.31, 0.74), "chrome_light")
+    p.box((w, 0.0225, 0.025), (0, 0.31125, 0.74), "chrome_light")
     # Top: chrome edge band with an inset mint formica surface.
     p.box((w, 0.8, 0.05), (0, 0, 0.925), {"side": "chrome_light", "top": "chrome_light", "bottom": "chrome_dark"})
     p.box((w, 0.76, 0.02), (0, 0, 0.96), {"top": "mint", "side": "mint_edge"})

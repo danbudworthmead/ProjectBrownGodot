@@ -210,10 +210,11 @@ func build_inner_walls() -> void:
 			5: "wall_straight_inner", 7: "wall_door_inner"}
 	for x in row:
 		place(STRUCT % row[x], walls, Vector3(x, 0, -10), 180)
-	# Partition between the kitchen and the restroom, at x = 4.
-	place(STRUCT % "wall_straight_inner", walls, Vector3(4, 0, -11), 90)
-	place(STRUCT % "wall_straight_inner", walls, Vector3(4, 0, -13), 90)
-	place(STRUCT % "wall_straight_inner_half_01", walls, Vector3(4, 0, -15), 90)
+	# Partition between the kitchen and the restroom, at x = 4. Sunk 3 mm, so its top does
+	# not z-fight with the wall it runs into.
+	place(STRUCT % "wall_straight_inner", walls, Vector3(4, -0.003, -11), 90)
+	place(STRUCT % "wall_straight_inner", walls, Vector3(4, -0.003, -13), 90)
+	place(STRUCT % "wall_straight_inner_half_01", walls, Vector3(4, -0.003, -15), 90)
 
 	place("res://scenes/interactables/door_02.tscn", walls, Vector3(0.5, 0, -10), 0, "KitchenDoor")
 	# Locked until the player picks up the key in the kitchen (see build_kitchen).

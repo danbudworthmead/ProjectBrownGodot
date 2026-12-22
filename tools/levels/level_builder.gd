@@ -45,6 +45,10 @@ const WOOD := Color("#a77b5b")
 const CONCRETE := Color("#7f708a")
 const LINO := Color("#4d65b4")
 
+## How far walls along Z are sunk into the ground, in metres. Where they meet a wall along
+## X the two overlap, and with their tops level they would z-fight.
+const WALL_Z_SINK := 0.003
+
 ## The scene this script writes, and the name of its root node.
 var out_path: String
 var root_name: String
@@ -248,15 +252,15 @@ func wall_x(parent: Node, z: int, x0: int, x1: int, pieces := {}) -> void:
 func wall_z(parent: Node, x: int, z0: int, z1: int, pieces := {}) -> void:
 	var z := z0
 	if absi(z0) % 2 == 1:
-		place(STRUCT % "wall_straight_inner_half_01", parent, Vector3(x, 0, z0 - 1), 90)
+		place(STRUCT % "wall_straight_inner_half_01", parent, Vector3(x, -WALL_Z_SINK, z0 - 1), 90)
 		z -= 1
 	while z - 2 >= z1:
 		var kind: String = pieces.get(z - 1, "wall_straight_inner")
 		if kind != "":
-			place(STRUCT % kind, parent, Vector3(x, 0, z - 1), 90)
+			place(STRUCT % kind, parent, Vector3(x, -WALL_Z_SINK, z - 1), 90)
 		z -= 2
 	if z - 1 == z1:
-		place(STRUCT % "wall_straight_inner_half_01", parent, Vector3(x, 0, z1), 90)
+		place(STRUCT % "wall_straight_inner_half_01", parent, Vector3(x, -WALL_Z_SINK, z1), 90)
 
 
 ## A door in a "wall_door_inner" piece centred at x on a wall along X at z.
