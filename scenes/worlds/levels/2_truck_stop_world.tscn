@@ -428,6 +428,7 @@ size = Vector3(0.5, 3, 36)
 
 [node name="TruckStopWorld" unique_id=1809970675 instance=ExtResource("1_base")]
 next_level = "res://scenes/worlds/levels/3_night_shift_world.tscn"
+song = &"truck_stop"
 
 [node name="Environment" parent="." index="4"]
 navigation_mesh = SubResource("NavigationMesh_xp1oh")

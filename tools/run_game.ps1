@@ -31,6 +31,9 @@ $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $godotArgs = @("--path", $projectRoot, "--windowed", "--resolution", $Size, "--quit-after", $Frames) + $Extra
 if ($Scene) { $godotArgs += $Scene }
 
+# Out of sight, out of earshot: a run on the hidden desktop would still be heard.
+if (-not $Visible) { $godotArgs = @("--audio-driver", "Dummy") + $godotArgs }
+
 if ($Visible) {
 	$output = & $Godot @godotArgs 2>&1 | ForEach-Object { "$_" }
 } else {

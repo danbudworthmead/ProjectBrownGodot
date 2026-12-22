@@ -56,6 +56,9 @@ $godotArgs = @(
 	"--"
 ) + $userArgs
 
+# Out of sight, out of earshot: a run on the hidden desktop would still be heard.
+if (-not $Visible) { $godotArgs = @("--audio-driver", "Dummy") + $godotArgs }
+
 if ($Visible) {
 	$output = & $Godot @godotArgs 2>&1 | ForEach-Object { "$_" }
 } else {

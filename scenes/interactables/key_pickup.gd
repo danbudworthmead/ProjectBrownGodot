@@ -75,5 +75,6 @@ func _on_body_entered(_body: Node3D) -> void:
 	# The collision mask only includes the Player layer, so any body here is the player.
 	if door and door.has_method("unlock"):
 		door.unlock()
+	Sounds.play(&"key_pickup")
 	picked_up.emit()
 	queue_free()

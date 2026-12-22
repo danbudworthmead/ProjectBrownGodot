@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cmxw5b0khryow"]
+[gd_scene load_steps=13 format=3 uid="uid://cmxw5b0khryow"]
 
 [ext_resource type="Script" uid="uid://bxkhn4co2x57" path="res://scenes/worlds/world.gd" id="1_yknjy"]
 [ext_resource type="PackedScene" uid="uid://caikkcx8w556v" path="res://scenes/camera/camera_rig.tscn" id="2_7v435"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over_screen.tscn" id="12_gover"]
 [ext_resource type="PackedScene" path="res://scenes/ui/win_screen.tscn" id="13_win"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause"]
+[ext_resource type="Script" path="res://scenes/audio/level_sound.gd" id="15_sound"]
 
 [sub_resource type="Environment" id="Environment_2bcw3"]
 tonemap_mode = 2
@@ -77,6 +78,9 @@ shape = SubResource("BoxShape3D_w3yfk")
 [node name="WinScreen" parent="." instance=ExtResource("13_win")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("14_pause")]
+
+[node name="LevelSound" type="Node" parent="."]
+script = ExtResource("15_sound")
 
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
 [connection signal="body_entered" from="Start" to="." method="_on_start_body_entered"]

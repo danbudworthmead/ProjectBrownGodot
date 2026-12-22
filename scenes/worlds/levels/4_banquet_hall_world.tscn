@@ -401,6 +401,7 @@ _surfaces = [{
 
 [node name="BanquetHallWorld" unique_id=154595575 instance=ExtResource("1_base")]
 next_level = "res://scenes/worlds/levels/5_grand_hotel_world.tscn"
+song = &"banquet_hall"
 
 [node name="Environment" parent="." index="4"]
 navigation_mesh = SubResource("NavigationMesh_t1b8s")

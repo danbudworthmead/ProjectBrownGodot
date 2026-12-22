@@ -3,6 +3,8 @@ class_name World extends Node3D
 
 ## Emitted once, when a guard in this world catches the player.
 signal game_over
+## Emitted once, when the player first reaches the Goal.
+signal goal_reached
 ## Emitted once, when the player gets back to Start after reaching the Goal.
 signal won
 
@@ -12,6 +14,8 @@ const GUARD_GROUP := &"guards"
 
 ## The level the win screen moves on to. Leave empty to replay this one.
 @export_file("*.tscn") var next_level := ""
+## The level's music: a song from tools/audio/music.py.
+@export var song := &"diner"
 
 
 var has_reached_goal: bool = false
@@ -32,7 +36,10 @@ func _ready() -> void:
 
 func _on_goal_body_entered(_body: Node3D) -> void:
 	print("Player entered goal")
+	if has_reached_goal:
+		return
 	has_reached_goal = true
+	goal_reached.emit()
 
 
 func _on_start_body_entered(_body: Node3D) -> void:

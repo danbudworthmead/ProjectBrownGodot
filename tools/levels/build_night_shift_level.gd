@@ -32,6 +32,7 @@ func _init() -> void:
 	out_path = OUT
 	root_name = "NightShiftWorld"
 	next_level = NEXT
+	song = &"night_shift"
 
 
 func build() -> void:

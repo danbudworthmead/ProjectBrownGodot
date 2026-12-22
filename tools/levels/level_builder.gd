@@ -1,6 +1,6 @@
 extends SceneTree
 ## Shared helpers for the scripts that build levels 2 to 5 from code. Each level script
-## extends this file, sets `out_path`, `root_name` and `next_level` in _init(), and fills
+## extends this file, sets `out_path`, `root_name`, `next_level` and `song` in _init(), and fills
 ## in build(). Run one with:
 ##
 ##   & C:\Godot\Godot_v4.8-stable_win64_console.exe --headless --path . -s tools/levels/build_<level>.gd
@@ -62,6 +62,8 @@ var out_path: String
 var root_name: String
 ## The level the win screen moves on to (World.next_level). Empty replays this one.
 var next_level := ""
+## The level's music (World.song).
+var song := &"diner"
 
 var level: Node3D
 var env: NavigationRegion3D
@@ -84,6 +86,7 @@ func _initialize() -> void:
 	await process_frame
 	env = level.get_node("Environment")
 	level.next_level = next_level
+	level.song = song
 
 	build()
 	WindowPlacer.add_to(self, rooms.values())

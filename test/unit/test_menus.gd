@@ -84,7 +84,7 @@ func test_pause_menu_stays_shut_over_an_end_screen() -> void:
 func test_only_a_moving_mouse_changes_the_focused_button() -> void:
 	var menu := _main_menu()
 	var play: Button = menu.main_list.get_child(0)
-	var quit: Button = menu.main_list.get_child(2)
+	var quit: Button = menu.main_list.get_child(3)
 	var motion := InputEventMouseMotion.new()
 	quit.mouse_entered.emit()
 	quit.gui_input.emit(motion)

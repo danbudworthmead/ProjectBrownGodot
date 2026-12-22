@@ -43,9 +43,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
+		Sounds.play(&"ui_select")
 		restart()
 	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		Sounds.play(&"ui_back")
 		go_to_main_menu()
 
 

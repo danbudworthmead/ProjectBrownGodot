@@ -67,6 +67,14 @@ const STARE_DISTANCE := 8.0
 ## Gap kept between the hand and the tabletop.
 const HAND_HEIGHT := 0.045
 const FORK_LENGTH := 0.12
+## How high each one's voice is.
+const VOICES := {
+	Look.TRUCKER: 0.72, Look.GRANNY: 1.15, Look.SALESMAN: 0.85, Look.TEEN: 1.05,
+	Look.KID: 1.45, Look.SOCIALITE: 1.22, Look.GENT: 0.8, Look.NIGHTHAWK: 0.76,
+}
+## How many of the times they could say something they do, so a full room isn't a racket.
+const CALL_CHANCE := 0.4
+const GASP_CHANCE := 0.5
 ## The front of the mouth, from the neck joint.
 const MOUTH := Vector3(0.0, 0.09, -0.17)
 
@@ -129,6 +137,7 @@ var _state_length := 0.0
 var _beat := Beat.BITE
 var _beat_time := 0.0
 var _bitten := false
+var _sipped := false
 var _chat_yaw := 0.0
 ## 0 to 1 while a dish is in the air, -1 when none is.
 var _flight := -1.0
@@ -159,6 +168,8 @@ func _process(delta: float) -> void:
 func step(delta: float) -> void:
 	_time += delta
 	var commotion := _find_commotion()
+	if commotion and _stare == 0.0 and randf() < GASP_CHANCE:
+		_say(&"customer_gasp")
 	_stare = move_toward(_stare, 1.0 if commotion else 0.0, delta * 4.0)
 	if commotion == null:
 		_state_time += delta
@@ -208,6 +219,8 @@ func _advance_state(delta: float) -> void:
 		State.READING:
 			if ended:
 				_enter(State.CALLING)
+				if randf() < CALL_CHANCE:
+					_say(&"customer_call")
 		State.CALLING:
 			if wants_service():
 				var waiter := _find_waiter()
@@ -237,6 +250,7 @@ func _start_beat(beat: Beat) -> void:
 	_beat = beat
 	_beat_time = 0.0
 	_bitten = false
+	_sipped = false
 	_chat_yaw = deg_to_rad(_rng.randf_range(-45.0, 45.0))
 
 
@@ -246,11 +260,16 @@ func _advance_beat(delta: float) -> void:
 	if _beat == Beat.BITE and t >= 0.6 and not _bitten:
 		_bitten = true
 		food_left = maxf(food_left - 1.0 / BITES, 0.0)
+		Sounds.play_at(&"munch" if dish == Dish.BURGER else &"cutlery", self)
+	if _beat == Beat.SIP and t >= 0.45 and not _sipped:
+		_sipped = true
+		Sounds.play_at(&"slurp", self)
 	if t < 1.0:
 		return
 	if food_left <= 0.01:
 		food_left = 0.0
 		_enter(State.FULL)
+		_say(&"customer_mm")
 	elif _beat != Beat.BITE or _rng.randf() < 0.55:
 		_start_beat(Beat.BITE)
 	elif drink != Drink.NONE and _rng.randf() < 0.5:
@@ -266,11 +285,18 @@ func _advance_flight(delta: float) -> void:
 	if _flight < 1.0:
 		return
 	_flight = -1.0
+	if not _clearing:
+		Sounds.play_at(&"plate_down", self)
 	if _clearing:
 		_clearing = false
 		_clearing_waiter = null
 		_dish.visible = false
 		_enter(State.READING)
+
+
+## Makes a noise in their own voice.
+func _say(sound: StringName) -> void:
+	Sounds.play_at(sound, self, EYE_HEIGHT, 0.0, VOICES[look])
 
 
 ## The nearest waiter near enough to serve them, if he's calmly on his round.

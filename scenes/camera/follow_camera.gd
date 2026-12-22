@@ -56,6 +56,11 @@ func is_peeking() -> bool:
 	return not _windows.is_empty()
 
 
+## The window he's looking in at, or null.
+func get_window_peeked() -> PeekWindow:
+	return _windows.back() if is_peeking() else null
+
+
 func _move_camera(delta: float) -> void:
 	if is_peeking():
 		var view := room_view(_windows.back().get_view_bounds())

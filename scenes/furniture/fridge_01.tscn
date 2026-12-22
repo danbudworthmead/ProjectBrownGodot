@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=4 uid="uid://bnf2l2tj8w6co"]
+[gd_scene load_steps=6 format=4 uid="uid://bnf2l2tj8w6co"]
 
 [ext_resource type="Texture2D" uid="uid://b2pb7ym0q328y" path="res://assets_resurrect-64-1x.png" id="1_65fgh"]
+[ext_resource type="Script" path="res://scenes/audio/sound_loop.gd" id="9_loop"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_quyma"]
 resource_name = "Mat"
@@ -45,3 +46,8 @@ shadow_mesh = SubResource("ArrayMesh_fx7lx")
 [node name="Fridge_01" type="MeshInstance3D"]
 mesh = SubResource("ArrayMesh_s8yog")
 skeleton = NodePath("")
+
+[node name="SoundLoop" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+script = ExtResource("9_loop")
+sound = &"fridge"

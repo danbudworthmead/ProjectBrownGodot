@@ -7,6 +7,9 @@ extends Node3D
 ## he's moving, swings his legs and arms in step with the distance covered, and bobs. Standing
 ## still, he breathes and glances nervously from side to side.
 
+## A foot has come down: the left or the right.
+signal stepped(left: bool)
+
 ## Radians of walk cycle per metre travelled. One full cycle is two steps.
 @export var stride_rate := 4.5
 ## Furthest the legs swing from vertical, in degrees.
@@ -57,7 +60,12 @@ func animate(velocity: Vector3, delta: float) -> void:
 		global_rotation.y = lerp_angle(global_rotation.y, target_yaw, 1.0 - exp(-turn_speed * delta))
 
 	walk_blend = move_toward(walk_blend, 1.0 if moving else 0.0, delta * 6.0)
-	_phase = fmod(_phase + speed * stride_rate * delta, TAU)
+	var phase := _phase + speed * stride_rate * delta
+	# A foot lands each time the legs are furthest apart, twice a cycle.
+	var step := floori(phase / PI + 0.5)
+	if step != floori(_phase / PI + 0.5):
+		stepped.emit(step % 2 == 0)
+	_phase = fmod(phase, TAU)
 	_idle_time += delta
 
 	var swing := sin(_phase) * deg_to_rad(leg_swing_degrees) * walk_blend

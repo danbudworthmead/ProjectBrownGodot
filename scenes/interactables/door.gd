@@ -35,6 +35,8 @@ const SHUT_ANGLE := 0.5
 const PUSH_SIDE_TOLERANCE := 5.0
 ## The fastest the panel moves to keep clear of someone pushing it, in degrees per second.
 const PUSH_MAX_SPEED := 720.0
+## Leave a locked door alone for this many seconds and it rattles again when tried.
+const RATTLE_REST := 0.5
 
 ## The panel, turned about its own origin (the hinge) around Y.
 @export var physics_door: Node3D
@@ -102,6 +104,8 @@ var _target := 0.0
 ## body on the +Z side), -1 the other way.
 var _side := 1.0
 var _clear_time := 0.0
+## When someone was last pushing on the locked door, in seconds.
+var _tried_at := -INF
 ## Nodes _apply_mark() added, so it can take them away again. Never saved.
 var _mark_nodes: Array[Node] = []
 var _glow: OmniLight3D
@@ -139,6 +143,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_clear_time = 0.0
 
+	var was_shut := is_shut()
 	var opening := _target > _open
 	var rate := open_rate if opening else close_rate
 	var min_speed := open_min_speed if opening else close_min_speed
@@ -148,11 +153,23 @@ func _physics_process(delta: float) -> void:
 	if need > _open:
 		_open = move_toward(_open, need, PUSH_MAX_SPEED * delta)
 	_open = clampf(_open, 0.0, max_open_degrees)
+	if is_shut() != was_shut:
+		_sound_swing()
 	_apply_angle()
 
 
 func unlock() -> void:
+	if locked:
+		Sounds.play_at(&"door_unlock", self)
 	locked = false
+
+
+## Someone's trying the door while it's locked. Called for as long as they push on it.
+func rattle() -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now > _tried_at + RATTLE_REST:
+		Sounds.play_at(&"door_locked", self)
+	_tried_at = now
 
 
 ## How far the door is open, in degrees: positive when the far edge has swung towards
@@ -163,6 +180,13 @@ func get_open_angle() -> float:
 
 func is_shut() -> bool:
 	return _open < SHUT_ANGLE
+
+
+func _sound_swing() -> void:
+	Sounds.play_at(&"door_shut" if is_shut() else &"door_open", self)
+	# The glass door is the front door, with a bell over it.
+	if see_through and not is_shut():
+		Sounds.play_at(&"door_bell", self, 2.0)
 
 
 ## While the door is shut it swings away from whoever needs it open most.
@@ -224,6 +248,7 @@ func _apply_lock() -> void:
 	if locked and _lock_blocker == null:
 		_lock_blocker = StaticBody3D.new()
 		_lock_blocker.name = "LockBlocker"
+		_lock_blocker.add_to_group(PlayerSounds.LOCK_BLOCKERS)
 		_lock_blocker.collision_layer = 1  # Environment
 		_lock_blocker.collision_mask = 0
 		var shape := CollisionShape3D.new()

@@ -435,6 +435,7 @@ size = Vector3(0.5, 3, 40)
 
 [node name="NightShiftWorld" unique_id=1547998785 instance=ExtResource("1_base")]
 next_level = "res://scenes/worlds/levels/4_banquet_hall_world.tscn"
+song = &"night_shift"
 
 [node name="Environment" parent="." index="4"]
 navigation_mesh = SubResource("NavigationMesh_mh7yk")

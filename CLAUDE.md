@@ -43,6 +43,8 @@ Tests use [GUT](https://github.com/bitwes/Gut) 9.7.1 (`addons/gut`, configured b
 - `test/scenes/test_peek_windows.gd` checks that levels 1 to 5 have only two or three open windows each, that each shows its own room and can be walked up to, and that one of them shows a key.
 - `test/scenes/test_z_fighting.gd` checks every level in `scenes/worlds/levels/` (it scans the folder) for overlapping surfaces in the same plane that the player could see flicker. `ZFightFinder` (`test/helpers/z_fight_finder.gd`) does the work on the CPU, and skips overlaps that are culled, buried or the same colour. Failures are grouped by the model or scene at fault, so fix the source: the prop/character scripts in `tools/blender/` or the level builders. Keep layered surfaces at least 2 mm apart.
 
+- `test/unit/test_sounds.gd` checks that `Sounds.SOUNDS`/`LOOPS` and the files in `assets/audio` match, the volume settings, and who makes a noise when. `test/integration/test_guard_sounds.gd` checks muffling, the player's ears and the chase music. `test/scenes/test_level_sound.gd` checks each level's song and floors: a new kind of room floor has to go in `Sounds.FLOORS`.
+
 GUT fails a test on any engine error logged during it. Level loads log the stale-UID warnings described under "Working with Godot files", so `test_levels.gd` marks those as handled. Anything else that errors is a real failure. When placing physics bodies in a test, set `position` before `add_child`: a body that spawns at the origin for a frame can shove nearby rigid bodies, or push a door open.
 
 ### Seeing the game screen
@@ -59,7 +61,7 @@ GUT fails a test on any engine error logged during it. Level loads log the stale
 
 Files are named `<Name>_<n>.png` and overwritten on each run. Shots are downscaled to 1280 px wide by default (`-MaxWidth 0` turns that off). The script behind it is `tools/screenshot/screenshot.gd`, a `SceneTree` script run with `-s`, so the project's autoloads still load.
 
-Game runs don't pop up on the user's screen: by default they start on a hidden Windows desktop (`tools/hidden_desktop.ps1`, `Invoke-HiddenDesktop`), where Godot still renders on the GPU but has no visible window, taskbar entry or focus. Add `-Visible` to show the window. Hidden runs are killed after `-TimeoutSeconds` (120 for screenshots). Don't launch the game directly with `& $Godot ...` (that opens a window); use these scripts, or dot-source `hidden_desktop.ps1` for anything else. To run the game and read its log (runtime errors, prints) without screenshots:
+Hidden runs use the dummy audio driver, so they're silent. Game runs don't pop up on the user's screen: by default they start on a hidden Windows desktop (`tools/hidden_desktop.ps1`, `Invoke-HiddenDesktop`), where Godot still renders on the GPU but has no visible window, taskbar entry or focus. Add `-Visible` to show the window. Hidden runs are killed after `-TimeoutSeconds` (120 for screenshots). Don't launch the game directly with `& $Godot ...` (that opens a window); use these scripts, or dot-source `hidden_desktop.ps1` for anything else. To run the game and read its log (runtime errors, prints) without screenshots:
 
 ```powershell
 ./tools/run_game.ps1                                                    # main menu for 600 frames, noise filtered
@@ -84,7 +86,7 @@ Runs end in `world.gd`. It connects to its own guards in `_ready`. A catch sets 
 Patrol routes are plain `Node3D` parents whose children are waypoints, assigned to a guard instance's `patrol_path` export in the level scene.
 
 ### Menus
-`MainMenu` (`scenes/ui/main_menu.tscn`) has Play, Levels and Quit. Its `LEVELS` constant is the campaign list, so add new levels there as well as to the `next_level` chain (`test_menus.gd` checks they agree). `PauseMenu` (`scenes/ui/pause_menu.tscn`) is instanced in `base_world`, so every level has it: `ui_cancel` pauses and offers Resume, Restart level and Main menu. It ignores `ui_cancel` when the tree is already paused, which means an end screen is up. Both fill `MenuList` columns from code with `add_button()` and share `menu_theme.tres`.
+`MainMenu` (`scenes/ui/main_menu.tscn`) has Play, Levels, Sound and Quit. Its `LEVELS` constant is the campaign list, so add new levels there as well as to the `next_level` chain (`test_menus.gd` checks they agree). `PauseMenu` (`scenes/ui/pause_menu.tscn`) is instanced in `base_world`, so every level has it: `ui_cancel` pauses and offers Resume, Restart level, Sound and Main menu. It ignores `ui_cancel` when the tree is already paused, which means an end screen is up. Both fill `MenuList` columns from code with `add_button()` and share `menu_theme.tres`.
 
 ### Guard models
 A guard's visual is its `Model` node (`guard_model.gd`, `class_name GuardModel`, a `@tool` script). The guard's `outfit` export (`GuardModel.Outfit.WAITER` or `COOK`) picks the rig, which the model instances at runtime and in the editor as an unsaved `Rig` child from `assets/characters/guards/<outfit>.glb`. The rigs are jointed like the player (`Body` with `Head`, `ArmL`, `ArmR`; `LegL`, `LegR`) plus `Exclaim` and `Question` alert marks. The model animates from code: it reads the guard's velocity, its facing and `guard.get_alertness()` (PATROL, SEARCH from the blackboard's `last_known_player_location`, CHASE from `can_see_player`, CAUGHT), and acts each state out. Once caught it switches to `PROCESS_MODE_ALWAYS` so the lunge plays behind the paused game over screen. Gaits per outfit are in `GuardModel.STYLES`. Design notes are in `docs/art/guards.md`, and `garden_guard_poses.tscn` shows both guards in every state.
@@ -93,6 +95,15 @@ A guard's visual is its `Model` node (`guard_model.gd`, `class_name GuardModel`,
 The player (`scenes/characters/player/player.tscn`) is still a `CharacterBody3D` with a 1.6 × 0.6 capsule collider. Its visual is `PlayerModel` (`player_model.tscn`): the commuter in a mustard mac, from `assets/characters/player/commuter.glb`. The model is split into parts with origins at the joints: `Body` (parent of `Head`, `ArmL`, `ArmR`), `LegL` and `LegR`. `player_model.gd` animates it from code. It reads the parent's velocity, turns to face the movement, swings the limbs in step with the distance covered and bobs, and when he's still it breathes and glances around. There are no imported animations.
 
 Note: `guard.gd` declares `class_name Player`. `player.gd` has no class_name, so the `Player` type refers to the guard.
+
+### Sound
+Everything in `assets/audio/` is synthesised from code by `tools/audio/build_audio.py` (`blender.exe -b --factory-startup --python tools/audio/build_audio.py [-- name|sounds|loops|music ...]`, Blender only for its Python). `synth.py` has the instruments and voices, `music.py` the score. Run a headless import afterwards, and commit the `.import` files (`git add -f`). Design notes are in `docs/audio.md`.
+- `Sounds` (`scenes/audio/sounds.gd`) is a static class with the tables that hold the whole mix: every sound's volume, pitch spread and reach. Play with `Sounds.play(name)` (menus, stings) or `Sounds.play_at(name, node)` (in the world), never with a hand-made player. A wall or shut door between a sound and the player's ears puts it on the `BehindWall` bus, which muffles it.
+- `Soundtrack` (autoload `Music`) plays each level's `World.song` as three synchronised stems (`calm`, `search`, `chase`) and mixes them by mood. Use its static functions, not the autoload's name: scripts run with `-s`, like the level builders, are compiled before autoloads exist.
+- `LevelSound` (in `base_world`) sets the mood from the guards' alertness, plays the stings, and works out which floor the player is on from the mesh names under `Environment/Ground`. That decides footsteps, echo, crowd, and whether the music is muffled (outdoors and in the restroom).
+- `PlayerSounds` and `GuardSounds` are nodes in the character scenes, driven by the models' `stepped` signal and `get_alertness()`. The listener is on the player, not the camera, and moves into the room while he looks in at a window. Humming props have a `SoundLoop` in their scene.
+- Sound never affects gameplay: guards don't hear.
+- Volumes are in `user://sound.cfg` (`SoundSettings`). Tests must point `SoundSettings.path` elsewhere before changing them.
 
 ### Physics layers carry gameplay meaning
 Layers are named in `project.godot`: 1 Environment, 2 Player, 3 Enemy, 4 Area, 5 Interactable, 6 Safezone, 7 Door, 8 DoorFrame. The rules that matter:

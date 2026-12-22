@@ -444,6 +444,7 @@ _surfaces = [{
 }]
 
 [node name="GrandHotelWorld" unique_id=721964719 instance=ExtResource("1_base")]
+song = &"grand_hotel"
 
 [node name="Environment" parent="." index="4"]
 navigation_mesh = SubResource("NavigationMesh_ixjqp")

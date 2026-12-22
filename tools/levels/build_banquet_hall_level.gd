@@ -31,6 +31,7 @@ func _init() -> void:
 	out_path = OUT
 	root_name = "BanquetHallWorld"
 	next_level = NEXT
+	song = &"banquet_hall"
 
 
 func build() -> void:

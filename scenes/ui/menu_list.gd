@@ -4,14 +4,24 @@ class_name MenuList extends VBoxContainer
 ## resting where a button appears doesn't, so Enter always starts on the first button.
 
 
-func add_button(text: String, on_pressed: Callable) -> Button:
+## Quiet while the list opens and focuses its first button by itself.
+var _opening := false
+
+
+func add_button(text: String, on_pressed: Callable, sound := &"ui_select") -> Button:
 	var button := Button.new()
 	button.text = text
+	button.pressed.connect(Sounds.play.bind(sound))
 	button.pressed.connect(on_pressed)
+	return add_item(button)
+
+
+func add_item(button: Button) -> Button:
 	button.gui_input.connect(_on_button_input.bind(button))
 	# Buttons draw their hover colour even when focused, so match it to the highlight.
 	button.focus_entered.connect(func():
 		button.add_theme_color_override("font_hover_color", button.get_theme_color("font_focus_color")))
+	button.focus_entered.connect(_on_button_focused)
 	button.focus_exited.connect(button.remove_theme_color_override.bind("font_hover_color"))
 	add_child(button)
 	return button
@@ -20,8 +30,15 @@ func add_button(text: String, on_pressed: Callable) -> Button:
 ## Show the list with its first button focused.
 func open() -> void:
 	show()
+	_opening = true
 	if get_child_count() > 0:
 		(get_child(0) as Button).grab_focus()
+	_opening = false
+
+
+func _on_button_focused() -> void:
+	if not _opening:
+		Sounds.play(&"ui_move")
 
 
 func _on_button_input(event: InputEvent, button: Button) -> void:

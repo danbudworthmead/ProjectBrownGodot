@@ -16,6 +16,9 @@ extends Node3D
 ##   The cook raises his cleaver.
 ## - CAUGHT: lunges with his free arm out. This keeps playing behind the game over screen.
 
+## A foot has come down: the left or the right.
+signal stepped(left: bool)
+
 enum Outfit { WAITER, COOK }
 ## What the guard is up to, as far as his body language goes.
 enum State { PATROL, SEARCH, CHASE, CAUGHT }
@@ -168,7 +171,12 @@ func animate(velocity: Vector3, look_yaw: float, new_state: State, delta: float)
 	chase_blend = move_toward(chase_blend, 1.0 if state == State.CHASE or caught else 0.0, delta * 5.0)
 	search_blend = move_toward(search_blend, 1.0 if state == State.SEARCH else 0.0, delta * 4.0)
 	caught_blend = move_toward(caught_blend, 1.0 if caught else 0.0, delta * 6.0)
-	_phase = fmod(_phase + speed * float(style.stride_rate) * delta, TAU)
+	var phase := _phase + speed * float(style.stride_rate) * delta
+	# A foot lands each time the legs are furthest apart, twice a cycle.
+	var step := floori(phase / PI + 0.5)
+	if step != floori(_phase / PI + 0.5):
+		stepped.emit(step % 2 == 0)
+	_phase = fmod(phase, TAU)
 	_time += delta
 	_surprise = maxf(_surprise - delta / SURPRISE_TIME, 0.0)
 	_serving = maxf(_serving - delta, 0.0) if state == State.PATROL else 0.0

@@ -36,6 +36,7 @@ func _init() -> void:
 	root_name = "GrandHotelWorld"
 	# The last level: the win screen replays it.
 	next_level = ""
+	song = &"grand_hotel"
 
 
 func build() -> void:

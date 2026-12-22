@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dxu25eoggl8v7" path="res://scenes/characters/player/player.gd" id="1_w2j0e"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player/player_model.tscn" id="2_model"]
+[ext_resource type="Script" path="res://scenes/characters/player/player_sounds.gd" id="3_sounds"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_32h6g"]
 radius = 0.3
@@ -17,5 +18,8 @@ script = ExtResource("1_w2j0e")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CapsuleShape3D_32h6g")
+
+[node name="PlayerSounds" type="Node3D" parent="."]
+script = ExtResource("3_sounds")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://l6ote5o5y3st"]
+[gd_scene load_steps=17 format=3 uid="uid://l6ote5o5y3st"]
 
 [ext_resource type="Script" uid="uid://014kd1x5n3lb" path="res://scenes/characters/guard/guard.gd" id="1_2mcba"]
 [ext_resource type="Script" uid="uid://chy5w3mk818nn" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_mo76h"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://100m5n40p6t3" path="res://scenes/characters/guard/ai/leaves/follow_patrol_path.gd" id="9_nr55y"]
 [ext_resource type="Script" uid="uid://h7o86mbkkyeb" path="res://scenes/characters/guard/ai/leaves/blackboard_erase_key_action.gd" id="10_yxlcd"]
 [ext_resource type="Script" path="res://scenes/characters/guard/guard_model.gd" id="11_model"]
+[ext_resource type="Script" path="res://scenes/characters/guard/guard_sounds.gd" id="12_sounds"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_32h6g"]
 radius = 0.3
@@ -97,6 +98,9 @@ script = ExtResource("4_xyqnx")
 script = ExtResource("9_nr55y")
 
 [node name="CanSeePlayer" parent="BeehaveTree/AlwaysSucceedDecorator/SelectorComposite/PatrolSequence" instance=ExtResource("5_o3ycr")]
+
+[node name="GuardSounds" type="Node" parent="."]
+script = ExtResource("12_sounds")
 
 [connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
 [connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]
