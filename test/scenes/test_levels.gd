@@ -15,6 +15,7 @@ const LEVELS := [
 	"res://scenes/worlds/levels/4_banquet_hall_world.tscn",
 	"res://scenes/worlds/levels/5_grand_hotel_world.tscn",
 	"res://scenes/worlds/gardens/garden_exterior_props.tscn",
+	"res://scenes/worlds/gardens/garden_customers.tscn",
 ]
 
 

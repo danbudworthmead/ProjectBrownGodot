@@ -49,6 +49,8 @@ const STYLES := {
 
 ## Seconds of the hop when he first spots the player.
 const SURPRISE_TIME := 0.35
+## Seconds he takes to hand a dish to a customer, or take a plate, as he walks past.
+const SERVE_TIME := 0.7
 ## Spring that pops the marks in and out (with a little overshoot).
 const MARK_STIFFNESS := 320.0
 const MARK_DAMPING := 15.0
@@ -91,6 +93,8 @@ var _rig: Node3D
 var _phase := 0.0
 var _time := 0.0
 var _surprise := 0.0
+## Seconds left of handing over a dish.
+var _serving := 0.0
 var _body_rest: Vector3
 var _mark_rest: float
 var _exclaim_size := 0.0
@@ -167,11 +171,29 @@ func animate(velocity: Vector3, look_yaw: float, new_state: State, delta: float)
 	_phase = fmod(_phase + speed * float(style.stride_rate) * delta, TAU)
 	_time += delta
 	_surprise = maxf(_surprise - delta / SURPRISE_TIME, 0.0)
+	_serving = maxf(_serving - delta, 0.0) if state == State.PATROL else 0.0
 
 	_pose_legs_and_arms()
 	_pose_body()
 	_pose_head(look_yaw)
 	_pose_marks(delta)
+
+
+## Reaches out to a customer as he walks past. Returns false if he can't: he's busy with
+## another one, or not calmly on his round. His head, which shows the player where he's
+## looking, doesn't move.
+func serve() -> bool:
+	if state != State.PATROL or _serving > 0.0:
+		return false
+	_serving = SERVE_TIME
+	return true
+
+
+## Where dishes come from and go back to, in the world: the hand of his carrying arm, which
+## is up beside his head on the waiter, with the tray on it.
+func tray_position() -> Vector3:
+	var side := -1.0 if style.carry_arm == "ArmL" else 1.0
+	return _rig.to_global(Vector3(side * 0.42, 1.4, -0.04))
 
 
 func _pose_legs_and_arms() -> void:
@@ -187,6 +209,10 @@ func _pose_legs_and_arms() -> void:
 	var arm_amount := lerpf(style.arm_swing, style.run_arm_swing, chase_blend)
 	var reach := deg_to_rad(85.0) * caught_blend
 	free_arm.rotation.x = lerpf(free_side * swing * arm_amount, 0.0, caught_blend) + reach
+	# Handing over a dish: the free arm swings up and out, and back, without breaking step.
+	var serve_blend := sin(PI * _serving / SERVE_TIME)
+	free_arm.rotation.x = lerpf(free_arm.rotation.x, deg_to_rad(80.0), serve_blend)
+	free_arm.rotation.z = free_side * deg_to_rad(30.0) * serve_blend
 
 	var carry := lerpf(0.0, style.carry_search, search_blend)
 	carry = lerpf(carry, style.carry_chase, chase_blend)

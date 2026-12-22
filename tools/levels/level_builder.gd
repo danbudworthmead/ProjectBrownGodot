@@ -29,6 +29,12 @@ const DOOR_GLASS := "res://scenes/interactables/door_01.tscn"
 const DOOR_SOLID := "res://scenes/interactables/door_02.tscn"
 const KEY := "res://scenes/interactables/key_pickup.tscn"
 const Dresser := preload("res://tools/levels/exterior_dresser.gd")
+const Seater := preload("res://tools/levels/customer_seater.gd")
+# Short names for seating customers.
+const Look = Customer.Look
+const Dish = Customer.Dish
+const Drink = Customer.Drink
+const Meal = Customer.State
 const WAITER := GuardModel.Outfit.WAITER
 const COOK := GuardModel.Outfit.COOK
 

@@ -74,6 +74,7 @@ func build() -> void:
 	build_storeroom()
 	build_restroom()
 	build_guards()
+	build_customers()
 	build_exterior()
 	overview_camera(10, -19)
 
@@ -166,6 +167,18 @@ func build_guards() -> void:
 		Vector3(-7.0, 0, -12.8),
 		Vector3(-6.6, 0, -16.8),
 	])
+
+
+## Only a few people are still up: one to a booth. They're scenery and don't change how the
+## level plays.
+func build_customers() -> void:
+	var seats := Seater.new(self)
+	seats.booth(Vector3(-8.0, 0, -4.15), 0, Seater.NORTH, Seater.MIDDLE, Look.NIGHTHAWK, Dish.PANCAKES,
+			Drink.COFFEE, Meal.EATING)
+	seats.booth(Vector3(-5.0, 0, -4.15), 0, Seater.SOUTH, Seater.WEST, Look.SALESMAN, Dish.PIE, Drink.COFFEE,
+			Meal.READING)
+	seats.booth(Vector3(5.0, 0, -4.15), 0, Seater.NORTH, Seater.MIDDLE, Look.TRUCKER, Dish.BURGER, Drink.COFFEE,
+			Meal.CALLING)
 
 
 ## The back streets: a taxi rank, vending machines, and alleys full of bins.

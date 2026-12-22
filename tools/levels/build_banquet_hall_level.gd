@@ -57,6 +57,7 @@ func build() -> void:
 	build_kitchen()
 	build_restroom()
 	build_guards()
+	build_customers()
 	build_exterior()
 	overview_camera(12, -21)
 
@@ -153,6 +154,28 @@ func build_guards() -> void:
 		Vector3(4.4, 0, -19.5),
 		Vector3(-1.2, 0, -19.5),
 	])
+
+
+## The guests, most of the way through a very long dinner. A few chairs are empty: people are
+## late, or dancing. They're scenery and don't change how the level plays.
+func build_customers() -> void:
+	var seats := Seater.new(self)
+	for guest in [
+		[-8.0, -6.5, Seater.NORTH, Look.GENT, Dish.STEAK, Drink.WINE, Meal.EATING],
+		[-8.0, -6.5, Seater.SOUTH, Look.SOCIALITE, Dish.STEAK, Drink.WINE, Meal.CALLING],
+		[-4.0, -6.5, Seater.NORTH, Look.TEEN, Dish.SUNDAE, Drink.SODA, Meal.EATING],
+		[-4.0, -6.5, Seater.SOUTH, Look.KID, Dish.SUNDAE, Drink.SODA, Meal.CALLING],
+		[4.0, -6.5, Seater.NORTH, Look.GRANNY, Dish.PIE, Drink.WINE, Meal.FULL],
+		[4.0, -6.5, Seater.SOUTH, Look.SALESMAN, Dish.STEAK, Drink.WINE, Meal.EATING],
+		[8.0, -6.5, Seater.NORTH, Look.SOCIALITE, Dish.PIE, Drink.WINE, Meal.READING],
+		[-8.0, -10.5, Seater.NORTH, Look.NIGHTHAWK, Dish.STEAK, Drink.WINE, Meal.READING],
+		[-4.0, -10.5, Seater.SOUTH, Look.GENT, Dish.PIE, Drink.WINE, Meal.CALLING],
+		[-4.0, -10.5, Seater.NORTH, Look.SOCIALITE, Dish.SUNDAE, Drink.WINE, Meal.EATING],
+		[4.0, -10.5, Seater.NORTH, Look.TRUCKER, Dish.STEAK, Drink.WINE, Meal.EATING],
+		[8.0, -10.5, Seater.SOUTH, Look.GRANNY, Dish.STEAK, Drink.WINE, Meal.CALLING],
+		[8.0, -10.5, Seater.NORTH, Look.GENT, Dish.SUNDAE, Drink.WINE, Meal.EATING],
+	]:
+		seats.table(Vector3(guest[0], 0, guest[1]), guest[2], guest[3], guest[4], guest[5], guest[6])
 
 
 ## A wedding party: red carpet, a limousine, a fountain and gardens strung with lights.

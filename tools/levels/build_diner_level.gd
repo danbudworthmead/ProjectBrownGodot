@@ -33,6 +33,12 @@ const STRUCT := "res://scenes/structures/%s.tscn"
 const FURN := "res://scenes/furniture/%s.tscn"
 const GUARD := "res://scenes/characters/guard/guard.tscn"
 const Dresser := preload("res://tools/levels/exterior_dresser.gd")
+const Seater := preload("res://tools/levels/customer_seater.gd")
+# Short names for seating customers.
+const Look = Customer.Look
+const Dish = Customer.Dish
+const Drink = Customer.Drink
+const Meal = Customer.State
 
 # Palette colours (Resurrect 64) for the plain floor materials.
 const ASPHALT := Color("#3e3546")
@@ -74,6 +80,7 @@ func _initialize() -> void:
 	build_outside()
 	place_goal_and_safe_zones()
 	build_guards()
+	build_customers()
 	build_exterior()
 	bake_navmesh()
 	save()
@@ -443,6 +450,23 @@ func save() -> void:
 
 
 # -- outside -------------------------------------------------------------------
+
+## The lunch crowd. They're scenery and don't change how the level plays. The east booth and
+## the west wall's stay empty, out of the waiter's way.
+func build_customers() -> void:
+	var seats := Seater.new(self)
+	var booth := Vector3(-6.0, 0, -4.15)
+	seats.booth(booth, 0, Seater.NORTH, Seater.WEST, Look.GRANNY, Dish.PIE, Drink.COFFEE, Meal.EATING)
+	seats.booth(booth, 0, Seater.SOUTH, Seater.WEST, Look.KID, Dish.SUNDAE, Drink.MILKSHAKE, Meal.CALLING)
+	seats.booth(Vector3(-3.0, 0, -4.15), 0, Seater.NORTH, Seater.MIDDLE, Look.TRUCKER, Dish.STEAK, Drink.COFFEE,
+			Meal.CALLING)
+	booth = Vector3(3.0, 0, -4.15)
+	seats.booth(booth, 0, Seater.NORTH, Seater.WEST, Look.TEEN, Dish.BURGER, Drink.MILKSHAKE, Meal.EATING)
+	seats.booth(booth, 0, Seater.SOUTH, Seater.WEST, Look.NIGHTHAWK, Dish.PANCAKES, Drink.SODA, Meal.READING)
+	# At the counter, clear of the coffee machine, the milkshake mixer and the till.
+	seats.stool(Vector3(0.5, 0, -7.15), Look.SALESMAN, Dish.BURGER, Drink.COFFEE, Meal.EATING)
+	seats.stool(Vector3(3.5, 0, -7.15), Look.GENT, Dish.PIE, Drink.COFFEE, Meal.READING)
+
 
 ## A roadside diner on a sunny morning: picket fence, chrome-and-fins cars, a patio.
 func build_exterior() -> void:

@@ -56,6 +56,10 @@ Safe zones teach themselves. The sidewalk and doorway are safe, the restroom is 
   - It also walks two scripted routes with the guards parked. One goes straight to the restroom and must be stopped by the lock; the other fetches the key first and must win.
   - `test/unit/test_door_lock.gd` covers the lock and the pickup on their own.
 
+## Customers
+
+Seven, in three of the front booths and at the counter. The waiter serves them as he passes. The east booth and the west wall's are empty. They're scenery, so they don't block, hide or give away the player. See `docs/art/customers.md`.
+
 ## Ideas for later
 
 - A fail state, a goal marker, or a sign on the restroom door saying the key is in the kitchen, so a first-time player knows where to go.

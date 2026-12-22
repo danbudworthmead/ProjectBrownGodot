@@ -36,3 +36,7 @@ The building is 20 × 14 (x −10 to 10, z −3 to −17).
 ## How to play it
 
 Wait in the doorway for WaiterB to start walking west, then go along the staff side behind the counter to the office door. Inside, wait until the cook has turned back from the key corner, run down the gap beside the desk, grab the key and get out. Watch WaiterA's back for the run to the restroom.
+
+## Customers
+
+Eight: truckers on their break and people passing through, in the booths and at the counter. Both waiters serve them as they pass. They're scenery, so they don't block, hide or give away the player. See `docs/art/customers.md`.

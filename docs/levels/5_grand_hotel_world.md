@@ -45,3 +45,7 @@ The building is 28 × 22 (x −14 to 14, z −3 to −25).
 ## How to play it
 
 Each hallway crossing is short (4 m), but the porter is fast, so cross just after he passes heading the other way. In the office, wait by the door until the manager is walking away north, then take the key from the desk's west side and leave before he turns. The pantry is the one safe room. Wait in it for Cook1 to pass before you come out.
+
+## Customers
+
+Three guests in the lounge, served by the bellhop, and six in the restaurant. They're scenery, so they don't block, hide or give away the player. See `docs/art/customers.md`.

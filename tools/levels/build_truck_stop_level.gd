@@ -61,6 +61,7 @@ func build() -> void:
 	build_office()
 	build_restroom()
 	build_guards()
+	build_customers()
 	build_exterior()
 	overview_camera(10, -17)
 
@@ -150,6 +151,23 @@ func build_guards() -> void:
 		Vector3(-3.5, 0, -15.3),
 		Vector3(-8.2, 0, -15.3),
 	])
+
+
+## Truckers on their break, and a few people passing through. They're scenery and don't
+## change how the level plays.
+func build_customers() -> void:
+	var seats := Seater.new(self)
+	var booth := Vector3(-8.0, 0, -4.15)
+	seats.booth(booth, 0, Seater.NORTH, Seater.WEST, Look.TRUCKER, Dish.STEAK, Drink.COFFEE, Meal.EATING)
+	seats.booth(booth, 0, Seater.SOUTH, Seater.WEST, Look.SALESMAN, Dish.PIE, Drink.COFFEE, Meal.EATING)
+	seats.booth(Vector3(-5.0, 0, -4.15), 0, Seater.NORTH, Seater.MIDDLE, Look.NIGHTHAWK, Dish.PANCAKES,
+			Drink.SODA, Meal.CALLING)
+	booth = Vector3(5.0, 0, -4.15)
+	seats.booth(booth, 0, Seater.NORTH, Seater.WEST, Look.GRANNY, Dish.SUNDAE, Drink.COFFEE, Meal.READING)
+	seats.booth(booth, 0, Seater.NORTH, Seater.EAST, Look.KID, Dish.BURGER, Drink.MILKSHAKE, Meal.EATING)
+	seats.booth(booth, 0, Seater.SOUTH, Seater.WEST, Look.GENT, Dish.STEAK, Drink.COFFEE, Meal.FULL)
+	seats.stool(Vector3(3.0, 0, -7.15), Look.TRUCKER, Dish.BURGER, Drink.SODA, Meal.CALLING)
+	seats.stool(Vector3(5.0, 0, -7.15), Look.TEEN, Dish.PANCAKES, Drink.MILKSHAKE, Meal.EATING)
 
 
 ## A working truck stop: lorries, a row of fuel pumps, and spares piled down the sides.

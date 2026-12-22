@@ -86,6 +86,7 @@ func build() -> void:
 	build_office()
 	build_restroom()
 	build_guards()
+	build_customers()
 	build_exterior()
 	overview_camera(14, -25)
 
@@ -211,6 +212,26 @@ func build_guards() -> void:
 		Vector3(7.2, 0, -15.4),
 		Vector3(7.2, 0, -23.8),
 	])
+
+
+## Guests in the lounge and the restaurant. They're scenery and don't change how the level
+## plays.
+func build_customers() -> void:
+	var seats := Seater.new(self)
+	var lounge := Vector3(-10, 0, -6.8)
+	seats.booth(lounge, 0, Seater.NORTH, Seater.WEST, Look.SOCIALITE, Dish.PIE, Drink.WINE, Meal.EATING)
+	seats.booth(lounge, 0, Seater.SOUTH, Seater.WEST, Look.GENT, Dish.STEAK, Drink.WINE, Meal.CALLING)
+	seats.booth(Vector3(-7.5, 0, -6.8), 0, Seater.NORTH, Seater.MIDDLE, Look.SALESMAN, Dish.BURGER,
+			Drink.COFFEE, Meal.READING)
+	for guest in [
+		[-0.5, -17.3, Seater.NORTH, Look.GRANNY, Dish.PIE, Drink.COFFEE, Meal.EATING],
+		[-0.5, -17.3, Seater.SOUTH, Look.KID, Dish.PANCAKES, Drink.MILKSHAKE, Meal.CALLING],
+		[3.0, -17.3, Seater.NORTH, Look.GENT, Dish.STEAK, Drink.WINE, Meal.CALLING],
+		[-0.5, -22.0, Seater.SOUTH, Look.NIGHTHAWK, Dish.BURGER, Drink.SODA, Meal.EATING],
+		[3.0, -22.0, Seater.NORTH, Look.TEEN, Dish.SUNDAE, Drink.MILKSHAKE, Meal.EATING],
+		[3.0, -22.0, Seater.SOUTH, Look.SOCIALITE, Dish.STEAK, Drink.WINE, Meal.READING],
+	]:
+		seats.table(Vector3(guest[0], 0, guest[1]), guest[2], guest[3], guest[4], guest[5], guest[6])
 
 
 ## The grand entrance: red carpet, flags, a taxi rank and formal gardens.
