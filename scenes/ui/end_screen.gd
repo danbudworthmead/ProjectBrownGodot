@@ -2,7 +2,8 @@ class_name EndScreen extends CanvasLayer
 ## A full-screen message that ends a run: game_over_screen.tscn when a guard catches
 ## the player, and win_screen.tscn (which inherits it) when the player escapes.
 ## Pauses the game, and restarts the level when the player presses ui_accept
-## (Enter or Space), or moves on to `next_scene` if one is set.
+## (Enter or Space), or moves on to `next_scene` if one is set. ui_cancel (Esc)
+## goes back to the main menu.
 
 
 ## Seconds the screen takes to fade in.
@@ -38,9 +39,14 @@ func open() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_accept"):
+	if not visible:
+		return
+	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		restart()
+	elif event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		go_to_main_menu()
 
 
 func restart() -> void:
@@ -49,3 +55,8 @@ func restart() -> void:
 		get_tree().reload_current_scene()
 	else:
 		get_tree().change_scene_to_file(next_scene)
+
+
+func go_to_main_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(MainMenu.SCENE)

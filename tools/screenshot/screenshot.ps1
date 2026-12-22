@@ -10,8 +10,8 @@ show the window instead.
 .EXAMPLE
 ./tools/screenshot/screenshot.ps1
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_guard_ai.tscn -Delay 3
-./tools/screenshot/screenshot.ps1 -Hold walk_up=1.5,walk_right=0.5 -Shots 3 -Interval 0.5
-./tools/screenshot/screenshot.ps1 -PlayerAt "6,0,-9" -Name restroom   # start the player somewhere else
+./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/levels/1_diner_world.tscn -Hold walk_up=1.5,walk_right=0.5 -Shots 3 -Interval 0.5
+./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/levels/1_diner_world.tscn -PlayerAt "6,0,-9" -Name restroom   # start the player somewhere else
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_player_concepts.tscn -Camera CloseUpCamera   # shoot through another camera
 #>
 param(

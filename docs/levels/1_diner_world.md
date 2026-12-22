@@ -1,6 +1,6 @@
 # Level 1: the diner
 
-`scenes/worlds/levels/1_diner_world.tscn` is built by `tools/levels/build_diner_level.gd`. It's the game's main scene and meant to be the first level a player meets. There's one clear objective with one detour, a guard on each half of it, and plenty of cover.
+`scenes/worlds/levels/1_diner_world.tscn` is built by `tools/levels/build_diner_level.gd`. It's the level the main menu's Play button starts, and the first level a player meets. There's one clear objective with one detour, a guard on each half of it, and plenty of cover.
 
 ## The objective
 

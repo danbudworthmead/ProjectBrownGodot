@@ -9,7 +9,7 @@ given. Unlike --headless, the game really renders, so shaders and the GPU are
 exercised. Engine shutdown noise is filtered out; -Raw shows everything.
 
 .EXAMPLE
-./tools/run_game.ps1                                                   # main scene, 600 frames
+./tools/run_game.ps1                                                   # main menu, 600 frames
 ./tools/run_game.ps1 -Scene res://scenes/worlds/gardens/garden_guard_ai.tscn -Frames 1200
 ./tools/run_game.ps1 -Extra "--verbose"                                # pass more Godot arguments
 #>
