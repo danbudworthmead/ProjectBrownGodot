@@ -8,8 +8,8 @@ signal chosen(scene: String)
 signal closed
 
 ## The level he was last at, by its place in MainMenu.LEVELS, so coming back from a level finds
-## him outside it.
-static var last_level := 0
+## him outside it. -1 until he's been to one.
+static var last_level := -1
 
 ## Set by the main menu.
 var town: Town
@@ -26,6 +26,8 @@ func open() -> void:
 	show()
 	back_button.hide()
 	grab_focus()
+	if last_level < 0:
+		last_level = maxi(Progress.next_up(), 0)
 	town.show_level(last_level)
 
 
@@ -81,6 +83,10 @@ func _across_from(i: int, streets: int) -> int:
 
 
 func _choose() -> void:
+	if not Progress.is_open(last_level):
+		Sounds.play(&"door_locked")
+		town.refuse(last_level)
+		return
 	Sounds.play(&"ui_select")
 	chosen.emit(MainMenu.LEVELS[last_level].scene)
 

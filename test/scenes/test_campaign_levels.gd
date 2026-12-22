@@ -319,6 +319,40 @@ func test_levels_chain_from_the_diner_to_the_last() -> void:
 			assert_true(ResourceLoader.exists(expected), "%s exists" % expected)
 
 
+func before_each() -> void:
+	Progress.forget()
+
+
+func after_all() -> void:
+	Progress.forget()
+
+
+## Three stars have to be possible: walking the route, with nobody about and no waiting for
+## lifts, takes well under the par.
+func test_pars_leave_time_for_the_route(path = use_parameters(LEVELS.keys())) -> void:
+	var entry: Dictionary = MainMenu.LEVELS[Progress.find(path)]
+	var at := Vector2.ZERO
+	var metres := 0.0
+	for point in LEVELS[path].route:
+		metres += at.distance_to(Vector2(point[0], point[1]))
+		at = Vector2(point[0], point[1])
+	_enter(path)
+	assert_gt(float(entry.par), metres / level.get_node("Player").SPEED * 1.5, entry.name)
+
+
+func test_win_screen_says_what_a_locked_level_needs() -> void:
+	_enter(TRUCK_STOP)
+	assert_true(level.get_node("StarClock").visible)
+	level.time = 999.0
+	level._on_goal_body_entered(level.get_node("Player"))
+	level._on_start_body_entered(level.get_node("Player"))
+	var screen: EndScreen = level.get_node("WinScreen")
+	assert_eq(screen.next_scene, "", "Enter plays this one again")
+	assert_false(level.get_node("StarClock").visible, "the stars are on the win screen now")
+	assert_true(screen.get_node("Root/Text/Locked").visible)
+	assert_eq(screen.get_node("Root/Text/Locked").text, "2 more stars to open Night Shift")
+
+
 func test_win_screen_offers_the_next_level() -> void:
 	_enter(TRUCK_STOP)
 	level._on_goal_body_entered(level.get_node("Player"))

@@ -38,6 +38,18 @@ func open() -> void:
 	create_tween().tween_property(root, "modulate:a", 1.0, fade_time)
 
 
+## The stars a run earned. Only the win screen has them.
+func show_stars(count: int) -> void:
+	$Root/Text/Stars.award(count)
+
+
+## Says what it takes to open the next level, when it's still locked.
+func show_locked(next: int) -> void:
+	var missing := Progress.missing(next)
+	$Root/Text/Locked.text = "%d more %s to open %s" % [missing, "star" if missing == 1 else "stars", MainMenu.LEVELS[next].name]
+	$Root/Text/Locked.show()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return

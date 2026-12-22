@@ -5,7 +5,7 @@ extends SceneTree
 
 const OUT := "res://assets/fonts/road_paint.ttf"
 const FAMILY := "Road Paint"
-const CHARS := " !&'(),-./0123456789:<>?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+const CHARS := " !&'(),-./0123456789:<>?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz★"
 const ASCENT := 800
 const DESCENT := 230
 

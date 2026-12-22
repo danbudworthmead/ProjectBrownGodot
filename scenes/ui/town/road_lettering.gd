@@ -9,6 +9,7 @@ const EM := 1000.0
 const CAP := 700.0
 const HALF := 58.0
 const FALLBACK := "?"
+const STAR := "★"
 
 static var _pieces := {}
 
@@ -51,8 +52,23 @@ static func pieces(c: String) -> Array:
 					if _area(piece) < 0:
 						piece.reverse()
 					made.append(piece)
+		if c == STAR:
+			made = _star()
 		_pieces[c] = made
 	return _pieces[c]
+
+
+## The same star as the locks' (LockMark), as a kite for each point.
+static func _star() -> Array:
+	var outline := LockMark.outline(LockMark.Shape.STAR)
+	var middle := Vector2(370, 370)
+	var made := []
+	for i in range(0, outline.size(), 2):
+		var kite := PackedVector2Array([middle])
+		for j in [i - 1, i, i + 1]:
+			kite.append(outline[posmod(j, outline.size())] * 740.0 + Vector2(370, 355))
+		made.append(kite)
+	return made
 
 
 static func advance(c: String) -> float:
@@ -210,5 +226,6 @@ static func _glyph(c: String) -> Array:
 		"&": return [560, 0, 700, [_ring(235, 520, 105, 122), _line([170, 420, 520, -60]), _line([290, 415, 190, 370]) + _arc(230, 205, 150, 147, 130, 330) + _line([470, 330])]]
 		"(": return [280, -80, 760, [_arc(330, 340, 220, 450, 120, 240)]]
 		")": return [280, -80, 760, [_arc(-50, 340, 220, 450, 60, -60)]]
+		STAR: return [800, 0, 700, []]
 		"/": return [380, 0, 700, [_line([20, -70, 360, 770])]]
 	return _glyph(FALLBACK)

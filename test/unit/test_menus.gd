@@ -10,6 +10,11 @@ func _main_menu() -> MainMenu:
 
 func before_each() -> void:
 	LevelSelect.last_level = 0
+	Progress.forget()
+
+
+func after_all() -> void:
+	Progress.forget()
 
 
 func _pause_menu() -> PauseMenu:
@@ -104,7 +109,34 @@ func test_arrow_keys_reach_every_level() -> void:
 	assert_eq(LevelSelect.last_level, 9)
 
 
+func test_a_locked_level_keeps_him_out() -> void:
+	var menu := _main_menu()
+	menu.show_levels()
+	menu.level_select.chosen.disconnect(menu.play_level)
+	watch_signals(menu.level_select)
+	_press(menu, "ui_right")
+	assert_eq(LevelSelect.last_level, 1, "he can go and look at it")
+	_press(menu, "ui_accept")
+	assert_signal_not_emitted(menu.level_select, "chosen")
+
+
+func test_levels_opens_at_the_next_one_to_play() -> void:
+	Progress.finished(0, 1.0)
+	LevelSelect.last_level = -1
+	_main_menu().show_levels()
+	assert_eq(LevelSelect.last_level, 1)
+
+
+func test_play_offers_the_levels_when_the_next_is_locked() -> void:
+	Progress.finished(0, 999.0)
+	Progress.finished(1, 999.0)
+	var menu := _main_menu()
+	menu.main_list.get_child(0).pressed.emit()
+	assert_true(menu.level_select.visible, "to go back to one for more stars")
+
+
 func test_enter_starts_the_level_he_is_at() -> void:
+	Progress.finished(0, 1.0)
 	var menu := _main_menu()
 	menu.show_levels()
 	# Or it really would.
@@ -116,6 +148,7 @@ func test_enter_starts_the_level_he_is_at() -> void:
 
 
 func test_click_goes_to_a_level_and_then_in() -> void:
+	Progress.finished(0, 1.0)
 	var menu := _main_menu()
 	menu.show_levels()
 	menu.level_select.chosen.disconnect(menu.play_level)
@@ -156,7 +189,9 @@ func test_the_view_fits_the_window() -> void:
 		for i in MainMenu.LEVELS.size():
 			menu.town.show_level(i)
 			menu.town.jump()
-			for paint: MeshInstance3D in [menu.town._names[i]]:
+			for paint: MeshInstance3D in [menu.town._names[i]] + menu.town._counts[i].get_children():
+				if paint.mesh.get_surface_count() == 0:
+					continue
 				var box := paint.global_transform * paint.get_aabb()
 				for corner in 8:
 					var at := menu.town.camera.unproject_position(box.get_endpoint(corner))
@@ -164,7 +199,7 @@ func test_the_view_fits_the_window() -> void:
 
 
 func test_every_letter_the_menus_use_has_been_drawn() -> void:
-	var words := "CAUGHT SHORT PAUSED CAUGHT! YOU ESCAPED! Press Enter Esc for the main menu 0123456789 < >"
+	var words := "CAUGHT SHORT PAUSED CAUGHT! YOU ESCAPED! Press Enter Esc for the main menu 0123456789 < > / ★ more stars to open"
 	for level in MainMenu.LEVELS:
 		words += level.name
 	var font: Font = load("res://assets/fonts/road_paint.ttf")

@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over_screen.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scenes/ui/star_row.gd" id="2_stars"]
 
 [node name="WinScreen" instance=ExtResource("1_base")]
 
@@ -10,5 +11,22 @@ color = Color(0.03, 0.15, 0.11, 0.9)
 [node name="Title" parent="Root/Text" index="0"]
 text = "YOU ESCAPED!"
 
-[node name="Hint" parent="Root/Text" index="1"]
+[node name="Stars" type="Control" parent="Root/Text" index="1"]
+visible = false
+layout_mode = 2
+script = ExtResource("2_stars")
+star_size = 84.0
+
+[node name="Gap" type="Control" parent="Root/Text" index="2"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="Locked" type="Label" parent="Root/Text" index="3"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.863, 0.816, 1)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Hint" parent="Root/Text" index="4"]
 text = "Press Enter to play again"

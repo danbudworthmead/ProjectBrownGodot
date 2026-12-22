@@ -63,3 +63,24 @@ func test_goal_then_start_shows_win_screen() -> void:
 func test_start_alone_does_not_show_win_screen() -> void:
 	await _move_player_to("Start")
 	assert_false(win_screen.visible)
+
+
+func test_the_clock_starts_when_he_does_and_stops_when_he_wins() -> void:
+	await wait_physics_frames(10)
+	assert_eq(world.time, 0.0, "he hasn't moved yet")
+	player.velocity = Vector3(5, 0, 0)
+	await wait_physics_frames(10)
+	assert_gt(world.time, 0.05)
+	await _move_player_to("Goal")
+	await _move_player_to("Start")
+	var time: float = world.time
+	await wait_physics_frames(10)
+	assert_eq(world.time, time)
+
+
+func test_a_level_outside_the_campaign_has_no_stars() -> void:
+	assert_eq(world.level, -1)
+	assert_false(world.get_node("StarClock").visible)
+	await _move_player_to("Goal")
+	await _move_player_to("Start")
+	assert_false(win_screen.get_node("Root/Text/Stars").visible)

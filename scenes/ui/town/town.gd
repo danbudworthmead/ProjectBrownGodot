@@ -27,8 +27,12 @@ const TARMAC := Color("#313638")
 const LOT := Color("#3e3546")
 const PAVING := Color("#9babb2")
 const WHITE := Color("#c7dcd0")
+## Paint for what he hasn't got yet, and how dark a locked level is.
+const FAINT := Color("#5b676a")
+const LIGHTS_OUT := Color("#4a4a5e")
 
 const NAME_CAP := 3.0
+const STAR_CAP := 2.5
 const STRETCH := 1.25
 ## Bigger than life, or he'd be lost next to the buildings.
 const HIS_SIZE := 1.9
@@ -54,6 +58,8 @@ var _speed := 0.0
 var _look := TITLE_CENTRE
 var _view := TITLE_VIEW
 var _names: Array[MeshInstance3D] = []
+## The stars after each level's name, or the count it's waiting for.
+var _counts: Array[Node3D] = []
 var _bays := Node3D.new()
 var _paints := {}
 var _seed := RandomNumberGenerator.new()
@@ -143,6 +149,14 @@ func show_level(i: int) -> void:
 func go_in(i: int) -> void:
 	_run_to(plot_at(i) + Vector3(0, 0, -2.0))
 	_view = LEVEL_VIEW * 0.8
+
+
+## The level he's at is locked: the count it's waiting for jumps.
+func refuse(i: int) -> void:
+	var count := _counts[i]
+	var tween := create_tween()
+	tween.tween_property(count, "scale", Vector3.ONE * 1.25, 0.07)
+	tween.tween_property(count, "scale", Vector3.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## Paints the menu's words in the bays.
@@ -275,13 +289,35 @@ func _plot(i: int) -> void:
 	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	look.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if not Progress.is_open(i):
+		look.albedo_color = LIGHTS_OUT
 	look.albedo_texture = load(PlotPicture.PICTURES % PlotPicture.name_of(level))
 	picture.material_override = look
 	picture.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	picture.position = plot_at(i) + Vector3(0, 0.03, 0)
 	add_child(picture)
-	var middle := RoadLettering.width(level.name) * NAME_CAP / 1.4
-	_names.append(_word(self, level.name, plot_at(i) + Vector3(-middle, 0, 20.9), NAME_CAP, WHITE))
+	_paint_name(i)
+
+
+## A level's name, and after it his stars there, or how many of the stars it needs he has.
+func _paint_name(i: int) -> void:
+	var open := Progress.is_open(i)
+	var level: Dictionary = MainMenu.LEVELS[i]
+	var earned := Progress.stars(i)
+	# What's painted after the name, in white and then faint.
+	var words := ["%d/%d%s" % [Progress.total(), level.needs, RoadLettering.STAR], ""]
+	if open:
+		words = [RoadLettering.STAR.repeat(earned), RoadLettering.STAR.repeat(Progress.MOST - earned)]
+	var name_long := RoadLettering.width(level.name + " ") * NAME_CAP / 0.7
+	var long := name_long + RoadLettering.width(words[0] + words[1]) * STAR_CAP / 0.7
+	var from := plot_at(i) + Vector3(-long / 2, 0, 20.9)
+	_names.append(_word(self, level.name, from, NAME_CAP, WHITE if open else FAINT))
+	var count := Node3D.new()
+	count.position = from + Vector3(name_long, 0, -0.25)
+	add_child(count)
+	_word(count, words[0], Vector3.ZERO, STAR_CAP, WHITE)
+	_word(count, words[1], Vector3(RoadLettering.width(words[0]) * STAR_CAP / 0.7, 0, 0), STAR_CAP, FAINT)
+	_counts.append(count)
 
 
 ## Trees between and behind the plots, thicker away from the road.
