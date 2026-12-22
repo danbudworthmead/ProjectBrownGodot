@@ -34,20 +34,21 @@ The diner is a 16 × 12 building, the same footprint as the tutorial blockout. T
   3. He comes back in and walks west past the prep island. Hide in the narrow gap behind the island, which blocks his view of your feet.
   4. He grabs the key while he's at the east end, then leaves while he's walking west.
 
-  You can watch him through the pass-through window before committing. He needs speed 3: at 2.0 he couldn't push the kitchen door open.
+  You can watch him through the pass-through window before committing.
 
 Safe zones teach themselves. The sidewalk and doorway are safe, the restroom is safe, and guards stop at both.
 
 ## How the lock works
 
-- **The door:** `door.gd` has a `locked` export and an `unlock()` method. A locked door freezes its panel and fills the doorway with an invisible box on the Environment layer.
-- **Why the box is needed:** the player's mask doesn't include the door layers. Doors swing because they collide with the player, not the other way round, so a frozen panel alone wouldn't stop anyone.
+- **The door:** `door.gd` has a `locked` export and an `unlock()` method. A locked door keeps its panel shut and fills the doorway with an invisible box on the Environment layer.
+- **Why the box is needed:** the player's mask doesn't include the door layers. Doors only swing out of the way of characters and never block them, so a shut panel alone wouldn't stop anyone.
 - **The key:** `scenes/interactables/key_pickup.tscn` (`KeyPickup`) is an Area3D on the Interactable layer that watches the Player layer. It unlocks its `door` when the player walks into it, emits `picked_up`, and frees itself. The model spins, bobs and has a small warm light so it reads from the game camera.
 
 ## Things to know
 
 - **Being caught ends the game.** A guard who spots the player chases him, and catching him opens the game over screen. The tuning above assumes being seen should mean failing.
 - **Navigation links:** the kitchen door has a `NavigationLink3D`, because the closed door cuts the navmesh. The restroom door has no link on purpose: guards never need to go in.
+- **Doors hide you:** a shut door blocks guards' line of sight, so the kitchen and restroom doors hide whoever is behind them. The front door is glass and doesn't.
 - **Navmesh:** baked by the script, with an agent radius of 0.5 and an agent height of 1.5, which are multiples of the 0.25 cell size. Walkways narrower than about 1.75 m vanish from the navmesh at that radius. That cut the kitchen in two once already, so check paths after moving kitchen furniture.
 - **Tests:**
   - `test/scenes/test_diner_level.gd` checks the Goal and safe zone placement, that every waypoint is on the navmesh, and that the door starts locked and is tied to the key.

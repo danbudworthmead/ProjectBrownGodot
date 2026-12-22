@@ -90,9 +90,8 @@ func update_can_see_player() -> void:
 		can_see_player = false
 		return
 	
-	# our ray only collides with the environment
-	# if the ray is colliding
-	# then our vision is blocked
+	# The ray only collides with walls, safe zones and door panels: if it hits
+	# anything, our view of the player is blocked.
 	
 	var ray_target_position := player.global_position
 	# ray_target_position.y = ray_to_player.global_position.y

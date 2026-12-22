@@ -46,8 +46,9 @@ shadow_mesh = SubResource("ArrayMesh_pewoa")
 size = Vector3(0.73, 1.195, 0.05)
 
 [node name="Door" instance=ExtResource("1_g4nm7")]
+see_through = true
 
-[node name="mesh" type="MeshInstance3D" parent="PhysicsDoor" index="2"]
+[node name="mesh" type="MeshInstance3D" parent="PhysicsDoor" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
 mesh = SubResource("ArrayMesh_cspsc")
 skeleton = NodePath("")

@@ -38,7 +38,7 @@ Tests use [GUT](https://github.com/bitwes/Gut) 9.7.1 (`addons/gut`, configured b
 - `test/integration/` runs real physics in worlds built by `test/helpers/world_builder.gd` (`TestWorldBuilder`: floors, walls on a chosen layer, a synchronously baked navmesh, patrol paths). It covers player input, guard vision, the full guard behaviour tree, doors and Goal/Start detection.
 - `test/scenes/` checks scene configuration: the collision layers/masks listed below, the BT priority order, and smoke-loads every level.
 
-GUT fails a test on any engine error logged during it. Level loads log the stale-UID warnings described under "Working with Godot files", so `test_levels.gd` marks those as handled. Anything else that errors is a real failure. When placing physics bodies in a test, set `position` before `add_child`: a body that spawns at the origin for a frame can shove nearby rigid bodies such as doors.
+GUT fails a test on any engine error logged during it. Level loads log the stale-UID warnings described under "Working with Godot files", so `test_levels.gd` marks those as handled. Anything else that errors is a real failure. When placing physics bodies in a test, set `position` before `add_child`: a body that spawns at the origin for a frame can shove nearby rigid bodies, or push a door open.
 
 ### Seeing the game screen
 
@@ -89,8 +89,8 @@ Note: `guard.gd` declares `class_name Player`. `player.gd` has no class_name, so
 ### Physics layers carry gameplay meaning
 Layers are named in `project.godot`: 1 Environment, 2 Player, 3 Enemy, 4 Area, 5 Interactable, 6 Safezone, 7 Door, 8 DoorFrame. The rules that matter:
 - Safe zones are `StaticBody3D` on layer 6. Guards collide with them (guard mask includes 6) but the player doesn't, so guards physically can't enter.
-- `RayToPlayer` masks Environment + Safezone. Walls and safe zones both block line of sight.
-- Doors (`scenes/interactables/door_base.tscn` + `door.gd`) are `RigidBody3D`s on a `HingeJoint3D`, pushed open by player/guard bodies. A motor swings them back once `DoorArea` is clear. `door_01`/`door_02` inherit `door_base`. The player's mask leaves out the door layers (the door collides with the player, not the reverse), so a `locked` door also fills its doorway with an Environment-layer box until `unlock()` is called, for example by a `KeyPickup` (`scenes/interactables/key_pickup.tscn`).
+- `RayToPlayer` masks Environment + Safezone + Door. Walls, safe zones and door panels block line of sight, so a shut door hides the player. A `see_through` door (the glass `door_01`) takes its panel off the Door layer.
+- Doors (`scenes/interactables/door_base.tscn` + `door.gd`) are swing doors turned from code: the panel (`PhysicsDoor`) is an `AnimatableBody3D`, not a physics body. Each frame `door.gd` works out how far open the panel must be to clear the player and guards in `DoorArea`, as if they had pushed it. It swings away from whoever comes through first, up to `max_open_degrees`, holds while `DoorArea` is occupied, and eases shut once it has been clear for `close_delay`. `door_01` (glass, the diner's front door) and `door_02` (solid) inherit `door_base`. Characters' masks leave out the door layers, so doors never block anyone, and a `locked` door also fills its doorway with an Environment-layer box until `unlock()` is called, for example by a `KeyPickup` (`scenes/interactables/key_pickup.tscn`).
 
 Check the layers and masks whenever you add colliders. Getting them wrong silently breaks vision, safe zones or doors.
 

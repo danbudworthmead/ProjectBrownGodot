@@ -38,6 +38,7 @@ func test_guard_vision_masks() -> void:
 	var ray: RayCast3D = guard.get_node("RayToPlayer")
 	assert_true(ray.get_collision_mask_value(L.LAYER_ENVIRONMENT), "walls block sight")
 	assert_true(ray.get_collision_mask_value(L.LAYER_SAFEZONE), "safe zones block sight")
+	assert_true(ray.get_collision_mask_value(L.LAYER_DOOR), "door panels block sight")
 	assert_false(ray.get_collision_mask_value(L.LAYER_PLAYER), "ray ignores the player itself")
 
 	var area: Area3D = guard.get_node("VisionArea")
@@ -64,8 +65,7 @@ func test_door_layers() -> void:
 	var physics_door: CollisionObject3D = door.get_node("PhysicsDoor")
 	assert_true(physics_door.get_collision_layer_value(L.LAYER_DOOR))
 	for layer in [L.LAYER_PLAYER, L.LAYER_ENEMY]:
-		assert_true(physics_door.get_collision_mask_value(layer), "door is pushed by layer %d" % layer)
-		assert_true(door.get_node("PhysicsDoor/DoorArea").get_collision_mask_value(layer),
+		assert_true(door.get_node("DoorArea").get_collision_mask_value(layer),
 			"doorway detects layer %d" % layer)
 	assert_true(door.get_node("DoorFrame").get_collision_layer_value(L.LAYER_DOOR_FRAME))
 

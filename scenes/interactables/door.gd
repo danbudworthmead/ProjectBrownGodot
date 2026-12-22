@@ -1,15 +1,45 @@
 extends Node3D
+## A swing door that the player and guards push through.
+##
+## The panel (PhysicsDoor) is an AnimatableBody3D turned from code, not a physics
+## body on a hinge: the old rigid-body door was flung open by the characters, could be
+## shoved past its hinge limit into the wall, and wobbled for a second when it shut.
+## Now each frame the door works out how far open it must be to clear everyone in the
+## doorway (as if they had pushed it), swings away from whoever comes through first,
+## stays put while the doorway is occupied, and eases shut once it has been clear for
+## close_delay seconds.
+##
+## Characters don't collide with doors (their masks leave out the door layers), so the
+## door never blocks anyone; but the panel is on the Door layer, which guards' line of
+## sight checks, so a closed door hides the player.
 
 
 ## Size and position (in the door's own space) of the invisible wall that fills the
 ## doorway while the door is locked. Matches the closed door panel in door_base.tscn.
 const LOCK_BLOCKER_SIZE := Vector3(0.95, 2.0, 0.12)
 const LOCK_BLOCKER_OFFSET := Vector3(0.5, 1.0, 0.0)
+## The Door physics layer (see project.godot), which guards' line of sight checks.
+const DOOR_LAYER := 7
+## Radius used for a body whose collision shape the door can't measure.
+const DEFAULT_BODY_RADIUS := 0.3
+## Below this many degrees open the door counts as shut, and may next swing either way.
+const SHUT_ANGLE := 0.5
+## A body this many degrees in front of the panel still counts as pushing it.
+const PUSH_SIDE_TOLERANCE := 5.0
+## The fastest the panel moves to keep clear of someone pushing it, in degrees per second.
+const PUSH_MAX_SPEED := 720.0
 
-@export var hinge: HingeJoint3D
-@export var physics_door: PhysicsBody3D
+## The panel, turned about its own origin (the hinge) around Y.
+@export var physics_door: Node3D
+## Bodies in here can push the door, and keep it from closing.
 @export var door_area: Area3D
-@export var door_weight: float
+## A glass door doesn't hide what's behind it: its panel leaves the Door layer, which
+## is the layer guards' line of sight checks.
+@export var see_through := false:
+	set(value):
+		see_through = value
+		if is_node_ready():
+			_apply_see_through()
 ## A locked door stays shut until unlock() is called, for example by a KeyPickup.
 @export var locked := false:
 	set(value):
@@ -17,30 +47,147 @@ const LOCK_BLOCKER_OFFSET := Vector3(0.5, 1.0, 0.0)
 		if is_node_ready():
 			_apply_lock()
 
+@export_group("Swing")
+## Distance from the hinge to the far edge of the panel, in metres.
+@export var panel_length := 0.86
+## Half the panel's thickness plus a little room, in metres.
+@export var panel_clearance := 0.12
+## How far the door opens each way, in degrees. Past about 85 it goes into the wall.
+@export_range(10.0, 89.0) var max_open_degrees := 80.0
+## How far past the pushing body the door swings, in degrees, so the panel leads the
+## body instead of scraping along it.
+@export var push_lead_degrees := 20.0
+## Opening eases towards its target at this rate per second (higher is snappier)...
+@export var open_rate := 10.0
+## ...but never slower than this, in degrees per second.
+@export var open_min_speed := 90.0
+## Seconds the doorway has to be clear before the door starts to close.
+@export var close_delay := 0.6
+## Closing eases shut at this rate per second, like a door closer...
+@export var close_rate := 3.5
+## ...but never slower than this, in degrees per second, so it latches.
+@export var close_min_speed := 12.0
+
 var _lock_blocker: StaticBody3D
+## How far open the door is, in degrees, towards _side.
+var _open := 0.0
+## How far open the door is heading, in degrees.
+var _target := 0.0
+## Which way the door swings: +1 turns the panel's far edge towards -Z (away from a
+## body on the +Z side), -1 the other way.
+var _side := 1.0
+var _clear_time := 0.0
 
 
 func _ready() -> void:
+	_apply_see_through()
 	_apply_lock()
+	_apply_angle()
 
 
 func _physics_process(delta: float) -> void:
-	hinge.set("motor/enable", door_area.has_overlapping_bodies() == false)
+	if locked:
+		_open = 0.0
+		_target = 0.0
+		_apply_angle()
+		return
 
-	var vel = physics_door.rotation_degrees.y
-	var new_vel = move_toward(hinge.get("motor/target_velocity"), vel, delta * door_weight)
-	hinge.set("motor/target_velocity", new_vel)
+	var bodies := door_area.get_overlapping_bodies()
+	if _open < SHUT_ANGLE:
+		_pick_side(bodies)
+	var need := _push_angle(bodies, _side)
+	if need > 0.0:
+		_target = minf(maxf(_target, need + push_lead_degrees), max_open_degrees)
+
+	if bodies.is_empty():
+		_clear_time += delta
+		if _clear_time >= close_delay:
+			_target = 0.0
+	else:
+		_clear_time = 0.0
+
+	var opening := _target > _open
+	var rate := open_rate if opening else close_rate
+	var min_speed := open_min_speed if opening else close_min_speed
+	var speed := maxf(min_speed, rate * absf(_target - _open))
+	_open = move_toward(_open, _target, speed * delta)
+	# Keep ahead of a body that is pushing the panel, quickly but without a jump.
+	if need > _open:
+		_open = move_toward(_open, need, PUSH_MAX_SPEED * delta)
+	_open = clampf(_open, 0.0, max_open_degrees)
+	_apply_angle()
 
 
 func unlock() -> void:
 	locked = false
 
 
+## How far the door is open, in degrees: positive when the far edge has swung towards
+## -Z, negative towards +Z.
+func get_open_angle() -> float:
+	return _open * _side
+
+
+func is_shut() -> bool:
+	return _open < SHUT_ANGLE
+
+
+## While the door is shut it swings away from whoever needs it open most.
+func _pick_side(bodies: Array[Node3D]) -> void:
+	var forward := _push_angle(bodies, 1.0)
+	var back := _push_angle(bodies, -1.0)
+	if forward > 0.0 or back > 0.0:
+		_side = 1.0 if forward >= back else -1.0
+
+
+## The smallest opening, in degrees towards `side`, that keeps the panel clear of every
+## body pushing it that way, as though they had pushed it there. 0 if nobody is.
+func _push_angle(bodies: Array[Node3D], side: float) -> float:
+	# How far open the panel is towards `side` right now.
+	var current := _open if side == _side else 0.0
+	var need := 0.0
+	for body in bodies:
+		var p := to_local(body.global_position) - physics_door.position
+		# In the swing's own 2D frame: x along the shut panel from the hinge, y the way
+		# the far edge moves as the door opens.
+		var c := Vector2(p.x, -side * p.z)
+		var reach := _body_radius(body) + panel_clearance
+		var distance := c.length()
+		if distance >= panel_length + reach:
+			continue  # Past the end of the panel.
+		var bearing := rad_to_deg(atan2(c.y, c.x))
+		if bearing > current + PUSH_SIDE_TOLERANCE:
+			continue  # In front of the panel, so not pushing it this way.
+		var angle := 90.0
+		if distance > reach:
+			angle = bearing + rad_to_deg(asin(reach / distance))
+		need = maxf(need, angle)
+	return clampf(need, 0.0, max_open_degrees)
+
+
+func _body_radius(body: Node3D) -> float:
+	for child in body.get_children():
+		if child is CollisionShape3D and child.shape != null:
+			var shape: Shape3D = child.shape
+			if shape is CapsuleShape3D or shape is CylinderShape3D or shape is SphereShape3D:
+				return shape.radius
+			if shape is BoxShape3D:
+				return maxf(shape.size.x, shape.size.z) * 0.5
+	return DEFAULT_BODY_RADIUS
+
+
+func _apply_angle() -> void:
+	physics_door.rotation.y = deg_to_rad(_open * _side)
+
+
+func _apply_see_through() -> void:
+	(physics_door as CollisionObject3D).set_collision_layer_value(DOOR_LAYER, not see_through)
+
+
 func _apply_lock() -> void:
-	# The player's mask doesn't include the door layers (the door is pushed by the
-	# player, not the other way round), so freezing the panel alone wouldn't stop
-	# anyone. While locked, an Environment-layer box fills the doorway as well.
-	physics_door.freeze = locked
+	# The player's mask doesn't include the door layers (doors are pushed by characters,
+	# not the other way round), so a shut panel alone wouldn't stop anyone. While locked,
+	# an Environment-layer box fills the doorway as well.
 	if locked and _lock_blocker == null:
 		_lock_blocker = StaticBody3D.new()
 		_lock_blocker.name = "LockBlocker"
@@ -56,9 +203,3 @@ func _apply_lock() -> void:
 	elif not locked and _lock_blocker != null:
 		_lock_blocker.queue_free()
 		_lock_blocker = null
-
-
-func _on_door_area_body_exited(_body: Node3D) -> void:
-	hinge.set("motor/enable", true)
-	hinge.set("motor/target_velocity", 0)
-	pass

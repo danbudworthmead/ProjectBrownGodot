@@ -52,8 +52,13 @@ func test_other_guards_do_not_block_sight() -> void:
 	assert_true(await _look())
 
 
-func test_doors_do_not_block_sight() -> void:
+func test_door_panels_block_sight() -> void:
 	await _add_wall_between(TestWorldBuilder.LAYER_DOOR)
+	assert_false(await _look())
+
+
+func test_door_frames_do_not_block_sight() -> void:
+	await _add_wall_between(TestWorldBuilder.LAYER_DOOR_FRAME)
 	assert_true(await _look())
 
 

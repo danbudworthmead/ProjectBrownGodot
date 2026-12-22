@@ -41,7 +41,7 @@ shape = SubResource("CapsuleShape3D_32h6g")
 
 [node name="RayToPlayer" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-collision_mask = 33
+collision_mask = 97
 
 [node name="VisionArea" type="Area3D" parent="."]
 collision_layer = 4

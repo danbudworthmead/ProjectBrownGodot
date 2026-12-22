@@ -49,7 +49,7 @@ size = Vector3(0.76, 0.355, 0.05)
 
 [node name="Door" instance=ExtResource("1_x7bp1")]
 
-[node name="Door_01" type="MeshInstance3D" parent="PhysicsDoor" index="2"]
+[node name="Door_01" type="MeshInstance3D" parent="PhysicsDoor" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
 mesh = SubResource("ArrayMesh_vrg7e")
 skeleton = NodePath("")
