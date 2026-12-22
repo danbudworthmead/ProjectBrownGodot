@@ -46,14 +46,21 @@ func build() -> void:
 	# The kitchen is L-shaped, round the pantry in its back corner.
 	room_floor(ground, "KitchenFloor", -14, -14, -4, -20, colour_material(KITCHEN_TILE))
 	room_floor(ground, "KitchenFloorBack", -10, -20, -4, -25, colour_material(KITCHEN_TILE))
+	# One room to look into, both halves of it.
+	rooms["KitchenFloor"] = rooms["KitchenFloor"].merge(rooms["KitchenFloorBack"])
+	rooms.erase("KitchenFloorBack")
 	room_floor(ground, "PantryFloor", -14, -20, -10, -25, colour_material(CONCRETE))
 	room_floor(ground, "RestaurantFloor", -4, -14, 6, -25, colour_material(WOOD))
 	room_floor(ground, "OfficeFloor", 6, -14, 10, -25, colour_material(CARPET_BLUE))
 	room_floor(ground, "RestroomFloor", 10, -14, 14, -25, bathroom_material())
 
+	# The player can look in through "wall_window". The others are covered.
 	var win := "wall_window"
-	shell(-14, 14, -25, {-12: win, -8: win, -4: win, 4: win, 8: win, 12: win}, {-6: win, 0: win},
-			{-5: win, -7: win}, {-5: win, -7: win, -17: win})
+	var curtains := "wall_window_curtains"
+	var blinds := "wall_window_blinds"
+	shell(-14, 14, -25, {-12: curtains, -8: curtains, -4: curtains, 4: win, 8: curtains, 12: curtains},
+			{-6: blinds, 0: curtains, 8: win}, {-5: curtains, -7: curtains},
+			{-5: curtains, -7: curtains, -17: win})
 
 	var walls := group(env, "InnerWalls")
 	var door_piece := "wall_door_inner"
@@ -283,8 +290,8 @@ func build_exterior() -> void:
 	out.put("bin_bags", -9.6, -27.2, 0)
 	out.put("crate_stack", -7.4, -26.9, 8)
 	out.put("gas_tank", 2.6, -27.2, 0)
-	out.put("ac_unit", 7.0, -25.15, 0)
-	out.put("ac_unit", 8.4, -25.15, 0)
+	out.put("ac_unit", 11.4, -25.15, 0)
+	out.put("ac_unit", 12.8, -25.15, 0)
 	out.put("tree_round", 7.0, -29.4)
 	out.outer_trees(["tree_round", "tree_blossom", "tree_pine"])
 	out.scatter(60, ["grass_tuft", "grass_tuft", "flowers_white", "flowers_pink", "bush"])

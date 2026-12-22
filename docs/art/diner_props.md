@@ -90,6 +90,8 @@ Colliders are simple boxes (one to three per prop), not the visual mesh.
 | `wet_floor_sign` | Floor | 0.3 × 0.26, 0.62 | Yellow A-frame with a slipping figure on both faces. It could become a gameplay item later. |
 | `neon_open_sign` | Wall or window | 0.7 × 0.3 | Glowing pink OPEN with a blue border, and chains up from the top corners. |
 | `menu_board` | Wall | 1.0 × 0.6 | Chrome-framed black board with a red header, and white items with mustard prices. |
+| `window_curtains` | In a window | 1.06 × 0.8 | Drawn, pleated mint curtains with a mustard hem, on a chrome rail. Used by `wall_window_curtains`. |
+| `window_blinds` | In a window | 1.06 × 0.84 | Closed cream venetian blinds with a red-ended cord. Used by `wall_window_blinds`. |
 
 Counter-top and wall props have no collider, and a test checks that.
 

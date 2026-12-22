@@ -38,9 +38,12 @@ func build() -> void:
 	room_floor(ground, "OfficeFloor", -2, -10, 4, -17, colour_material(CARPET_BLUE))
 	room_floor(ground, "RestroomFloor", 4, -10, 10, -17, bathroom_material())
 
+	# The player can look in through "wall_window". The others are covered.
 	var win := "wall_window"
-	shell(-10, 10, -17, {-8: win, -4: win, 4: win, 8: win}, {-6: win},
-			{-5: win, -7: win}, {-5: win, -7: win, -13: win})
+	var curtains := "wall_window_curtains"
+	var blinds := "wall_window_blinds"
+	shell(-10, 10, -17, {-8: curtains, -4: curtains, 4: win, 8: curtains}, {-6: blinds, 0: win},
+			{-5: curtains, -7: curtains}, {-5: curtains, -7: curtains, -13: win})
 
 	var walls := group(env, "InnerWalls")
 	# Dining room / back rooms. The kitchen has an open gap and a pass-through window.
@@ -85,7 +88,7 @@ func build_dining_room() -> void:
 	prop("trash_can", dining, Vector3(9.5, 0, -3.5))
 	prop("wet_floor_sign", dining, Vector3(9.45, 0, -6.2), 90)
 	var outside: Node = env.get_node("Outside")
-	prop("neon_open_sign", outside, Vector3(4.0, 1.1, -2.84), 180)
+	prop("neon_open_sign", outside, Vector3(-4.0, 1.1, -2.84), 180)
 
 
 func build_kitchen() -> void:

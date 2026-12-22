@@ -40,9 +40,12 @@ func build() -> void:
 	room_floor(ground, "KitchenFloor", -12, -14, 6, -21, colour_material(KITCHEN_TILE))
 	room_floor(ground, "RestroomFloor", 6, -14, 12, -21, bathroom_material())
 
+	# The player can look in through "wall_window". The others are covered.
 	var win := "wall_window"
-	shell(-12, 12, -21, {-8: win, -4: win, 4: win, 8: win}, {-8: win, -2: win},
-			{-5: win, -9: win}, {-5: win, -9: win, -17: win})
+	var curtains := "wall_window_curtains"
+	var blinds := "wall_window_blinds"
+	shell(-12, 12, -21, {-8: curtains, -4: win, 4: curtains, 8: curtains}, {-8: blinds, -2: win},
+			{-5: curtains, -9: curtains}, {-5: curtains, -9: curtains, -17: blinds})
 
 	var walls := group(env, "InnerWalls")
 	# Hall / kitchen and restroom. The kitchen has two open service gaps.

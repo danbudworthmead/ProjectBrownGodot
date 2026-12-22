@@ -19,7 +19,7 @@ The diner is a 16 × 12 building, the same footprint as the tutorial blockout. T
 
 | Area | Where | What's there |
 | --- | --- | --- |
-| Street | z > −3 | Sidewalk, parking lot with cars, a crossing to the door. The player starts here, inside the outside safe zone. A neon OPEN sign hangs in the window east of the door. |
+| Street | z > −3 | Sidewalk, parking lot with cars, a crossing to the door. The player starts here, inside the outside safe zone. A neon OPEN sign hangs in the curtained window west of the door. |
 | Dining room | z −3 to −10 | Checker floor. Four booth sets along the front windows, one against the west wall, and the jukebox. The counter runs east to west in the middle (x −1 to 5) with six stools. Behind it is the staff side, a 1.5 m strip that joins the kitchen door to the restroom corridor. |
 | Restroom corridor | x 5 to 8, z −3 to −10 | The open strip east of the counter, leading to the restroom door. |
 | Restroom | x 4 to 8, z −10 to −15 | Behind a **locked door**. Toilet (the Goal), sink and mirror. The whole room is a safe zone that guards can't enter. |
@@ -55,6 +55,10 @@ Safe zones teach themselves. The sidewalk and doorway are safe, the restroom is 
   - `test/scenes/test_diner_level.gd` checks the Goal and safe zone placement, that every waypoint is on the navmesh, and that the door starts locked and is tied to the key.
   - It also walks two scripted routes with the guards parked. One goes straight to the restroom and must be stopped by the lock; the other fetches the key first and must win.
   - `test/unit/test_door_lock.gd` covers the lock and the pickup on their own.
+
+## Windows
+
+Two are open: the one by the front door (x 2) shows the dining room, and one round the back (x 0) shows the kitchen and the key. Stand at one, on the patch of light, and the camera shows the whole room until you walk away. Guards can't see out. The other windows have curtains or blinds.
 
 ## Customers
 

@@ -41,6 +41,10 @@ The building is 20 × 16 (x −10 to 10, z −3 to −19).
 
 The storeroom is the safe spot: once you have its key, nobody comes in. The two corridor crossings are the hard part. From the kitchen's side door (z −11) the storeroom door is straight across, 4 m away. Cross while the manager walks north. To reach the restroom, wait in the storeroom until he passes its door heading north, then run the 4 m up to the restroom door at z −15 before he turns at z −18.
 
+## Windows
+
+Three are open: the front one at x -4 shows the dining room, and two round the back show the staff room with the storeroom key (x -6) and the corridor (x 0), so you can time the manager. Nothing shows the storeroom. Stand at one, on the patch of light, and the camera shows the whole room until you walk away. Guards can't see out. The other windows have curtains or blinds.
+
 ## Customers
 
 Only three people are still up, one to a booth. They're scenery, so they don't block, hide or give away the player. See `docs/art/customers.md`.

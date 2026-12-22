@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://n6a647s0faj8" path="res://scenes/camera/follow_camera.gd" id="1_064wr"]
 
-[node name="CameraRig" type="Node3D"]
+[node name="CameraRig" type="Node3D" groups=["camera_rig"]]
 script = ExtResource("1_064wr")
 target = NodePath("../Player")
 snappiness = 4.0

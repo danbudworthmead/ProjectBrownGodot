@@ -37,6 +37,10 @@ The building is 20 × 14 (x −10 to 10, z −3 to −17).
 
 Wait in the doorway for WaiterB to start walking west, then go along the staff side behind the counter to the office door. Inside, wait until the cook has turned back from the key corner, run down the gap beside the desk, grab the key and get out. Watch WaiterA's back for the run to the restroom.
 
+## Windows
+
+Three are open: the front one at x 4 shows the dining room, one round the back (x 0) the office and the restroom key, and one on the west side (z -13) the kitchen. Stand at one, on the patch of light, and the camera shows the whole room until you walk away. Guards can't see out. The other windows have curtains or blinds.
+
 ## Customers
 
 Eight: truckers on their break and people passing through, in the booths and at the counter. Both waiters serve them as they pass. They're scenery, so they don't block, hide or give away the player. See `docs/art/customers.md`.

@@ -696,6 +696,43 @@ def menu_board():
     return p
 
 
+# -- Window coverings, for windows the player can't look through. They fill the opening of
+#    scenes/structures/wall_window.tscn (1.085 x 0.86) on the room's side of the glass, which
+#    is +Y. The origin is the middle of the opening.
+
+def window_curtains():
+    """Drawn mint curtains on a chrome rail: two pleated halves with a mustard hem."""
+    p = Prop("window_curtains")
+    p.box((1.06, 0.03, 0.03), (0, 0.105, 0.4), "chrome")
+    pleats = 7
+    for sx in (-1, 1):
+        w = 0.525 / pleats
+        for i in range(pleats):
+            x = sx * (0.004 + w * (i + 0.5))
+            y = 0.078 if i % 2 else 0.092
+            c = "mint" if i % 2 == 0 else "mint_edge"
+            p.box((w, 0.03, 0.7), (x, y, 0.035), {"front": c, "back": c, "side": "mint_edge", "bottom": "mint_edge"})
+            p.box((w, 0.034, 0.07), (x, y, -0.355), {"front": "mustard", "back": "mustard", "side": "orange",
+                                                     "bottom": "orange"})
+    return p
+
+
+def window_blinds():
+    """Closed cream venetian blinds with a pull cord."""
+    p = Prop("window_blinds")
+    p.box((1.06, 0.05, 0.05), (0, 0.095, 0.395), {"front": "chrome", "back": "chrome", "side": "chrome_dark",
+                                                  "bottom": "chrome_dark"})
+    p.box((1.04, 0.008, 0.76), (0, 0.095, -0.01), "chrome_dark")
+    for i in range(9):
+        z = 0.33 - i * 0.084
+        for side in (-1, 1):
+            p.box((1.05, 0.008, 0.074), (0, 0.095 + side * 0.013, z), "cream", rot=(side * 8, 0, 0))
+    p.box((1.05, 0.04, 0.03), (0, 0.095, -0.405), "chrome")
+    p.box((0.01, 0.01, 0.45), (0.45, 0.128, 0.15), "white")
+    p.box((0.03, 0.02, 0.05), (0.45, 0.128, -0.09), "red")
+    return p
+
+
 # -- Restroom (the level goal). Floor props with their back against a wall at -Y. ---
 
 def toilet():
@@ -802,7 +839,7 @@ PROPS = {f.__name__: f for f in (
     booth_seat, booth_table, counter_stool, diner_counter, jukebox,
     cash_register, pie_stand, milkshake_mixer, coffee_machine, plate_stack,
     coat_stand, potted_plant, trash_can, wet_floor_sign,
-    neon_open_sign, menu_board,
+    neon_open_sign, menu_board, window_curtains, window_blinds,
     toilet, restroom_sink, restroom_key, key_blank,
 )}
 

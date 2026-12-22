@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://d0pqrhxwiuwdf" path="res://scenes/structures/wall_window.tscn" id="1_wall"]
+[ext_resource type="PackedScene" path="res://scenes/props/diner/window_blinds.tscn" id="2_cover"]
+
+[node name="Wall_Window_Blinds" instance=ExtResource("1_wall")]
+
+[node name="Blinds" parent="." instance=ExtResource("2_cover")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3256, 0)

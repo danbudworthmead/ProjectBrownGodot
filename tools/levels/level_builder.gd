@@ -30,6 +30,7 @@ const DOOR_SOLID := "res://scenes/interactables/door_02.tscn"
 const KEY := "res://scenes/interactables/key_pickup.tscn"
 const Dresser := preload("res://tools/levels/exterior_dresser.gd")
 const Seater := preload("res://tools/levels/customer_seater.gd")
+const WindowPlacer := preload("res://tools/levels/window_placer.gd")
 # Short names for seating customers.
 const Look = Customer.Look
 const Dish = Customer.Dish
@@ -64,6 +65,8 @@ var next_level := ""
 
 var level: Node3D
 var env: NavigationRegion3D
+## Each room's floor (x and z), by the name given to room_floor(). The windows show these.
+var rooms := {}
 
 
 func _initialize() -> void:
@@ -83,6 +86,7 @@ func _initialize() -> void:
 	level.next_level = next_level
 
 	build()
+	WindowPlacer.add_to(self, rooms.values())
 	bake_navmesh()
 	save()
 	quit()
@@ -187,6 +191,7 @@ func floor_plane(parent: Node, name: String, center: Vector3, size: Vector2, mat
 
 ## A room's floor from its corners on the ground plane (x, z), drawn just above the grass.
 func room_floor(parent: Node, name: String, x0: float, z0: float, x1: float, z1: float, material: Material) -> void:
+	rooms[name] = Rect2(minf(x0, x1), minf(z0, z1), absf(x1 - x0), absf(z1 - z0))
 	floor_plane(parent, name, Vector3((x0 + x1) / 2, 0.01, (z0 + z1) / 2),
 			Vector2(absf(x1 - x0), absf(z1 - z0)), material)
 

@@ -39,6 +39,10 @@ The building is 24 × 18 (x −12 to 12, z −3 to −21).
 
 Work through the hall from lane to lane between the table rows. Waiter1 is slow but covers everything, so note where he is first. Enter the kitchen through a gap while Waiter3 is out in the hall. Then follow Cook2 round the east island, staying behind him, to reach the key.
 
+## Windows
+
+Two are open: the front one at x -4 shows the hall, and one round the back (x -2) shows the kitchen and the key. Stand at one, on the patch of light, and the camera shows the whole room until you walk away. Guards can't see out. The other windows have curtains or blinds.
+
 ## Customers
 
 Thirteen wedding guests at the eight tables. Three chairs are empty. They're scenery, so they don't block, hide or give away the player. See `docs/art/customers.md`.

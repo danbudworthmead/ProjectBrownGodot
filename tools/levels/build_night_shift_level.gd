@@ -43,8 +43,12 @@ func build() -> void:
 	room_floor(ground, "StoreroomFloor", 2, -8, 10, -14, colour_material(CONCRETE))
 	room_floor(ground, "RestroomFloor", 2, -14, 10, -19, bathroom_material())
 
+	# The player can look in through "wall_window". The others are covered.
 	var win := "wall_window"
-	shell(-10, 10, -19, {-8: win, -4: win, 4: win, 8: win}, {}, {-5: win}, {-5: win, -11: win})
+	var curtains := "wall_window_curtains"
+	var blinds := "wall_window_blinds"
+	shell(-10, 10, -19, {-8: curtains, -4: win, 4: curtains, 8: curtains}, {-6: win, 0: win},
+			{-5: curtains}, {-5: curtains, -11: blinds})
 
 	var walls := group(env, "InnerWalls")
 	var door_piece := "wall_door_inner"
@@ -90,7 +94,7 @@ func build_dining_room() -> void:
 	prop("menu_board", dining, Vector3(6.0, 1.15, -7.84), 180)
 	prop("wet_floor_sign", dining, Vector3(2.6, 0, -7.4))
 	var outside: Node = env.get_node("Outside")
-	prop("neon_open_sign", outside, Vector3(-4.0, 1.1, -2.84), 180)
+	prop("neon_open_sign", outside, Vector3(4.0, 1.1, -2.84), 180)
 
 	var corridor := group(env, "Corridor")
 	prop("trash_can", corridor, Vector3(-1.6, 0, -18.5))
@@ -226,8 +230,8 @@ func build_exterior() -> void:
 	out.put("traffic_cone", 12.2, -5.0)
 	out.put("traffic_cone", 14.9, -4.8)
 	# The back yard.
-	out.put("ac_unit", -6.0, -19.15, 0)
-	out.put("ac_unit", -4.7, -19.15, 0)
+	out.put("ac_unit", 4.0, -19.15, 0)
+	out.put("ac_unit", 5.3, -19.15, 0)
 	out.put("gas_tank", 4.4, -21.0, 0)
 	out.put("oil_drums", 7.4, -21.2, 0)
 	out.put("bench", 0, -20.8, 0)

@@ -34,6 +34,7 @@ const FURN := "res://scenes/furniture/%s.tscn"
 const GUARD := "res://scenes/characters/guard/guard.tscn"
 const Dresser := preload("res://tools/levels/exterior_dresser.gd")
 const Seater := preload("res://tools/levels/customer_seater.gd")
+const WindowPlacer := preload("res://tools/levels/window_placer.gd")
 # Short names for seating customers.
 const Look = Customer.Look
 const Dish = Customer.Dish
@@ -82,6 +83,8 @@ func _initialize() -> void:
 	build_guards()
 	build_customers()
 	build_exterior()
+	# The dining room and the kitchen. The restroom has no windows.
+	WindowPlacer.add_to(self, [Rect2(-8, -10, 16, 7), Rect2(-8, -15, 12, 5)])
 	bake_navmesh()
 	save()
 	quit()
@@ -186,19 +189,20 @@ func build_outer_walls() -> void:
 	# Same 16 x 12 shell as the tutorial: straight pieces centred on the 2 m grid,
 	# corners on the building's corners. Rotation turns each piece's outside outwards.
 	var walls := group(env, "OuterWalls")
-	var front := {-6: "wall_window", -4: "wall_straight", -2: "wall_window", 0: "wall_door",
-			2: "wall_window", 4: "wall_straight", 6: "wall_window"}
+	# The player can look in through "wall_window". The other windows are covered.
+	var front := {-6: "wall_window_curtains", -4: "wall_straight", -2: "wall_window_curtains", 0: "wall_door",
+			2: "wall_window", 4: "wall_straight", 6: "wall_window_curtains"}
 	for x in front:
 		place(STRUCT % front[x], walls, Vector3(x, 0, -3), 0)
-	var back := {-6: "wall_window", -4: "wall_straight", -2: "wall_straight", 0: "wall_window",
+	var back := {-6: "wall_window_blinds", -4: "wall_straight", -2: "wall_straight", 0: "wall_window",
 			2: "wall_straight", 4: "wall_straight", 6: "wall_straight"}
 	for x in back:
 		place(STRUCT % back[x], walls, Vector3(x, 0, -15), 180)
-	var east := {-5: "wall_straight", -7: "wall_window", -9: "wall_straight", -11: "wall_straight",
+	var east := {-5: "wall_straight", -7: "wall_window_curtains", -9: "wall_straight", -11: "wall_straight",
 			-13: "wall_straight"}
 	for z in east:
 		place(STRUCT % east[z], walls, Vector3(8, 0, z), 90)
-	var west := {-5: "wall_straight", -7: "wall_window", -9: "wall_straight", -11: "wall_window",
+	var west := {-5: "wall_straight", -7: "wall_window_curtains", -9: "wall_straight", -11: "wall_window_blinds",
 			-13: "wall_straight"}
 	for z in west:
 		place(STRUCT % west[z], walls, Vector3(-8, 0, z), -90)
@@ -347,8 +351,8 @@ func build_restroom() -> void:
 
 func build_outside() -> void:
 	var outside := group(env, "Outside")
-	# Neon sign hung outside the window east of the door, facing the street.
-	prop("neon_open_sign", outside, Vector3(2.0, 1.1, -2.84), 180)
+	# Neon sign hung outside the curtained window west of the door, facing the street.
+	prop("neon_open_sign", outside, Vector3(-2.0, 1.1, -2.84), 180)
 	# Parking bay lines.
 	var line_mat := colour_material(LINE)
 	for i in 9:
