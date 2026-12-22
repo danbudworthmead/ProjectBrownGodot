@@ -8,6 +8,10 @@ func _main_menu() -> MainMenu:
 	return add_child_autofree(load(MainMenu.SCENE).instantiate())
 
 
+func before_each() -> void:
+	LevelSelect.last_level = 0
+
+
 func _pause_menu() -> PauseMenu:
 	var menu: PauseMenu = PauseMenuScene.instantiate()
 	menu.pause_game = false
@@ -24,56 +28,161 @@ func _cancel() -> InputEventAction:
 func test_main_menu_opens_with_play_focused() -> void:
 	var menu := _main_menu()
 	assert_true(menu.main_list.visible)
-	assert_false(menu.level_list.visible)
+	assert_false(menu.level_select.visible)
 	assert_true(menu.main_list.get_child(0).has_focus())
 
 
-func test_levels_button_swaps_lists_and_cancel_goes_back() -> void:
+func _press(menu: MainMenu, action: String) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	menu.level_select._gui_input(event)
+
+
+func test_the_town_paints_what_the_buttons_say() -> void:
+	var menu := _main_menu()
+	assert_eq(menu._painted, [["Play", "Levels", "Sound", "Quit"], 0])
+	menu.main_list.get_child(2).grab_focus()
+	menu._process(0.0)
+	assert_eq(menu._painted[1], 2)
+	assert_almost_eq(menu.town._goal, Town.bay_spot(2), Vector3.ONE * 0.01, "he goes to stand by it")
+	menu.main_list.get_child(2).pressed.emit()
+	menu._process(0.0)
+	assert_eq(menu._painted[0].size(), 3, "the volumes and Back")
+	assert_string_contains(menu._painted[0][0], "Music")
+
+
+func test_buttons_lie_over_their_bays() -> void:
+	var menu := _main_menu()
+	await wait_process_frames(2)
+	menu.town.jump()
+	menu._follow_town()
+	for row in 4:
+		var button: Button = menu.main_list.get_child(row)
+		var middle := button.get_global_transform_with_canvas() * (button.size / 2)
+		var ground := menu.town.screen_to_ground(middle)
+		var bay := Rect2(Town.BAYS + Vector2(0, row * Town.BAY.y), Town.BAY)
+		assert_true(bay.has_point(Vector2(ground.x, ground.z)), "%s is on its bay" % button.text)
+
+
+func test_levels_button_goes_to_the_levels_and_cancel_goes_back() -> void:
 	var menu := _main_menu()
 	menu.main_list.get_child(1).pressed.emit()
 	assert_false(menu.main_list.visible)
-	assert_true(menu.level_list.visible)
-	assert_true(menu.level_list.get_child(0).has_focus())
+	assert_true(menu.level_select.visible)
+	assert_true(menu.level_select.has_focus())
 	menu._unhandled_input(_cancel())
 	assert_true(menu.main_list.visible)
-	assert_false(menu.level_list.visible)
+	assert_true(menu.main_list.get_child(1).has_focus(), "back on Levels")
+	assert_false(menu.level_select.visible)
 
 
-func test_cancel_steps_back_from_a_set_to_the_sets() -> void:
+func test_back_and_the_car_park_lead_out_of_the_levels() -> void:
 	var menu := _main_menu()
-	menu.main_list.get_child(1).pressed.emit()
-	menu.level_list.get_child(1).pressed.emit()
-	assert_true(menu.set_list.get_child(0).has_focus())
-	menu._unhandled_input(_cancel())
-	assert_false(menu.set_list.visible)
-	assert_true(menu.level_list.get_child(1).has_focus(), "on the set he came from")
-	menu._unhandled_input(_cancel())
+	menu.show_levels()
+	menu.level_select.back_button.pressed.emit()
 	assert_true(menu.main_list.visible)
-	assert_false(menu.level_list.visible)
+	menu.main_list.get_child(1).pressed.emit()
+	_press(menu, "ui_left")
+	assert_true(menu.main_list.visible, "the car park is left of the first level")
+
+
+func test_arrow_keys_reach_every_level() -> void:
+	var menu := _main_menu()
+	menu.show_levels()
+	for i in MainMenu.LEVELS.size():
+		assert_eq(LevelSelect.last_level, i, "right runs through all of them")
+		assert_almost_eq(menu.town._goal, Town.plot_at(i) + Vector3(0, 0, Town.LANE), Vector3.ONE * 0.01)
+		_press(menu, "ui_right")
+	assert_eq(LevelSelect.last_level, MainMenu.LEVELS.size() - 1, "and stops at the last")
+	_press(menu, "ui_up")
+	assert_eq(LevelSelect.last_level, 9, "up is the street behind")
+	_press(menu, "ui_up")
+	_press(menu, "ui_up")
+	assert_eq(LevelSelect.last_level, 4)
+	_press(menu, "ui_down")
+	assert_eq(LevelSelect.last_level, 9)
+
+
+func test_enter_starts_the_level_he_is_at() -> void:
+	var menu := _main_menu()
+	menu.show_levels()
+	# Or it really would.
+	menu.level_select.chosen.disconnect(menu.play_level)
+	watch_signals(menu.level_select)
+	_press(menu, "ui_right")
+	_press(menu, "ui_accept")
+	assert_signal_emitted_with_parameters(menu.level_select, "chosen", [MainMenu.LEVELS[1].scene])
+
+
+func test_click_goes_to_a_level_and_then_in() -> void:
+	var menu := _main_menu()
+	menu.show_levels()
+	menu.level_select.chosen.disconnect(menu.play_level)
+	watch_signals(menu.level_select)
+	menu.town.jump()
+	for i in 2:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = true
+		click.position = menu.town.camera.unproject_position(Town.plot_at(1) + Vector3(-12, 0, 0))
+		menu.level_select._gui_input(click)
+		assert_eq(LevelSelect.last_level, 1)
+		assert_signal_emit_count(menu.level_select, "chosen", i)
+		menu.town.jump()
+
+
+func test_every_level_stands_on_its_own_ground() -> void:
+	var town: Town = _main_menu().town
+	for i in MainMenu.LEVELS.size():
+		assert_eq(Town.level_at(Town.plot_at(i)), i, MainMenu.LEVELS[i].name)
+		assert_true(ResourceLoader.exists(PlotPicture.PICTURES % PlotPicture.name_of(MainMenu.LEVELS[i])),
+				"%s has a picture" % MainMenu.LEVELS[i].name)
+	assert_eq(Town.level_at(Town.bay_spot(0)), -1)
+	assert_eq(town._names.size(), MainMenu.LEVELS.size())
+
+
+func test_the_view_fits_the_window() -> void:
+	for window: Vector2i in [Vector2i(1152, 648), Vector2i(1920, 1080), Vector2i(3440, 1440), Vector2i(1024, 768)]:
+		var viewport: SubViewport = add_child_autofree(SubViewport.new())
+		viewport.size = window
+		var menu: MainMenu = load(MainMenu.SCENE).instantiate()
+		viewport.add_child(menu)
+		var room := Rect2(Vector2.ZERO, window)
+		for corner: Vector2 in [Vector2.ZERO, Town.BAY * Vector2(1, 4)]:
+			var at := Town.BAYS + corner
+			assert_true(room.has_point(menu.town.camera.unproject_position(Vector3(at.x, 0, at.y))), "the bays fit in %s" % window)
+		menu.show_levels()
+		for i in MainMenu.LEVELS.size():
+			menu.town.show_level(i)
+			menu.town.jump()
+			for paint: MeshInstance3D in [menu.town._names[i]]:
+				var box := paint.global_transform * paint.get_aabb()
+				for corner in 8:
+					var at := menu.town.camera.unproject_position(box.get_endpoint(corner))
+					assert_true(room.has_point(at), "%s's name fits in %s" % [MainMenu.LEVELS[i].name, window])
+
+
+func test_every_letter_the_menus_use_has_been_drawn() -> void:
+	var words := "CAUGHT SHORT PAUSED CAUGHT! YOU ESCAPED! Press Enter Esc for the main menu 0123456789 < >"
+	for level in MainMenu.LEVELS:
+		words += level.name
+	var font: Font = load("res://assets/fonts/road_paint.ttf")
+	for c in words:
+		assert_true(c == "?" or RoadLettering._glyph(c) != RoadLettering._glyph("?"), "'%s' is drawn" % c)
+		assert_true(font.has_char(c.unicode_at(0)), "'%s' is in the font" % c)
 
 
 func test_level_list_follows_the_campaign() -> void:
-	var menu := _main_menu()
-	assert_eq(menu.level_list.get_child_count(), MainMenu.SETS.size() + 1, "every set, and Back")
-	var listed := []
-	for i in MainMenu.SETS.size():
-		menu.level_list.get_child(i).pressed.emit()
-		assert_false(menu.level_list.visible)
-		assert_true(menu.set_list.visible)
-		var buttons := menu.set_list.get_children().map(func(button): return button.text)
-		assert_eq(buttons.pop_back(), "Back")
-		assert_eq(buttons.size(), 5, MainMenu.SETS[i])
-		listed.append_array(buttons)
 	for i in MainMenu.LEVELS.size():
-		assert_eq(listed[i], "%d. %s" % [i + 1, MainMenu.LEVELS[i].name])
-	for i in MainMenu.LEVELS.size():
-		var level: World = autofree(load(MainMenu.LEVELS[i].scene).instantiate())
+		var entry: Dictionary = MainMenu.LEVELS[i]
+		var level: World = autofree(load(entry.scene).instantiate())
 		for err in get_errors():
 			if err.contains_text("invalid UID") and err.contains_text("using text path instead"):
 				err.handled = true
 		var next: String = MainMenu.LEVELS[i + 1].scene if i + 1 < MainMenu.LEVELS.size() else ""
-		assert_eq(level.next_level, next, "%s leads to the next in the list" % MainMenu.LEVELS[i].name)
-		assert_not_null(level.get_node_or_null("PauseMenu"), "%s can be paused" % MainMenu.LEVELS[i].name)
+		assert_eq(level.next_level, next, "%s leads to the next in the list" % entry.name)
+		assert_not_null(level.get_node_or_null("PauseMenu"), "%s can be paused" % entry.name)
 
 
 func test_cancel_opens_and_closes_the_pause_menu() -> void:

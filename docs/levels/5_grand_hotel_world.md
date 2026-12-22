@@ -1,6 +1,6 @@
 # Level 5: the grand hotel
 
-`scenes/worlds/levels/5_grand_hotel_world.tscn` is built by `tools/levels/build_grand_hotel_level.gd`. It's the last level: winning it replays it. Seven staff, three keys in a chain, and the longest route.
+`scenes/worlds/levels/5_grand_hotel_world.tscn` is built by `tools/levels/build_grand_hotel_level.gd`. It's the last of the restaurants: winning it leads to the first of the offices. Seven staff, three keys in a chain, and the longest route.
 
 ## What's new
 

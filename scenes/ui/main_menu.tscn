@@ -1,9 +1,17 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1_script"]
 [ext_resource type="Script" path="res://scenes/ui/menu_list.gd" id="2_list"]
 [ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="3_theme"]
 [ext_resource type="Script" path="res://scenes/ui/sound_menu.gd" id="4_sound"]
+[ext_resource type="Script" path="res://scenes/ui/level_select.gd" id="5_levels"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 24.0
+content_margin_bottom = 6.0
+bg_color = Color(0.192, 0.212, 0.22, 1)
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -12,10 +20,52 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("3_theme")
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Bays" type="CanvasLayer" parent="."]
+
+[node name="MainList" type="VBoxContainer" parent="Bays"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+theme_override_constants/separation = 0
+script = ExtResource("2_list")
+
+[node name="SoundList" type="VBoxContainer" parent="Bays"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+theme_override_constants/separation = 0
+script = ExtResource("4_sound")
+
+[node name="LevelSelect" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_levels")
+
+[node name="BackButton" type="Button" parent="LevelSelect"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 142.0
+offset_bottom = 78.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_back")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back")
+text = "Back"
+
+[node name="Fade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,57 +73,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.16, 0.07, 0.06, 1)
-
-[node name="Centre" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Column" type="VBoxContainer" parent="Centre"]
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="Title" type="Label" parent="Centre/Column"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.74, 0.25, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.02, 0.02, 1)
-theme_override_constants/outline_size = 16
-theme_override_font_sizes/font_size = 96
-text = "PROJECT BROWN"
-horizontal_alignment = 1
-
-[node name="MainList" type="VBoxContainer" parent="Centre/Column"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 6
-script = ExtResource("2_list")
-
-[node name="LevelList" type="VBoxContainer" parent="Centre/Column"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 6
-script = ExtResource("2_list")
-
-[node name="SetList" type="VBoxContainer" parent="Centre/Column"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 6
-script = ExtResource("2_list")
-
-[node name="SoundList" type="VBoxContainer" parent="Centre/Column"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 6
-script = ExtResource("4_sound")
+color = Color(0.192, 0.212, 0.22, 1)

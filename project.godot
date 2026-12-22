@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="ProjectBrown"
+config/name="Caught Short"
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
@@ -33,6 +33,10 @@ window/size/mode=3
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/beehave/plugin.cfg", "res://addons/cyclops_level_builder/plugin.cfg", "res://addons/gut/plugin.cfg")
+
+[gui]
+
+theme/custom_font="res://assets/fonts/road_paint.ttf"
 
 [input]
 

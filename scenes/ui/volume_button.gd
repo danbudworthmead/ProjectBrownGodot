@@ -1,11 +1,13 @@
 class_name VolumeButton
 extends Button
 ## A menu button that sets a volume: left and right turn it down and up, and so does clicking
-## its left or right half.
+## left or right of the number.
 
 ## "music" or "effects" (see SoundSettings).
 var kind: StringName
 var label := ""
+## Where along the button its left side ends and its right begins, for clicks.
+var middle := 0.5
 
 
 func _ready() -> void:
@@ -30,7 +32,7 @@ func _gui_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_right", true):
 		by = 1
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		by = -1 if event.position.x < size.x / 2.0 else 1
+		by = -1 if event.position.x < size.x * middle else 1
 	if by != 0:
 		accept_event()
 		change(by)

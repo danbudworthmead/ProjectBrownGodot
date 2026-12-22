@@ -1,6 +1,10 @@
 class_name MainMenu extends Control
 ## The title screen, and the game's main scene: play from the first level, pick a
 ## level, or quit.
+##
+## It all happens in a Town. The menu's buttons are really here, for the keyboard and mouse,
+## but can't be seen: they lie exactly over the car park's bays, where the town paints what
+## they say.
 
 
 const SCENE := "res://scenes/ui/main_menu.tscn"
@@ -8,7 +12,7 @@ const SCENE := "res://scenes/ui/main_menu.tscn"
 const RESTAURANTS := "Restaurants"
 const OFFICES := "Offices"
 const SITES := "Construction Sites"
-## The level list has a button for each of these, which opens the levels in that set.
+## The town has a street for each of these.
 const SETS: Array[String] = [RESTAURANTS, OFFICES, SITES]
 
 ## The campaign, in order. Play starts the first one.
@@ -31,49 +35,51 @@ const LEVELS: Array[Dictionary] = [
 ]
 
 
+## How many of the buttons' pixels lie on a metre of the car park.
+const PIXELS_PER_METRE := 20.0
+## Seconds he has to get in through a level's door before it starts.
+const LEAVE_TIME := 0.55
+
+var town := Town.new()
+
+var _painted := []
+var _leaving := false
+
+@onready var bays: CanvasLayer = $Bays
 @onready var main_list: MenuList = %MainList
-@onready var level_list: MenuList = %LevelList
-@onready var set_list: MenuList = %SetList
 @onready var sound_list: SoundMenu = %SoundList
+@onready var level_select: LevelSelect = %LevelSelect
+@onready var fade: ColorRect = %Fade
 
 
 func _ready() -> void:
 	Soundtrack.play(&"menu")
+	add_child(town)
+	level_select.town = town
 	main_list.add_button("Play", play_level.bind(LEVELS[0].scene))
-	main_list.add_button("Levels", show_levels.bind(0))
+	main_list.add_button("Levels", show_levels)
 	main_list.add_button("Sound", show_sound)
 	main_list.add_button("Quit", get_tree().quit)
-	for set_name in SETS:
-		level_list.add_button(set_name, show_set.bind(set_name))
-	level_list.add_button("Back", show_main, &"ui_back")
-	sound_list.closed.connect(show_main)
+	for list: MenuList in [main_list, sound_list]:
+		for button: Button in list.get_children():
+			button.custom_minimum_size = Town.BAY * PIXELS_PER_METRE
+	level_select.chosen.connect(play_level)
+	level_select.closed.connect(show_main.bind(1))
+	sound_list.closed.connect(show_main.bind(2))
 	show_main()
+	_follow_town()
+	town.jump()
 
 
-func show_main() -> void:
-	level_list.hide()
-	set_list.hide()
+func show_main(focused := 0) -> void:
+	level_select.hide()
 	sound_list.hide()
-	main_list.open()
+	main_list.open(focused)
 
 
-## The sets, with the one he has just been looking at focused.
-func show_levels(focused := 0) -> void:
+func show_levels() -> void:
 	main_list.hide()
-	set_list.hide()
-	level_list.open(focused)
-
-
-func show_set(set_name: String) -> void:
-	for button in set_list.get_children():
-		set_list.remove_child(button)
-		button.queue_free()
-	for i in LEVELS.size():
-		if LEVELS[i].set == set_name:
-			set_list.add_button("%d. %s" % [i + 1, LEVELS[i].name], play_level.bind(LEVELS[i].scene))
-	set_list.add_button("Back", show_levels.bind(SETS.find(set_name)), &"ui_back")
-	level_list.hide()
-	set_list.open()
+	level_select.open()
 
 
 func show_sound() -> void:
@@ -81,16 +87,49 @@ func show_sound() -> void:
 	sound_list.open()
 
 
+## He runs in through the level's door, and it starts.
 func play_level(scene: String) -> void:
+	if _leaving:
+		return
+	_leaving = true
+	for i in LEVELS.size():
+		if LEVELS[i].scene == scene:
+			LevelSelect.last_level = i
+			town.show_level(i)
+			town.go_in(i)
+	create_tween().tween_property(fade, "modulate:a", 1.0, LEAVE_TIME * 0.6).set_delay(LEAVE_TIME * 0.4)
+	await get_tree().create_timer(LEAVE_TIME).timeout
 	get_tree().change_scene_to_file(scene)
 
 
+func _process(_delta: float) -> void:
+	_follow_town()
+
+
+## Keeps the buttons over the bays as the camera moves, and the paint and him up to date with
+## the buttons.
+func _follow_town() -> void:
+	bays.transform = town.ground_to_screen(Vector3(Town.BAYS.x, 0, Town.BAYS.y), PIXELS_PER_METRE)
+	if _leaving or level_select.visible:
+		_painted = []
+		return
+	var list: MenuList = sound_list if sound_list.visible else main_list
+	var words := list.get_children().map(func(button: Button) -> String: return button.text)
+	var picked := 0
+	for button: Button in list.get_children():
+		if button.has_focus():
+			picked = button.get_index()
+	if _painted != [words, picked]:
+		_painted = [words, picked]
+		town.paint_bays(words)
+		town.show_bay(picked)
+	for button in sound_list.get_children():
+		if button is VolumeButton:
+			button.middle = town.word_middle(button.text, "<", ">") / Town.BAY.x
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not main_list.visible and event.is_action_pressed("ui_cancel"):
+	if not main_list.visible and not _leaving and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		if set_list.visible:
-			# One step back, to the sets.
-			set_list.get_child(-1).pressed.emit()
-		else:
-			Sounds.play(&"ui_back")
-			show_main()
+		Sounds.play(&"ui_back")
+		show_main(1 if level_select.visible else 2)
