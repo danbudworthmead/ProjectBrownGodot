@@ -10,6 +10,10 @@ signal won
 const GUARD_GROUP := &"guards"
 
 
+## The level the win screen moves on to. Leave empty to replay this one.
+@export_file("*.tscn") var next_level := ""
+
+
 var has_reached_goal: bool = false
 var has_won := false
 var is_game_over := false
@@ -39,6 +43,7 @@ func _on_start_body_entered(_body: Node3D) -> void:
 	has_won = true
 	won.emit()
 	if win_screen:
+		win_screen.next_scene = next_level
 		win_screen.open()
 
 

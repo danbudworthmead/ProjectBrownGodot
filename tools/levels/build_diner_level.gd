@@ -61,6 +61,8 @@ func _initialize() -> void:
 	get_root().add_child.call_deferred(level)
 	await process_frame
 	env = level.get_node("Environment")
+	# Winning moves on to level 2 (built by build_truck_stop_level.gd).
+	level.next_level = "res://scenes/worlds/levels/2_truck_stop_world.tscn"
 
 	build_ground()
 	build_outer_walls()
@@ -217,6 +219,10 @@ func build_inner_walls() -> void:
 	# Locked until the player picks up the key in the kitchen (see build_kitchen).
 	restroom_door = place("res://scenes/interactables/door_02.tscn", walls, Vector3(6.5, 0, -10), 0, "RestroomDoor")
 	restroom_door.locked = true
+	# The red circle, like the first lock in every level (see LockMark.PRESETS). The key
+	# in the kitchen hangs the same mark.
+	restroom_door.mark_shape = LockMark.PRESETS[0][0]
+	restroom_door.mark_colour = LockMark.PRESETS[0][1]
 
 	# The closed kitchen door cuts the navmesh, so guards need a link through it. The
 	# restroom gets none: it is a safe zone guards can't enter.

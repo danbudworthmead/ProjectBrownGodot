@@ -99,7 +99,8 @@ Counter-top and wall props have no collider, and a test checks that.
 | --- | --- | --- |
 | `toilet` | 0.47 × 0.6, 0.86 | White, lid down, with the tank against the wall. |
 | `restroom_sink` | 0.5 × 0.44, 0.9 | Pedestal sink with a chrome-framed mirror above it. The back goes against the wall. |
-| `restroom_key` | 0.16 × 0.03, 0.52 | Red paddle with "WC" on both faces and a glowing gold key. No collider. Used as the model of `scenes/interactables/key_pickup.tscn`, which shows it at 1.8× scale. |
+| `restroom_key` | 0.16 × 0.03, 0.52 | Red paddle with "WC" on both faces and a glowing gold key. No collider. No longer used in game, since keys hang a lock mark instead (see `key_blank`). |
+| `key_blank` | 0.1 × 0.07, 0.3 (from 0.28 to 0.59 up) | The restroom key's chrome eyelet, chain and glowing gold key without the paddle. No collider. Used as the model of `scenes/interactables/key_pickup.tscn`, which shows it at 1.8× scale and hangs a fob in its door's lock mark (`LockMark`) below the eyelet. |
 
 **Later batches:**
 

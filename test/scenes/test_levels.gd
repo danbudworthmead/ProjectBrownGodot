@@ -10,6 +10,10 @@ const LEVELS := [
 	"res://scenes/worlds/levels/1_diner_world.tscn",
 	"res://scenes/worlds/gardens/garden_player_concepts.tscn",
 	"res://scenes/worlds/gardens/garden_commuter_styles.tscn",
+	"res://scenes/worlds/levels/2_truck_stop_world.tscn",
+	"res://scenes/worlds/levels/3_night_shift_world.tscn",
+	"res://scenes/worlds/levels/4_banquet_hall_world.tscn",
+	"res://scenes/worlds/levels/5_grand_hotel_world.tscn",
 ]
 
 
@@ -51,7 +55,7 @@ func test_levels_load_and_run(level_path = use_parameters(LEVELS)) -> void:
 
 
 func test_guarded_levels_contain_guards() -> void:
-	for level_path in [LEVELS[0], LEVELS[1], LEVELS[3], LEVELS[5]]:
+	for level_path in [LEVELS[0], LEVELS[1], LEVELS[3], LEVELS[5], LEVELS[8], LEVELS[9], LEVELS[10], LEVELS[11]]:
 		var level: Node = autofree(_load_level(level_path))
 		assert_gt(_guards_in(level).size(), 0, "%s should have at least one guard" % level_path)
 

@@ -2,7 +2,7 @@ class_name EndScreen extends CanvasLayer
 ## A full-screen message that ends a run: game_over_screen.tscn when a guard catches
 ## the player, and win_screen.tscn (which inherits it) when the player escapes.
 ## Pauses the game, and restarts the level when the player presses ui_accept
-## (Enter or Space).
+## (Enter or Space), or moves on to `next_scene` if one is set.
 
 
 ## Seconds the screen takes to fade in.
@@ -10,6 +10,13 @@ class_name EndScreen extends CanvasLayer
 ## Pause the scene tree while the screen is up. Tests turn this off, because GUT
 ## stops too when the tree is paused.
 @export var pause_game: bool = true
+## Hint shown in place of the scene's own when there's a next_scene to move on to.
+@export var next_scene_hint := "Press Enter for the next level"
+
+
+## Scene file that ui_accept loads instead of reloading the current one. World sets
+## this on the win screen from its next_level.
+var next_scene := ""
 
 
 @onready var root: Control = $Root
@@ -20,6 +27,8 @@ func _ready() -> void:
 
 
 func open() -> void:
+	if not next_scene.is_empty():
+		$Root/Text/Hint.text = next_scene_hint
 	show()
 	if pause_game:
 		get_tree().paused = true
@@ -36,4 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func restart() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	if next_scene.is_empty():
+		get_tree().reload_current_scene()
+	else:
+		get_tree().change_scene_to_file(next_scene)
