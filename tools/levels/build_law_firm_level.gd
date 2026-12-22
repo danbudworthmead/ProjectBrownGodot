@@ -160,8 +160,6 @@ func build_exterior() -> void:
 	out.park("car_mint", 5)
 	out.park("taxi", -5, true)
 	out.wheel_stops([-5, -4, -2, -1, 1, 2, 3, 4, 5])
-	out.put("flagpole", -10.6, -2.3, 180)
-	out.put("flagpole", 11.6, -2.3, 180)
 	out.paving("Courtyard", -17.0, -6.0, -13.4, -16.0)
 	out.put("fountain", -15.3, -11.0)
 	out.put("bench", -14.4, -7.4, 0)

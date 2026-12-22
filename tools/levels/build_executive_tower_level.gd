@@ -194,8 +194,6 @@ func build_exterior() -> void:
 	for bay in [-6, -4, -2, 2, 5]:
 		out.park("limo" if bay % 4 == 0 or bay == 5 else "car_cream", bay)
 	out.wheel_stops([-6, -5, -3, -2, -1, 1, 2, 3, 4, 6])
-	out.put("flagpole", -12.2, -2.3, 180)
-	out.put("flagpole", 13.0, -2.3, 180)
 	for z in [-6.0, -20.0]:
 		out.put("flower_bed", 17.4, z, 90)
 	out.paving("Plaza", 15.4, -8.0, 19.4, -18.0)

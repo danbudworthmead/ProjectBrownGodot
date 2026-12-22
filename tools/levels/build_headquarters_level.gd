@@ -183,8 +183,6 @@ func build_exterior() -> void:
 	for bay in [-6, -5, -2, 2, 4, 6]:
 		out.park(["car_blue", "limo", "car_cream", "car_red"][absi(bay) % 4], bay)
 	out.wheel_stops([-6, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6])
-	out.put("flagpole", -12.2, -2.3, 180)
-	out.put("flagpole", 13.0, -2.3, 180)
 	out.paving("Plaza", -19.2, -6.0, -15.4, -18.0)
 	out.put("fountain", -17.3, -12.0)
 	out.put("bench", -16.4, -8.0, 0)

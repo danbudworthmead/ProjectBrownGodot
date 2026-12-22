@@ -242,7 +242,7 @@ func build_customers() -> void:
 		seats.table(Vector3(guest[0], 0, guest[1]), guest[2], guest[3], guest[4], guest[5], guest[6])
 
 
-## The grand entrance: red carpet, flags, a taxi rank and formal gardens.
+## The grand entrance: red carpet, a taxi rank and formal gardens.
 func build_exterior() -> void:
 	var out := Dresser.new(self, 14, -25, 505)
 	out.ground()
@@ -252,7 +252,6 @@ func build_exterior() -> void:
 	for x in [-12, -8, -4, 4, 8, 12]:
 		out.on_front("window_box", x, 0.66)
 	for side in [-1, 1]:
-		out.put("flagpole", side * 5.2, -0.4, 0 if side > 0 else 180)
 		out.put("topiary_ball", side * 6.2, -2.45)
 		out.put("flower_bed", side * 10.0, -2.4, 180)
 		out.put("lantern", side * 8.0, -0.3)
