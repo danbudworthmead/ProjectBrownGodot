@@ -19,7 +19,7 @@ The diner is a 16 × 12 building, the same footprint as the tutorial blockout. T
 
 | Area | Where | What's there |
 | --- | --- | --- |
-| Street | z > −3 | Sidewalk, parking lot, potted plants. The player starts here, inside the outside safe zone. A neon OPEN sign hangs in the window east of the door. |
+| Street | z > −3 | Sidewalk, parking lot with cars, a crossing to the door. The player starts here, inside the outside safe zone. A neon OPEN sign hangs in the window east of the door. |
 | Dining room | z −3 to −10 | Checker floor. Four booth sets along the front windows, one against the west wall, and the jukebox. The counter runs east to west in the middle (x −1 to 5) with six stools. Behind it is the staff side, a 1.5 m strip that joins the kitchen door to the restroom corridor. |
 | Restroom corridor | x 5 to 8, z −3 to −10 | The open strip east of the counter, leading to the restroom door. |
 | Restroom | x 4 to 8, z −10 to −15 | Behind a **locked door**. Toilet (the Goal), sink and mirror. The whole room is a safe zone that guards can't enter. |

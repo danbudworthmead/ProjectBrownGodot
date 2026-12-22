@@ -57,6 +57,7 @@ func build() -> void:
 	build_kitchen()
 	build_restroom()
 	build_guards()
+	build_exterior()
 	overview_camera(12, -21)
 
 
@@ -152,3 +153,61 @@ func build_guards() -> void:
 		Vector3(4.4, 0, -19.5),
 		Vector3(-1.2, 0, -19.5),
 	])
+
+
+## A wedding party: red carpet, a limousine, a fountain and gardens strung with lights.
+func build_exterior() -> void:
+	var out := Dresser.new(self, 12, -21, 404)
+	out.ground()
+	out.perimeter("hedge", "hedge", "hedge")
+	out.red_carpet()
+	out.on_front("facade_banquet", 2, 1.3)
+	for x in [-8, -4, 4, 8]:
+		out.on_front("window_box", x, 0.66)
+	for side in [-1, 1]:
+		out.put("flower_bed", side * 6.6, -2.4, 180)
+		out.put("topiary_cone", side * 9.8, -2.45)
+		out.put("lantern", side * 4.4, -0.3)
+		out.put("lantern", side * 11.4, -0.3)
+	# The lot: the couple's car at the door, guests parked round a fountain.
+	out.put("limo_wedding", 5.4, 1.75, 90, "Vehicles")
+	out.park("car_cream", -2)
+	out.park("car_mint", -3)
+	out.park("car_blue", -5, true)
+	out.park("car_red", 5)
+	out.paving("FountainCourt", -2.4, 6.6, 2.4, 11.4)
+	out.put("fountain", 0, 9.0)
+	for x in [-2.0, 2.0]:
+		for z in [7.0, 11.0]:
+			out.put("topiary_ball", x, z)
+	for side in [-1, 1]:
+		out.put("lantern", side * 6.0, 11.6)
+	# East garden: through the arch to a second fountain, under party lights.
+	out.paving("EastWalk", 14.6, -3.2, 16.4, -16.0)
+	out.put("flower_arch", 15.5, -4.2)
+	for z in [-6.1, -13.9, -16.0]:
+		out.put("festoon", 15.5, z)
+	out.put("fountain", 15.5, -10.0)
+	for z in [-7.4, -12.6]:
+		out.put("flower_bed", 13.9, z, 90)
+		out.put("flower_bed", 17.1, z, 90)
+	out.put("bench", 15.5, -17.2, 180)
+	# West garden: tables under the lights.
+	out.paving("WestTerrace", -17.2, -4.0, -13.6, -14.6)
+	for z in [-5.6, -9.2, -12.8]:
+		out.put("picnic_table", -15.4, z, 90)
+	for z in [-3.7, -7.4, -11.0]:
+		out.put("festoon", -15.4, z)
+	out.put("tree_blossom", -15.8, -18.0)
+	out.put("tree_blossom", 16.2, -20.2)
+	# Behind the kitchen: caterers.
+	out.put("box_truck", 0.6, -24.4, 90, "Vehicles")
+	out.put("dumpster", -8.4, -23.2, 0)
+	out.put("bin_bags", -6.6, -23.0, 0)
+	out.put("crate_stack", -4.6, -22.8, 10)
+	out.put("pallet_stack", 5.4, -23.0, -4)
+	out.put("ac_unit", 7.6, -21.15, 0)
+	out.put("tree_round", 11.0, -25.0)
+	out.put("tree_round", -13.0, -24.6)
+	out.outer_trees(["tree_round", "tree_blossom", "tree_blossom"])
+	out.scatter(60, ["grass_tuft", "grass_tuft", "flowers_white", "flowers_pink", "bush"])

@@ -61,6 +61,7 @@ func build() -> void:
 	build_office()
 	build_restroom()
 	build_guards()
+	build_exterior()
 	overview_camera(10, -17)
 
 
@@ -149,3 +150,58 @@ func build_guards() -> void:
 		Vector3(-3.5, 0, -15.3),
 		Vector3(-8.2, 0, -15.3),
 	])
+
+
+## A working truck stop: lorries, a row of fuel pumps, and spares piled down the sides.
+func build_exterior() -> void:
+	var out := Dresser.new(self, 10, -17, 202)
+	out.ground()
+	out.perimeter("fence_chain", "fence_chain", "fence_wood")
+	out.on_front("facade_truck", -6, 1.2)
+	out.on_front("facade_stop", -2, 1.2)
+	out.put("bench", -6, -2.45, 180)
+	out.put("newspaper_box", -7.6, -2.5, 180)
+	out.put("vending_machine", 6.2, -2.5, 180)
+	out.put("phone_box", 9.4, -2.35, 180)
+	# Fuel pumps on their island, with the price sign beside them.
+	out.paving("PumpIsland", -8.4, 0.9, -3.6, 2.1)
+	for x in [-7.2, -6.0, -4.8]:
+		out.put("fuel_pump", x, 1.5, 180)
+	out.put("traffic_cone", -3.9, 1.5)
+	out.put("traffic_cone", -8.1, 1.5)
+	out.put("pylon_gas", -10.4, 1.5, 180)
+	# The lot: lorries on both sides, smaller things between.
+	out.put("semi_truck", 7.6, 7.5, 0, "Vehicles")
+	out.put("box_truck", 10.4, 5.6, 0, "Vehicles")
+	out.put("semi_truck", -13.6, 5.6, 180, "Vehicles")
+	out.park("pickup", -2)
+	out.park("car_cream", -1, true)
+	out.put("motorbike", 2.0, 4.1, 12, "Vehicles")
+	out.put("motorbike", 3.1, 4.2, 8, "Vehicles")
+	out.oil_stains([-3, 0, 2])
+	out.put("traffic_cone", 5.7, 2.6)
+	out.put("traffic_cone", 9.0, 1.8)
+	out.put("street_lamp", 0, 11.4, 0)
+	for side in [-1, 1]:
+		out.put("street_lamp", side * 12.2, 0.4, 90 * side)
+	# The sides: tyres, drums and pallets on hard standing.
+	out.paving("EastYard", 11.6, -4.0, 15.5, -14.0, Dresser.YARD)
+	out.put("tyre_stack", 12.6, -5.2, 0)
+	out.put("tyre_stack", 14.4, -5.0, 40)
+	out.put("oil_drums", 12.8, -8.2, 90)
+	out.put("pallet_stack", 13.0, -11.2, 5)
+	out.put("crate_stack", 14.6, -13.0, 90)
+	out.put("tree_pine", -13.8, -5.6)
+	out.put("tree_pine", -13.2, -14.6)
+	out.put("picnic_table", -13.4, -10.0, 90)
+	# Behind the kitchen.
+	out.put("dumpster", -7.4, -19.0, 0)
+	out.put("bin_bags", -5.6, -18.9, 0)
+	out.put("crate_stack", -9.6, -19.0, -8)
+	out.put("gas_tank", -2.0, -19.4, 0)
+	out.put("gas_tank", 0.2, -19.4, 0)
+	out.put("ac_unit", 2.4, -17.15, 0)
+	out.put("oil_drums", 6.0, -19.6, 30)
+	out.put("tree_pine", 10.8, -21.0)
+	out.outer_trees(["tree_pine", "tree_pine", "tree_pine", "rock", "bush"])
+	out.scatter(60, ["grass_tuft", "grass_tuft", "grass_tuft", "rock", "rock", "flowers_white", "bush"])

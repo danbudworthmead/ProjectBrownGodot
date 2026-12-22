@@ -32,6 +32,7 @@ const PROPS := "res://scenes/props/diner/%s.tscn"
 const STRUCT := "res://scenes/structures/%s.tscn"
 const FURN := "res://scenes/furniture/%s.tscn"
 const GUARD := "res://scenes/characters/guard/guard.tscn"
+const Dresser := preload("res://tools/levels/exterior_dresser.gd")
 
 # Palette colours (Resurrect 64) for the plain floor materials.
 const ASPHALT := Color("#3e3546")
@@ -73,6 +74,7 @@ func _initialize() -> void:
 	build_outside()
 	place_goal_and_safe_zones()
 	build_guards()
+	build_exterior()
 	bake_navmesh()
 	save()
 	quit()
@@ -427,3 +429,55 @@ func save() -> void:
 		return
 	err = ResourceSaver.save(packed, OUT)
 	print("saved %s: %s" % [OUT, error_string(err)])
+
+
+# -- outside -------------------------------------------------------------------
+
+## A roadside diner on a sunny morning: picket fence, chrome-and-fins cars, a patio.
+func build_exterior() -> void:
+	var out := Dresser.new(self, 8, -15, 101)
+	out.bay_lines = 9
+	out.ground()
+	out.perimeter("fence_picket", "fence_picket", "fence_picket")
+	# The front of the building.
+	out.on_front("facade_diner", -4, 1.2)
+	for x in [-6, -2, 2, 6]:
+		out.on_front("window_box", x, 0.66)
+	out.put("bench", -4.6, -2.45, 180)
+	out.put("newspaper_box", -6.4, -2.5, 180)
+	out.put("mailbox", 6.6, -2.4, 180)
+	out.put("bike_rack", 8.7, -1.6, 0)
+	out.put("fire_hydrant", -9.3, -0.4, 180)
+	out.put("pylon_diner", -8.3, -1.3, 180)
+	# The lot.
+	out.park("car_red", -2)
+	out.park("car_mint", 2)
+	out.park("car_blue", 3, true)
+	out.park("pickup", -4)
+	out.park("car_cream", 4)
+	out.wheel_stops([-4, -3, -2, -1, 1, 2, 3, 4])
+	out.oil_stains([-3, 1])
+	for x in [-5.0, 5.0]:
+		out.put("street_lamp", x, 11.4, 0)
+	for side in [-1, 1]:
+		out.put("street_lamp", side * 12.6, 2.5, 90 * side)
+	# A patio on the east side, under the dining room's window.
+	out.paving("Patio", 9.4, -4.0, 13.5, -11.5)
+	out.put("picnic_table", 11.6, -5.6, 8)
+	out.put("picnic_table", 11.4, -9.4, -6)
+	out.put("flower_bed", 13.2, -7.6, 90)
+	# The west side, and the yard behind the kitchen.
+	for z in [-5.0, -9.0]:
+		out.put("flower_bed", -9.75, z, 90)
+	out.put("tree_round", -12.0, -7.2)
+	out.put("tree_round", -12.2, -17.4)
+	out.put("tree_blossom", 12.0, -14.4)
+	out.put("tree_round", 11.6, -20.6)
+	out.put("dumpster", -5.4, -17.0, 0)
+	out.put("bin_bags", -3.6, -16.9, 0)
+	out.put("crate_stack", -7.6, -17.0, 12)
+	out.put("gas_tank", 0.2, -17.0, 0)
+	out.put("ac_unit", 3.2, -15.15, 0)
+	out.put("bench", 7.0, -21.6, 180)
+	out.outer_trees(["tree_round", "tree_round", "tree_blossom", "bush"])
+	out.scatter(60)

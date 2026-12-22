@@ -28,6 +28,7 @@ const GUARD := "res://scenes/characters/guard/guard.tscn"
 const DOOR_GLASS := "res://scenes/interactables/door_01.tscn"
 const DOOR_SOLID := "res://scenes/interactables/door_02.tscn"
 const KEY := "res://scenes/interactables/key_pickup.tscn"
+const Dresser := preload("res://tools/levels/exterior_dresser.gd")
 const WAITER := GuardModel.Outfit.WAITER
 const COOK := GuardModel.Outfit.COOK
 

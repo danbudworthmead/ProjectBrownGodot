@@ -86,6 +86,7 @@ func build() -> void:
 	build_office()
 	build_restroom()
 	build_guards()
+	build_exterior()
 	overview_camera(14, -25)
 
 
@@ -210,3 +211,59 @@ func build_guards() -> void:
 		Vector3(7.2, 0, -15.4),
 		Vector3(7.2, 0, -23.8),
 	])
+
+
+## The grand entrance: red carpet, flags, a taxi rank and formal gardens.
+func build_exterior() -> void:
+	var out := Dresser.new(self, 14, -25, 505)
+	out.ground()
+	out.perimeter("hedge", "hedge", "hedge")
+	out.red_carpet()
+	out.on_front("facade_hotel", 2, 1.25)
+	for x in [-12, -8, -4, 4, 8, 12]:
+		out.on_front("window_box", x, 0.66)
+	for side in [-1, 1]:
+		out.put("flagpole", side * 5.2, -0.4, 0 if side > 0 else 180)
+		out.put("topiary_ball", side * 6.2, -2.45)
+		out.put("flower_bed", side * 10.0, -2.4, 180)
+		out.put("lantern", side * 8.0, -0.3)
+		out.put("lantern", side * 13.6, -0.3)
+	out.put("luggage_trolley", -2.6, -1.0, 15)
+	out.put("bench", 7.6, -2.45, 180)
+	out.put("pylon_hotel", -15.0, -2.2, 180)
+	# The lot: taxis at the kerb on one side, a limousine on the other.
+	out.put("taxi", -4.8, 1.6, 90, "Vehicles")
+	out.put("taxi", -9.4, 1.6, 90, "Vehicles")
+	out.put("limo", 6.0, 1.75, 90, "Vehicles")
+	out.park("car_red", -6)
+	out.park("car_mint", 5)
+	out.park("car_cream", 6)
+	out.paving("FountainCourt", -2.8, 6.4, 2.8, 11.6)
+	out.put("fountain", 0, 9.0)
+	for x in [-2.3, 2.3]:
+		for z in [6.9, 11.1]:
+			out.put("topiary_cone", x, z)
+	for side in [-1, 1]:
+		out.put("lantern", side * 7.0, 11.6)
+	# Matching gardens down both sides.
+	for side in [-1, 1]:
+		out.paving("EastWalk" if side > 0 else "WestWalk", side * 16.6, -3.2, side * 18.0, -21.0)
+		out.put("fountain", side * 17.3, -12.0)
+		for z in [-4.6, -8.6, -15.4, -19.4]:
+			out.put("flower_bed", side * 15.9, z, 90)
+			out.put("topiary_ball" if absf(z) < 10 else "topiary_cone", side * 18.9, z)
+		out.put("bench", side * 19.0, -6.6, 90 * side)
+		out.put("bench", side * 19.0, -17.4, 90 * side)
+		out.put("tree_blossom", side * 17.4, -24.0)
+	# The service yard.
+	out.paving("ServiceYard", -13.0, -26.1, -1.0, -30.0, Dresser.YARD)
+	out.put("box_truck", -4.6, -28.6, 90, "Vehicles")
+	out.put("dumpster", -11.4, -27.4, 0)
+	out.put("bin_bags", -9.6, -27.2, 0)
+	out.put("crate_stack", -7.4, -26.9, 8)
+	out.put("gas_tank", 2.6, -27.2, 0)
+	out.put("ac_unit", 7.0, -25.15, 0)
+	out.put("ac_unit", 8.4, -25.15, 0)
+	out.put("tree_round", 7.0, -29.4)
+	out.outer_trees(["tree_round", "tree_blossom", "tree_pine"])
+	out.scatter(60, ["grass_tuft", "grass_tuft", "flowers_white", "flowers_pink", "bush"])

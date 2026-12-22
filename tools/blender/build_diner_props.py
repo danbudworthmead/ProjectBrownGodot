@@ -35,7 +35,6 @@ from mathutils import Euler, Matrix, Vector
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PALETTE_PNG = os.path.join(ROOT, "assets_resurrect-64-1x.png")
 OUT_DIR = os.path.join(ROOT, "assets", "props", "diner")
-SCENE_DIR = os.path.join(ROOT, "scenes", "props", "diner")
 
 # Blender material name -> Godot material it is replaced with on import.
 MATERIALS = {
@@ -289,14 +288,14 @@ def write_import_settings(glb_path, material_names):
         f.write(text)
 
 
-def write_wrapper_scene(name):
-    path = os.path.join(SCENE_DIR, name + ".tscn")
+def write_wrapper_scene(name, folder="diner"):
+    path = os.path.join(ROOT, "scenes", "props", folder, name + ".tscn")
     if os.path.exists(path):
         return
-    os.makedirs(SCENE_DIR, exist_ok=True)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write('[gd_scene format=3]\n\n'
-                f'[ext_resource type="PackedScene" path="res://assets/props/diner/{name}.glb" id="1_model"]\n\n'
+                f'[ext_resource type="PackedScene" path="res://assets/props/{folder}/{name}.glb" id="1_model"]\n\n'
                 f'[node name="{camel(name)}" instance=ExtResource("1_model")]\n')
 
 
@@ -808,18 +807,19 @@ PROPS = {f.__name__: f for f in (
 )}
 
 
-def export(prop):
+def export(prop, folder="diner"):
+    """Writes assets/props/<folder>/<prop>.glb, its import settings and its scene."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     materials = [palette_material("Palette"), palette_material("PaletteGlow", emissive=True)]
     objs = prop.build_objects(materials)
     for o in objs:
         o.select_set(True)
-    path = os.path.join(OUT_DIR, prop.name + ".glb")
+    path = os.path.join(ROOT, "assets", "props", folder, prop.name + ".glb")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True,
                               export_yup=True, export_materials="EXPORT",
                               export_image_format="NONE")
     write_import_settings(path, prop.material_names)
-    write_wrapper_scene(prop.name)
+    write_wrapper_scene(prop.name, folder)
     tris = sum(len(p.vertices) - 2 for p in objs[0].data.polygons)
     print(f"BUILT {prop.name}: {tris} tris, {len(objs) - 1} collider(s), "
           f"materials {prop.material_names} -> {path}")

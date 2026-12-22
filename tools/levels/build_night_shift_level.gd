@@ -74,6 +74,7 @@ func build() -> void:
 	build_storeroom()
 	build_restroom()
 	build_guards()
+	build_exterior()
 	overview_camera(10, -19)
 
 
@@ -165,3 +166,61 @@ func build_guards() -> void:
 		Vector3(-7.0, 0, -12.8),
 		Vector3(-6.6, 0, -16.8),
 	])
+
+
+## The back streets: a taxi rank, vending machines, and alleys full of bins.
+func build_exterior() -> void:
+	var out := Dresser.new(self, 10, -19, 303)
+	out.ground()
+	out.perimeter("fence_chain", "fence_wood", "fence_wood")
+	out.on_front("facade_24h", 6, 1.2)
+	out.put("phone_box", -6.0, -2.35, 180)
+	out.put("newspaper_box", -7.1, -2.5, 180)
+	out.put("newspaper_box", -9.3, -2.5, 180)
+	out.put("bench", 6.4, -2.45, 180)
+	out.put("vending_machine", 9.4, -2.5, 180)
+	out.put("bus_stop", 7.8, -0.35, 180)
+	out.put("fire_hydrant", -4.6, -0.3, 180)
+	out.put("bin_bags", 10.8, -2.3, 180)
+	out.put("bike_rack", -11.0, -1.6, 0)
+	out.put("pylon_24h", 11.0, 1.4, 180)
+	# The lot: a taxi rank by the door.
+	out.park("taxi", -1)
+	out.park("taxi", 1)
+	out.park("taxi", 2, true)
+	out.park("car_blue", -3)
+	out.park("car_red", 4)
+	out.put("motorbike", -10.4, 4.0, -10, "Vehicles")
+	out.wheel_stops([-3, -2, -1, 0, 1, 2, 3, 4])
+	out.oil_stains([-2, 0, 3])
+	for x in [-5.0, 5.0]:
+		out.put("street_lamp", x, 11.4, 0)
+	for side in [-1, 1]:
+		out.put("street_lamp", side * 13.4, 1.6, 90 * side)
+	# West alley: bins.
+	out.paving("WestAlley", -15.6, -4.0, -11.3, -21.0, Dresser.YARD)
+	out.put("dumpster", -14.8, -6.0, -90)
+	out.put("bin_bags", -14.8, -7.9, 40)
+	out.put("dumpster", -14.8, -10.0, -90)
+	out.put("crate_stack", -14.6, -13.0, 80)
+	out.put("bin_bags", -11.9, -16.0, 10)
+	out.put("street_lamp", -15.2, -15.6, -90)
+	# East side: the delivery bay outside the storeroom.
+	out.paving("DeliveryBay", 11.3, -4.0, 15.6, -16.5, Dresser.YARD)
+	out.put("box_truck", 13.8, -9.4, 180, "Vehicles")
+	out.put("pallet_stack", 12.2, -13.6, 4)
+	out.put("crate_stack", 14.4, -14.4, -6)
+	out.put("traffic_cone", 12.2, -5.0)
+	out.put("traffic_cone", 14.9, -4.8)
+	# The back yard.
+	out.put("ac_unit", -6.0, -19.15, 0)
+	out.put("ac_unit", -4.7, -19.15, 0)
+	out.put("gas_tank", 4.4, -21.0, 0)
+	out.put("oil_drums", 7.4, -21.2, 0)
+	out.put("bench", 0, -20.8, 0)
+	out.put("dumpster", -9.0, -21.2, 0)
+	out.put("tree_round", -4.0, -25.0)
+	out.put("tree_round", 6.0, -25.4)
+	out.put("tree_round", 13.4, -23.0)
+	out.outer_trees(["tree_round", "tree_round", "tree_pine", "bush"])
+	out.scatter(45, ["grass_tuft", "grass_tuft", "grass_tuft", "rock", "flowers_white", "bush"])

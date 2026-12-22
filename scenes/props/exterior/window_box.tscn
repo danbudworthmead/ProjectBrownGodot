@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/exterior/window_box.glb" id="1_model"]
+
+[node name="WindowBox" instance=ExtResource("1_model")]
