@@ -41,9 +41,8 @@ func _guards_in(level: Node) -> Array[Node]:
 	return guards
 
 
-func test_main_scene_is_diner() -> void:
-	assert_eq(ProjectSettings.get_setting("application/run/main_scene"),
-		"res://scenes/worlds/levels/1_diner_world.tscn")
+func test_main_scene_is_the_main_menu() -> void:
+	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), MainMenu.SCENE)
 
 
 func test_levels_load_and_run(level_path = use_parameters(LEVELS)) -> void:

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-ProjectBrown is a 3D stealth game in Godot 4.8 (GDScript only, Forward+ renderer). It's a remake and continuation of the user's final-year university project, "Drop & Run" (trailer: https://youtu.be/4cWcLQsMH3A). The player sneaks past patrolling guards, reaches a **Goal** area, then returns to the **Start** area to win. Main scene: `res://scenes/worlds/levels/1_diner_world.tscn`, the diner level.
+ProjectBrown is a 3D stealth game in Godot 4.8 (GDScript only, Forward+ renderer). It's a remake and continuation of the user's final-year university project, "Drop & Run" (trailer: https://youtu.be/4cWcLQsMH3A). The player sneaks past patrolling guards, reaches a **Goal** area, then returns to the **Start** area to win. Main scene: `res://scenes/ui/main_menu.tscn`, whose Play button starts the diner level, `res://scenes/worlds/levels/1_diner_world.tscn`.
 
 ## Commands
 
@@ -45,9 +45,9 @@ GUT fails a test on any engine error logged during it. Level loads log the stale
 `tools/screenshot/screenshot.ps1` runs a scene in a small window, saves PNGs of the game view to `screenshots/` (gitignored, with a `.gdignore` so Godot doesn't import them) and quits. Use the Read tool on the PNG to view it. It can hold input actions from the Input Map to drive the player, so you can check movement, doors, guard behaviour or layout changes:
 
 ```powershell
-./tools/screenshot/screenshot.ps1                                   # main scene, one shot after 2 s
+./tools/screenshot/screenshot.ps1                                   # main menu, one shot after 2 s
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_guard_ai.tscn -Delay 3
-./tools/screenshot/screenshot.ps1 -Hold walk_up=1.5,walk_left=0.5 -Shots 3 -Interval 0.5 -Name walk
+./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/levels/1_diner_world.tscn -Hold walk_up=1.5,walk_left=0.5 -Shots 3 -Interval 0.5 -Name walk
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/levels/1_diner_world.tscn -PlayerAt "6,0,-12" -Name restroom  # start the player elsewhere to see another part of a level
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_commuter_styles.tscn -Camera CloseUpCamera  # shoot through a Camera3D in the scene (path from its root)
 ```
@@ -57,7 +57,7 @@ Files are named `<Name>_<n>.png` and overwritten on each run. Shots are downscal
 Game runs don't pop up on the user's screen: by default they start on a hidden Windows desktop (`tools/hidden_desktop.ps1`, `Invoke-HiddenDesktop`), where Godot still renders on the GPU but has no visible window, taskbar entry or focus. Add `-Visible` to show the window. Hidden runs are killed after `-TimeoutSeconds` (120 for screenshots). Don't launch the game directly with `& $Godot ...` (that opens a window); use these scripts, or dot-source `hidden_desktop.ps1` for anything else. To run the game and read its log (runtime errors, prints) without screenshots:
 
 ```powershell
-./tools/run_game.ps1                                                    # main scene for 600 frames, noise filtered
+./tools/run_game.ps1                                                    # main menu for 600 frames, noise filtered
 ./tools/run_game.ps1 -Scene res://scenes/worlds/gardens/garden_guard_ai.tscn -Frames 1200
 ./tools/run_game.ps1 -Raw                                               # unfiltered output
 ```
@@ -74,9 +74,12 @@ Game runs don't pop up on the user's screen: by default they start on a hidden W
 
 Guards are in the `guards` group (set in `guard.tscn`). When a guard can see the player and gets within `catch_distance` (1 m, measured along the ground), it emits `caught_player`. A player inside a safe zone or behind a wall can't be caught, because the catch needs `can_see_player`.
 
-Runs end in `world.gd`. It connects to its own guards in `_ready`. A catch sets `is_game_over`, emits `game_over` and opens `GameOverScreen`. Reaching the Goal and then entering Start sets `has_won`, emits `won` and opens `WinScreen`. Once one of them happens, the other is ignored. Both screens use `EndScreen` (`scenes/ui/end_screen.gd`): `game_over_screen.tscn` is the layout, and `win_screen.tscn` inherits it with its own text and tint. Both are instanced in `base_world`. An end screen pauses the tree and reloads the scene on `ui_accept`. The win screen loads its `next_scene` instead when there is one (World sets it from `next_level`), and its hint changes to say so. A paused tree stops GUT too, so tests that load a level set `pause_game` to false on both screens.
+Runs end in `world.gd`. It connects to its own guards in `_ready`. A catch sets `is_game_over`, emits `game_over` and opens `GameOverScreen`. Reaching the Goal and then entering Start sets `has_won`, emits `won` and opens `WinScreen`. Once one of them happens, the other is ignored. Both screens use `EndScreen` (`scenes/ui/end_screen.gd`): `game_over_screen.tscn` is the layout, and `win_screen.tscn` inherits it with its own text and tint. Both are instanced in `base_world`. An end screen pauses the tree and reloads the scene on `ui_accept`, or goes to the main menu on `ui_cancel` (Esc). The win screen loads its `next_scene` instead when there is one (World sets it from `next_level`), and its hint changes to say so. A paused tree stops GUT too, so tests that load a level set `pause_game` to false on both screens.
 
 Patrol routes are plain `Node3D` parents whose children are waypoints, assigned to a guard instance's `patrol_path` export in the level scene.
+
+### Menus
+`MainMenu` (`scenes/ui/main_menu.tscn`) has Play, Levels and Quit. Its `LEVELS` constant is the campaign list, so add new levels there as well as to the `next_level` chain (`test_menus.gd` checks they agree). `PauseMenu` (`scenes/ui/pause_menu.tscn`) is instanced in `base_world`, so every level has it: `ui_cancel` pauses and offers Resume, Restart level and Main menu. It ignores `ui_cancel` when the tree is already paused, which means an end screen is up. Both fill `MenuList` columns from code with `add_button()` and share `menu_theme.tres`.
 
 ### Guard models
 A guard's visual is its `Model` node (`guard_model.gd`, `class_name GuardModel`, a `@tool` script). The guard's `outfit` export (`GuardModel.Outfit.WAITER` or `COOK`) picks the rig, which the model instances at runtime and in the editor as an unsaved `Rig` child from `assets/characters/guards/<outfit>.glb`. The rigs are jointed like the player (`Body` with `Head`, `ArmL`, `ArmR`; `LegL`, `LegR`) plus `Exclaim` and `Question` alert marks. The model animates from code: it reads the guard's velocity, its facing and `guard.get_alertness()` (PATROL, SEARCH from the blackboard's `last_known_player_location`, CHASE from `can_see_player`, CAUGHT), and acts each state out. Once caught it switches to `PROCESS_MODE_ALWAYS` so the lunge plays behind the paused game over screen. Gaits per outfit are in `GuardModel.STYLES`. Design notes are in `docs/art/guards.md`, and `garden_guard_poses.tscn` shows both guards in every state.
