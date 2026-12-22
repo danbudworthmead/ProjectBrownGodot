@@ -65,11 +65,11 @@ collision_mask = 4
 shape = SubResource("BoxShape3D_w3yfk")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="OutsideSafeZone"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -0.7)
 shape = SubResource("BoxShape3D_w3yfk")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="OutsideSafeZone"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -0.7)
 shape = SubResource("BoxShape3D_w3yfk")
 
 [node name="GameOverScreen" parent="." instance=ExtResource("12_gover")]

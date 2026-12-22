@@ -10,7 +10,7 @@
 ## The objective
 
 1. Get behind the counter and through the **office door** (solid, so it hides you).
-2. Take the **restroom key** (red circle, matching the restroom door) from the filing cabinets on the office's east wall. The narrow gap between the desk and the cabinets is too tight for the cook.
+2. Take the **restroom key** (red circle, matching the restroom door) from the filing cabinets on the office's east wall. The cook doesn't go into the narrow gap between the desk and the cabinets on his round, but he will if he sees you there.
 3. Get out and cross to the **restroom** in the north-east corner. Its door is locked until you have the key.
 4. Walk back out to **Start**.
 

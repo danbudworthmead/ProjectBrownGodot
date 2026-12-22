@@ -229,7 +229,7 @@ func build_exterior() -> void:
 		out.put("lantern", side * 8.0, -0.3)
 		out.put("lantern", side * 13.6, -0.3)
 	out.put("luggage_trolley", -2.6, -1.0, 15)
-	out.put("bench", 7.6, -2.45, 180)
+	out.put("bench", 7.6, -2.357399, 180)
 	out.put("pylon_hotel", -15.0, -2.2, 180)
 	# The lot: taxis at the kerb on one side, a limousine on the other.
 	out.put("taxi", -4.8, 1.6, 90, "Vehicles")

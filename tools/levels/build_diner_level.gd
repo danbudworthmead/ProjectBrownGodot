@@ -229,11 +229,12 @@ func build_inner_walls() -> void:
 
 	# The closed kitchen door cuts the navmesh, so guards need a link through it. The
 	# restroom gets none: it is a safe zone guards can't enter.
+	# Its ends stay close to the door: see nav_link() in level_builder.gd.
 	var link := NavigationLink3D.new()
 	link.name = "KitchenDoorLink"
 	link.position = Vector3(1, 0, -10)
-	link.start_position = Vector3(0, 0, 1.2)
-	link.end_position = Vector3(0, 0, -1.2)
+	link.start_position = Vector3(0, 0, 0.6)
+	link.end_position = Vector3(0, 0, -0.6)
 	walls.add_child(link)
 	own(link)
 
@@ -306,7 +307,7 @@ func build_kitchen() -> void:
 	# Prep island (x -4..-2, z -12.1..-13.3): two rows of units back to back, running
 	# east-west. The 2 m walkway north of it is the guards' way between the kitchen's two
 	# halves; the narrower gap behind it (south) is where the player hides from the cook.
-	# Narrower walkways than ~1.75 m disappear from the navmesh at agent radius 0.5.
+	# Narrow walkways disappear from the navmesh (see bake_navmesh).
 	for x in [-3.5, -2.5]:
 		for row in [[-12.6, 90.0], [-12.862, -90.0]]:
 			var pos := Vector3(x, 0, row[0])
@@ -362,10 +363,16 @@ func build_outside() -> void:
 
 func place_goal_and_safe_zones() -> void:
 	# The Goal and the toilet safe zone both move into the restroom (x 4..8, z -10..-15).
-	# The safe zone's 6 x 5 box has a -0.5 x offset inside its node; this lines its south
-	# face up with the restroom doorway so guards stop at the door.
+	# It gets a box of its own, because base_world's is 6 m wide and would stick out through
+	# the partition, leaving a strip of the kitchen where guards can't see or reach the player.
 	level.get_node("Goal").position = Vector3(6.3, 0, -13.2)
-	level.get_node("ToiiletSafeZone").position = Vector3(6.5, 1, -12.5)
+	var zone: StaticBody3D = level.get_node("ToiiletSafeZone")
+	zone.position = Vector3(6, 1, -12.5)
+	var shape: CollisionShape3D = zone.get_node("CollisionShape3D")
+	var box := BoxShape3D.new()
+	box.size = Vector3(4, 3, 5)
+	shape.shape = box
+	shape.position = Vector3.ZERO
 	# Start (0, 0, 1), the player at the origin and the outside safe zone in front of the
 	# entrance all keep their base_world positions.
 
@@ -412,7 +419,11 @@ func build_guards() -> void:
 
 func bake_navmesh() -> void:
 	var nav := NavigationMesh.new()
-	nav.agent_radius = 0.5  # multiples of the 0.25 cell size
+	# As wide as the guards' bodies, so they can follow the player into any gap he fits in.
+	# The cells have to be this small to measure that. Keep them the same size as
+	# navigation/3d/default_cell_size in project.godot, or Godot warns on every load.
+	nav.cell_size = 0.1
+	nav.agent_radius = 0.3
 	nav.agent_height = 1.5
 	nav.agent_max_climb = 0.25
 	env.navigation_mesh = nav

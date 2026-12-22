@@ -16,9 +16,9 @@ extends SceneTree
 ## The wall kit is on a 2 m grid. Outer walls run along odd lines (z = -3, the back wall
 ## and x = +-W/2 for a building W wide, with W/2 even), with pieces centred on even
 ## coordinates and the corners filling the last metre. Inner walls run along even lines,
-## with pieces centred on odd coordinates. A doorway piece leaves a 1 m gap, which is too
-## narrow for the guards' navmesh (agent radius 0.5), so every doorway a guard walks
-## through needs a NavigationLink3D (see nav_link()).
+## with pieces centred on odd coordinates. A doorway piece leaves a 1 m gap, and
+## its shut door cuts the guards' navmesh, so every doorway a guard walks through needs a
+## NavigationLink3D (see nav_link()).
 
 const BASE := "res://scenes/worlds/base_world.tscn"
 const PROPS := "res://scenes/props/diner/%s.tscn"
@@ -277,11 +277,14 @@ func door_z(parent: Node, x: float, z: float, name: String, path := DOOR_SOLID) 
 
 ## A NavigationLink3D through a doorway at pos, so guards can path through it. `across_z`
 ## is true for a doorway in a wall along X (the link crosses it along Z).
+## Its ends stay close to the doorway. A guard whose path is worked out again on his way
+## through is sent back to the start of the link if it is more than about 0.85 m behind
+## him, and a chase works it out again every time the player moves.
 func nav_link(parent: Node, name: String, pos: Vector3, across_z: bool) -> void:
 	var link := NavigationLink3D.new()
 	link.name = name
 	link.position = pos
-	var half := Vector3(0, 0, 1.2) if across_z else Vector3(1.2, 0, 0)
+	var half := Vector3(0, 0, 0.6) if across_z else Vector3(0.6, 0, 0)
 	link.start_position = half
 	link.end_position = -half
 	parent.add_child(link)
@@ -417,7 +420,11 @@ func overview_camera(half_width: float, z_back: float) -> void:
 
 func bake_navmesh() -> void:
 	var nav := NavigationMesh.new()
-	nav.agent_radius = 0.5  # multiples of the 0.25 cell size
+	# As wide as the guards' bodies, so they can follow the player into any gap he fits in.
+	# The cells have to be this small to measure that. Keep them the same size as
+	# navigation/3d/default_cell_size in project.godot, or Godot warns on every load.
+	nav.cell_size = 0.1
+	nav.agent_radius = 0.3
 	nav.agent_height = 1.5
 	nav.agent_max_climb = 0.25
 	env.navigation_mesh = nav

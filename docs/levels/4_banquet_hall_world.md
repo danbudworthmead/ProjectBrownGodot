@@ -5,7 +5,7 @@
 ## What's new
 
 - **Open space and crossing rounds.** Three waiters work a 24 × 11 m hall at once: one walks the whole room, one circles the dance floor and one runs between the kitchen's two service gaps.
-- **Hiding in lanes.** The banquet tables stand in two rows with a 1.2 m lane between them. That's too narrow for the waiters, so it's where the player waits.
+- **Hiding in lanes.** The banquet tables stand in two rows with a 1.2 m lane between them. No waiter's round goes down it, so it's where the player waits. A waiter who spots you there will come in after you.
 - **Two cooks** in one long kitchen, and the key is at its far end.
 
 ## The objective

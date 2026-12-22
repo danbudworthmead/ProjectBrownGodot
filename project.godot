@@ -220,6 +220,10 @@ interact={
 3d_physics/layer_7="Door"
 3d_physics/layer_8="DoorFrame"
 
+[navigation]
+
+3d/default_cell_size=0.1
+
 [rendering]
 
 environment/defaults/default_clear_color=Color(0.703808, 0.703808, 0.703808, 1)

@@ -48,9 +48,9 @@ Safe zones teach themselves. The sidewalk and doorway are safe, the restroom is 
 
 - **What comes next:** winning moves on to level 2, the truck stop (`docs/levels/2_truck_stop_world.md`). Levels 2 to 5 get harder in turn.
 - **Being caught ends the game.** A guard who spots the player chases him, and catching him opens the game over screen. The tuning above assumes being seen should mean failing.
-- **Navigation links:** the kitchen door has a `NavigationLink3D`, because the closed door cuts the navmesh. The restroom door has no link on purpose: guards never need to go in.
+- **Navigation links:** the kitchen door has a `NavigationLink3D`, because the closed door cuts the navmesh. Its ends stay within 0.6 m of the door, or a guard who is chasing someone gets stuck in the doorway. The restroom door has no link on purpose: guards never need to go in.
 - **Doors hide you:** a shut door blocks guards' line of sight, so the kitchen and restroom doors hide whoever is behind them. The front door is glass and doesn't.
-- **Navmesh:** baked by the script, with an agent radius of 0.5 and an agent height of 1.5, which are multiples of the 0.25 cell size. Walkways narrower than about 1.75 m vanish from the navmesh at that radius. That cut the kitchen in two once already, so check paths after moving kitchen furniture.
+- **Navmesh:** baked by the script, with an agent radius of 0.3 (the guards' own width, and the player's) and a 0.1 cell size, so guards can follow the player into any gap he fits in. A wider radius leaves dead spots beside the booths where a guard sees the player but can't get to him. `test_guard_reach.gd` looks for those.
 - **Tests:**
   - `test/scenes/test_diner_level.gd` checks the Goal and safe zone placement, that every waypoint is on the navmesh, and that the door starts locked and is tied to the key.
   - It also walks two scripted routes with the guards parked. One goes straight to the restroom and must be stopped by the lock; the other fetches the key first and must win.
