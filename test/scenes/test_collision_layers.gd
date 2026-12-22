@@ -14,6 +14,7 @@ func test_layer_names_match_project_settings() -> void:
 		L.LAYER_ENVIRONMENT: "Environment", L.LAYER_PLAYER: "Player", L.LAYER_ENEMY: "Enemy",
 		L.LAYER_AREA: "Area", L.LAYER_INTERACTABLE: "Interactable", L.LAYER_SAFEZONE: "Safezone",
 		L.LAYER_DOOR: "Door", L.LAYER_DOOR_FRAME: "DoorFrame",
+		L.LAYER_GUARD_BARRIER: "GuardBarrier",
 	}
 	for layer in expected:
 		assert_eq(ProjectSettings.get_setting("layer_names/3d_physics/layer_%d" % layer), expected[layer])
@@ -24,6 +25,7 @@ func test_player_layers() -> void:
 	assert_true(player.get_collision_layer_value(L.LAYER_PLAYER), "player is on the Player layer")
 	assert_true(player.get_collision_mask_value(L.LAYER_ENVIRONMENT), "player collides with walls")
 	assert_false(player.get_collision_mask_value(L.LAYER_SAFEZONE), "player walks into safe zones")
+	assert_false(player.get_collision_mask_value(L.LAYER_GUARD_BARRIER), "nothing keeps the player out of pits")
 
 
 func test_guard_layers() -> void:
@@ -31,6 +33,7 @@ func test_guard_layers() -> void:
 	assert_true(guard.get_collision_layer_value(L.LAYER_ENEMY), "guard is on the Enemy layer")
 	assert_true(guard.get_collision_mask_value(L.LAYER_ENVIRONMENT), "guard collides with walls")
 	assert_true(guard.get_collision_mask_value(L.LAYER_SAFEZONE), "guard is kept out of safe zones")
+	assert_true(guard.get_collision_mask_value(L.LAYER_GUARD_BARRIER), "guard is kept out of pits")
 
 
 func test_guard_vision_masks() -> void:

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/office/glass_frame_door.glb" id="1_frame"]
+[ext_resource type="Material" path="res://glass.tres" id="2_glass"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pane"]
+size = Vector3(0.4, 1.78, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side"]
+size = Vector3(0.5, 1.95, 0.12)
+
+[node name="GlassWallDoor" type="Node3D"]
+
+[node name="Frame" parent="." instance=ExtResource("1_frame")]
+
+[node name="GlassWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.98, 0)
+mesh = SubResource("BoxMesh_pane")
+surface_material_override/0 = ExtResource("2_glass")
+
+[node name="GlassEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.98, 0)
+mesh = SubResource("BoxMesh_pane")
+surface_material_override/0 = ExtResource("2_glass")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 272
+collision_mask = 0
+
+[node name="West" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.975, 0)
+shape = SubResource("BoxShape3D_side")
+
+[node name="East" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.975, 0)
+shape = SubResource("BoxShape3D_side")

@@ -46,6 +46,16 @@ SONGS = {
                          comp="march", comp_with=s.pizzicato, drums="tango"),
     "grand_hotel": dict(key=31, bpm=120, swing=False, bass="bossa", lead=s.flute, lead_up=36, lead_gain=.34,
                         comp="bossa", comp_with=s.nylon, drums="bossa"),
+    # The offices: lift music, and the same after hours on the top floors.
+    "office": dict(key=41, bpm=110, swing=False, bass="bossa", lead=s.vibes, lead_up=24, lead_gain=.4,
+                   comp="bossa", comp_with=s.nylon, drums="bossa"),
+    "head_office": dict(key=34, bpm=92, swing=True, bass="walk", lead=s.flute, lead_up=36, lead_gain=.32,
+                        comp="pads", comp_with=s.vibes, drums="swing"),
+    # The building sites: hammers for drums.
+    "building_site": dict(key=38, bpm=112, swing=False, bass="two", lead=s.accordion, lead_up=24, lead_gain=.32,
+                          comp="chick", comp_with=s.twang, drums="hammers"),
+    "high_rise": dict(key=33, bpm=124, swing=False, bass="tango", lead=s.muted_trumpet, lead_up=24, lead_gain=.36,
+                      comp="march", comp_with=s.pizzicato, drums="hammers"),
 }
 
 
@@ -167,6 +177,18 @@ def _drums(st, bar, kind, r):
             st.hit(bar, beat, s.rim(r), 0.2, -0.3)
         st.hit(bar, 0, s.kick(r), 0.3)
         st.hit(bar, 2, s.kick(r), 0.26)
+
+
+    elif kind == "hammers":
+        # Two men on one spike, a third sawing, and somebody dropping a plank every eight bars.
+        for beat, high in ((1, 0), (1.5, 1), (3, 0), (3.5, 1)):
+            st.hit(bar, beat, s.anvil(r, 1.0 + .19 * high), 0.13 - .04 * high, 0.35 - .7 * high, 0.4)
+        for i in range(4):
+            st.hit(bar, i, s.brush(r, 0.14), 0.24 if i % 2 else 0.14, -0.25)
+        st.hit(bar, 0, s.kick(r), 0.4)
+        st.hit(bar, 2.5 if bar % 2 else 2, s.kick(r), 0.32)
+        if bar % 8 == 7:
+            st.hit(bar, 2, s.rim(r), 0.4, 0.1, 0.5)
 
 
 def search(name):

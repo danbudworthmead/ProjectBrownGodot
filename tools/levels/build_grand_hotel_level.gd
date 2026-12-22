@@ -35,7 +35,7 @@ func _init() -> void:
 	out_path = OUT
 	root_name = "GrandHotelWorld"
 	# The last level: the win screen replays it.
-	next_level = ""
+	next_level = "res://scenes/worlds/levels/6_startup_office_world.tscn"
 	song = &"grand_hotel"
 
 

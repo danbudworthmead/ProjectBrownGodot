@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/site/dump_truck.glb" id="1_model"]
+
+[node name="DumpTruck" instance=ExtResource("1_model")]

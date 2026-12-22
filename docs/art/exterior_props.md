@@ -11,6 +11,8 @@ The outside of every campaign level is dressed by the level builders. It follows
 | 3 Night shift | Back streets. A taxi rank, phone box and soda machine, an alley of bins, a delivery bay with the pie van. Board fence. |
 | 4 Banquet hall | A wedding. Red carpet, white limousine with ribbons, a fountain in the lot, a flower arch, party lights. Hedges. |
 | 5 Grand hotel | Red carpet, flags, a luggage trolley, taxis and a limousine at the kerb, matching formal gardens. Hedges. |
+| 6 to 10 Offices | Company cars, flower beds, benches and hedges, grander from level to level: flags, limousines and a fountain by the executive tower. `office_builder.gd` `grounds()`. |
+| 11 to 15 Building sites | Orange and white hoarding, mud, a tower crane's foot, diggers, tipper lorries, skips and stacks. `site_builder.gd` `yard()`. Props in `office_and_site_props.md`. |
 
 ## How it's built
 

@@ -54,6 +54,14 @@ kit.PAL.update({
     "pink_dark": 59,
     "charcoal": 1,
     "navy": 44,
+    "tan": 4,
+    "bark": 3,
+    "gold": 23,
+    "lime_dark": 26,
+    "lime": 27,
+    "iron": 34,
+    "iron_light": 35,
+    "stone_dark": 6,
 })
 
 
@@ -616,7 +624,7 @@ def export_player():
 
 
 # ---------------------------------------------------------------------------
-# The guards: the diner's staff, in the commuter's angular style and jointed the same
+# The guards: the staff of the diners, offices and building sites, in the commuter's angular style and jointed the same
 # way, so scenes/characters/guard/guard_model.gd can animate them from code. Each also
 # carries two alert marks, "!" and "?", that float over his head.
 # ---------------------------------------------------------------------------
@@ -642,6 +650,10 @@ def guard_parts(hip_x, hip_z, neck_z, shoulder_x, shoulder_z, mark_z):
 
 WAITER_PARTS = guard_parts(0.085, 0.52, 1.2, 0.3, 1.12, 1.84)
 COOK_PARTS = guard_parts(0.11, 0.5, 1.18, 0.35, 1.08, 2.0)
+SECURITY_PARTS = guard_parts(0.095, 0.52, 1.2, 0.33, 1.1, 1.88)
+BOSS_PARTS = guard_parts(0.1, 0.52, 1.18, 0.34, 1.08, 1.76)
+FOREMAN_PARTS = guard_parts(0.09, 0.52, 1.19, 0.3, 1.1, 1.86)
+BUILDER_PARTS = guard_parts(0.12, 0.5, 1.17, 0.37, 1.08, 1.84)
 
 
 def stroke(p, x0, z0, x1, z1, y0, y1, col, th, overlap=None):
@@ -863,9 +875,227 @@ def draw_cook(p):
     return p
 
 
+def _legs(p, x, trouser, shade, boot, width=0.1, hip=0.52):
+    """Plain trousers and boots."""
+    for sx in (-1, 1):
+        p.part = "LegR" if sx > 0 else "LegL"
+        p.box((width + 0.02, 0.24, 0.1), (sx * x, 0.04, 0.05), {"side": boot, "top": "chrome_dark", "front": boot,
+                                                               "back": boot}, bevel=0.025)
+        p.box((width, width + 0.01, hip - 0.1), (sx * x, 0, 0.1 + (hip - 0.1) / 2),
+              {"side": shade, "front": trouser, "back": trouser, "top": trouser})
+
+
+def _face(p, y, z, brow="black", brow_tilt=18, eye_z=0.0):
+    """Eyes and brows on a flat face at depth y. brow_tilt over 0 frowns."""
+    for sx in (-1, 1):
+        p.prism_xz([(sx * 0.035, z + eye_z), (sx * 0.1, z + 0.012 + eye_z), (sx * 0.1, z - 0.02 + eye_z),
+                    (sx * 0.04, z - 0.025 + eye_z)], y, y + 0.01, "black")
+        p.box((0.1, 0.014, 0.026), (sx * 0.072, y + 0.006, z + 0.045 + eye_z), brow, rot=(0, -sx * brow_tilt, 0))
+
+
+def draw_security(p):
+    """The security guard: square and stern. Navy uniform with gold buttons and a badge, a
+    peaked cap pulled low, a clip-on tie, and a torch in his right hand."""
+    _legs(p, 0.095, "navy", "black", "black", 0.115)
+    p.part = "Body"
+    p.box((0.34, 0.22, 0.12), (0, 0, 0.53), "navy")
+    coat = {"front": "denim", "back": "denim", "top": "denim", "side": "navy", "bottom": "navy"}
+    p.prism_xz([(-0.18, 0.55), (0.18, 0.55), (0.22, 0.8), (0.32, 1.08), (0.19, 1.17), (-0.19, 1.17), (-0.32, 1.08),
+                (-0.22, 0.8)], -0.14, 0.14, coat)
+    p.box((0.44, 0.31, 0.06), (0, 0, 0.62), "black")
+    p.box((0.09, 0.02, 0.07), (0, 0.16, 0.62), "gold")
+    for x, c in ((-0.155, "charcoal"), (0.165, "charcoal")):
+        p.box((0.08, 0.05, 0.12), (x, 0.165, 0.56), c)
+    p.prism_xz([(-0.09, 1.17), (0.09, 1.17), (0.0, 0.98)], 0.141, 0.15, "white")
+    p.prism_xz([(-0.022, 1.15), (0.022, 1.15), (0.035, 0.86), (0.0, 0.8), (-0.035, 0.86)], 0.15, 0.162, "black")
+    p.prism_xz([(-0.18, 1.06), (-0.1, 1.06), (-0.1, 0.99), (-0.14, 0.94), (-0.18, 0.99)], 0.141, 0.156, "gold")
+    p.box((0.1, 0.012, 0.035), (0.14, 0.146, 1.02), "white")
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        p.prism_xz([(sx * 0.27, 1.14), (sx * 0.39, 1.09), (sx * 0.38, 0.68), (sx * 0.31, 0.68)], -0.065, 0.065, coat)
+        p.box((0.13, 0.15, 0.03), (sx * 0.33, 0, 1.125), "gold", rot=(0, sx * 22, 0))
+        p.box((0.09, 0.14, 0.04), (sx * 0.345, 0, 0.7), "gold")
+        diamond_hand(p, (sx * 0.345, 0, 0.61), 0.08)
+    p.part = "ArmR"
+    p.cylinder((0.345, 0.02, 0.6), 0.03, 0.2, "charcoal", segments=8, rot=(-90, 0, 0))
+    p.cylinder((0.345, 0.2, 0.6), 0.035, 0.09, {"side": "black", "top": glow("cream")}, radius_top=0.055, segments=8,
+               rot=(-90, 0, 0))
+    p.part = "Head"
+    p.box((0.11, 0.11, 0.06), (0, 0, 1.2), "skin")
+    p.prism_xz([(-0.1, 1.21), (0.1, 1.21), (0.155, 1.28), (0.155, 1.52), (-0.155, 1.52), (-0.155, 1.28)], -0.145, 0.145, SKIN)
+    y = 0.145
+    _face(p, y, 1.4)
+    p.prism([(y, 1.4), (y + 0.07, 1.33), (y, 1.31)], "yz", -0.028, 0.028, "skin_shadow")
+    p.box((0.13, 0.016, 0.035), (0, y + 0.006, 1.285), "coffee")
+    p.box((0.08, 0.01, 0.014), (0, y + 0.004, 1.245), "red_deep")
+    for sx in (-1, 1):
+        p.box((0.02, 0.07, 0.09), (sx * 0.162, -0.01, 1.38), "skin_shadow")
+    p.box((0.32, 0.06, 0.16), (0, -0.13, 1.42), "coffee")
+    # Peaked cap: band, badge, wide top and a shiny peak.
+    p.box((0.33, 0.31, 0.07), (0, 0, 1.535), "black")
+    p.prism_xz([(-0.165, 1.57), (0.165, 1.57), (0.23, 1.66), (0.2, 1.7), (-0.2, 1.7), (-0.23, 1.66)], -0.2, 0.19,
+               {"front": "denim", "back": "denim", "top": "navy", "side": "navy", "bottom": "black"})
+    p.box((0.29, 0.13, 0.02), (0, 0.2, 1.5), {"top": "chrome_dark", "side": "black"}, rot=(-16, 0, 0))
+    p.box((0.07, 0.02, 0.07), (0, 0.198, 1.62), "gold", rot=(0, 45, 0))
+    draw_marks(p, SECURITY_PARTS["Exclaim"][0][2])
+    return p
+
+
+def draw_boss(p):
+    """The boss: pinstripes over a paunch, a long red tie, a comb-over, a cigar, and a mug of
+    coffee that never leaves his left hand."""
+    _legs(p, 0.1, "charcoal", "black", "coffee", 0.115)
+    p.part = "Body"
+    p.box((0.36, 0.24, 0.12), (0, 0, 0.53), "charcoal")
+    suit = {"front": "charcoal", "back": "charcoal", "top": "charcoal", "side": "black", "bottom": "black"}
+    p.prism_xz([(-0.2, 0.5), (0.2, 0.5), (0.27, 0.74), (0.33, 1.05), (0.2, 1.16), (-0.2, 1.16), (-0.33, 1.05),
+                (-0.27, 0.74)], -0.15, 0.15, suit)
+    p.prism([(0.15, 1.0), (0.22, 0.8), (0.225, 0.66), (0.15, 0.5)], "yz", -0.17, 0.17, suit)
+    for sx in (-1, 1):
+        for x in (0.09, 0.15, 0.22):
+            p.box((0.008, 0.01, 0.3), (sx * x, -0.151, 0.85), "stone_dark")
+        p.box((0.008, 0.01, 0.2), (sx * 0.225, 0.152, 0.92), "stone_dark")
+    p.prism_xz([(-0.11, 1.16), (0.11, 1.16), (0.0, 0.93)], 0.151, 0.175, "white")
+    tie = [(0.176, 1.13), (0.2, 1.05), (0.248, 0.8), (0.25, 0.64), (0.235, 0.62), (0.23, 0.8), (0.176, 1.02)]
+    p.prism(tie, "yz", -0.04, 0.04, {"side": "red_dark", "front": "red", "top": "red", "back": "red_dark", "bottom": "red_dark"})
+    p.box((0.07, 0.03, 0.05), (0, 0.185, 1.13), "red_dark")
+    p.box((0.08, 0.01, 0.05), (-0.2, 0.156, 1.02), "white")
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        if sx > 0:
+            p.prism_xz([(0.28, 1.12), (0.4, 1.06), (0.4, 0.68), (0.32, 0.68)], -0.07, 0.07, suit)
+            p.box((0.085, 0.13, 0.03), (0.36, 0, 0.67), "white")
+            diamond_hand(p, (0.36, 0, 0.61), 0.085)
+        else:
+            shoulder, elbow, wrist = (-0.33, 0.0, 1.08), (-0.39, -0.02, 0.8), (-0.3, 0.27, 0.86)
+            limb(p, shoulder, elbow, (0.12, 0.13), suit)
+            limb(p, elbow, wrist, (0.1, 0.11), suit)
+            p.box((0.085, 0.085, 0.085), (-0.29, 0.3, 0.87), "skin", rot=(0, 45, 0))
+            p.cylinder((-0.28, 0.36, 0.83), 0.055, 0.12, {"side": "white", "top": "coffee"}, segments=8)
+    p.part = "Head"
+    p.box((0.13, 0.13, 0.05), (0, 0, 1.19), "skin")
+    p.prism_xz([(-0.13, 1.19), (0.13, 1.19), (0.175, 1.27), (0.15, 1.5), (0.1, 1.55), (-0.1, 1.55), (-0.15, 1.5),
+                (-0.175, 1.27)], -0.145, 0.145, SKIN)
+    y = 0.145
+    _face(p, y, 1.4, "chrome_dark", 24)
+    p.prism([(y, 1.4), (y + 0.08, 1.33), (y, 1.3)], "yz", -0.035, 0.035, "blush")
+    p.box((0.12, 0.01, 0.018), (0, y + 0.004, 1.25), "red_deep")
+    p.cylinder((-0.05, y, 1.25), 0.02, 0.13, {"side": "wood", "top": glow("orange")}, segments=6, rot=(-90, 0, 12))
+    for sx in (-1, 1):
+        p.box((0.02, 0.07, 0.1), (sx * 0.168, 0, 1.37), "skin_shadow")
+        p.box((0.03, 0.2, 0.12), (sx * 0.155, -0.05, 1.47), "chrome_dark")
+    p.box((0.3, 0.05, 0.2), (0, -0.14, 1.42), "chrome_dark")
+    for i in range(5):          # five hairs, doing their best
+        p.box((0.2, 0.018, 0.012), (0.01, -0.09 + i * 0.045, 1.556), "charcoal", rot_z=-12)
+    draw_marks(p, BOSS_PARTS["Exclaim"][0][2])
+    return p
+
+
+def _hi_vis(p, outline, depth, z0, z1, col, shade):
+    """A waistcoat over a body outline, with two silver bands."""
+    vest = {"front": col, "back": col, "top": col, "side": shade, "bottom": shade}
+    p.prism_xz(outline, -depth, depth, vest)
+    for z, w in ((z0, 0.5), (z1, 0.58)):
+        p.box((w, depth * 2 + 0.02, 0.05), (0, 0, z), {"front": "white", "back": "white", "side": "chrome_light"})
+
+
+def _hard_hat(p, z, col, shade, w=0.35):
+    p.box((w + 0.05, 0.42, 0.025), (0, 0.02, z), {"top": col, "side": shade, "bottom": shade}, bevel=0.01)
+    dome = p.cylinder((0, 0, z + 0.01), w / 2 + 0.005, 0.1, col, radius_top=w / 2 - 0.035, segments=10)
+    pleat(p, dome, col, shade, 10)
+    p.cylinder((0, 0, z + 0.11), w / 2 - 0.035, 0.05, col, radius_top=0.06, segments=10)
+    p.box((0.06, 0.3, 0.05), (0, 0, z + 0.135), {"top": col, "side": shade}, bevel=0.01)
+
+
+def draw_foreman(p):
+    """The foreman: lean and shouty. Shirt and tie under a yellow hi-vis waistcoat, a white hard
+    hat, a big moustache, and a clipboard hugged in his left arm."""
+    _legs(p, 0.09, "tan", "bark", "wood", 0.105)
+    p.part = "Body"
+    p.box((0.31, 0.2, 0.12), (0, 0, 0.53), "bark")
+    _hi_vis(p, [(-0.17, 0.56), (0.17, 0.56), (0.2, 0.82), (0.29, 1.08), (0.17, 1.16), (-0.17, 1.16), (-0.29, 1.08),
+                (-0.2, 0.82)], 0.13, 0.68, 0.88, "lime", "lime_dark")
+    p.prism_xz([(-0.09, 1.16), (0.09, 1.16), (0.0, 0.94)], 0.131, 0.142, "white")
+    p.prism_xz([(-0.02, 1.14), (0.02, 1.14), (0.03, 0.96), (0.0, 0.92), (-0.03, 0.96)], 0.142, 0.152, "blue")
+    p.box((0.02, 0.012, 0.09), (0.16, 0.136, 1.02), "blue")
+    sleeve = {"front": "white", "back": "white", "top": "white", "side": "chrome_light", "bottom": "chrome_light"}
+    p.part = "ArmR"
+    p.prism_xz([(0.25, 1.13), (0.35, 1.09), (0.35, 0.86), (0.29, 0.86)], -0.06, 0.06, sleeve)
+    p.box((0.07, 0.08, 0.2), (0.32, 0, 0.77), SKIN)
+    diamond_hand(p, (0.32, 0, 0.62), 0.08)
+    p.part = "ArmL"
+    shoulder, elbow, wrist = (-0.29, 0.0, 1.09), (-0.38, 0.0, 0.84), (-0.26, 0.2, 0.86)
+    limb(p, shoulder, elbow, (0.1, 0.11), sleeve)
+    limb(p, elbow, wrist, (0.075, 0.08), "skin")
+    p.box((0.24, 0.03, 0.32), (-0.24, 0.24, 0.96), {"front": "wood", "side": "wood", "top": "chrome", "back": "wood"},
+          rot=(-12, 0, 0))
+    p.box((0.2, 0.01, 0.26), (-0.24, 0.219, 0.955), "white", rot=(-12, 0, 0))
+    p.part = "Head"
+    p.box((0.1, 0.1, 0.06), (0, 0, 1.19), "skin")
+    p.prism_xz([(-0.07, 1.2), (0.07, 1.2), (0.145, 1.29), (0.15, 1.52), (-0.15, 1.52), (-0.145, 1.29)], -0.14, 0.14, SKIN)
+    y = 0.14
+    _face(p, y, 1.41, "crust_dark", 24)
+    p.prism([(y, 1.41), (y + 0.09, 1.34), (y, 1.32)], "yz", -0.025, 0.025, "skin_shadow")
+    # A moustache like a yard brush.
+    p.prism_xz([(-0.1, 1.31), (0.1, 1.31), (0.12, 1.245), (-0.12, 1.245)], y, y + 0.035, "crust_dark")
+    p.box((0.06, 0.01, 0.015), (0, y + 0.004, 1.228), "red_deep")
+    for sx in (-1, 1):
+        p.box((0.02, 0.06, 0.09), (sx * 0.156, -0.01, 1.38), "skin_shadow")
+    p.box((0.31, 0.05, 0.14), (0, -0.125, 1.43), "crust_dark")
+    _hard_hat(p, 1.53, "white", "chrome_light")
+    draw_marks(p, FOREMAN_PARTS["Exclaim"][0][2])
+    return p
+
+
+def draw_builder(p):
+    """The builder: built like a shed. Orange hi-vis over a checked shirt, jeans, stubble, a
+    yellow hard hat, and a lump hammer in his right fist."""
+    _legs(p, 0.12, "blue", "denim", "crust_dark", 0.14, 0.5)
+    p.part = "Body"
+    p.box((0.42, 0.28, 0.13), (0, 0, 0.5), "denim")
+    p.box((0.44, 0.3, 0.05), (0, 0, 0.57), "wood")
+    for x in (-0.18, 0.05):
+        p.box((0.12, 0.05, 0.15), (x, 0.165, 0.52), "crust_dark")
+    p.box((0.03, 0.03, 0.16), (0.05, 0.18, 0.6), "mustard")
+    _hi_vis(p, [(-0.24, 0.58), (0.24, 0.58), (0.3, 0.8), (0.37, 1.04), (0.22, 1.16), (-0.22, 1.16), (-0.37, 1.04),
+                (-0.3, 0.8)], 0.18, 0.7, 0.92, "orange", "red")
+    p.prism_xz([(-0.1, 1.16), (0.1, 1.16), (0.0, 1.0)], 0.181, 0.19, "leaf")
+    shirt = {"front": "leaf", "back": "leaf", "top": "leaf", "side": "leaf_dark", "bottom": "leaf_dark"}
+    for sx in (-1, 1):
+        p.part = "ArmR" if sx > 0 else "ArmL"
+        p.prism_xz([(sx * 0.3, 1.13), (sx * 0.45, 1.07), (sx * 0.44, 0.84), (sx * 0.34, 0.84)], -0.08, 0.08, shirt)
+        for z in (0.92, 1.02):
+            p.box((0.13, 0.172, 0.018), (sx * 0.385, 0, z), "leaf_dark")
+        p.box((0.1, 0.11, 0.24), (sx * 0.39, 0, 0.72), SKIN)
+        p.box((0.115, 0.125, 0.11), (sx * 0.39, 0, 0.56), "tan", bevel=0.02)
+    p.part = "ArmR"
+    p.box((0.035, 0.34, 0.035), (0.39, 0.14, 0.56), "crust")
+    p.box((0.09, 0.1, 0.2), (0.39, 0.32, 0.56), {"side": "iron_light", "top": "chrome", "front": "iron", "back": "iron",
+                                                "bottom": "chrome"})
+    p.part = "Head"
+    p.box((0.16, 0.15, 0.06), (0, 0, 1.18), "skin")
+    p.prism_xz([(-0.13, 1.18), (0.13, 1.18), (0.175, 1.25), (0.165, 1.49), (-0.165, 1.49), (-0.175, 1.25)], -0.15, 0.15, SKIN)
+    y = 0.15
+    _face(p, y, 1.38, "coffee", 20)
+    p.prism([(y, 1.38), (y + 0.075, 1.31), (y, 1.28)], "yz", -0.045, 0.045, "blush")
+    p.prism_xz([(-0.165, 1.29), (0.165, 1.29), (0.172, 1.25), (0.128, 1.185), (-0.128, 1.185), (-0.172, 1.25)], y, y + 0.008,
+               "tan")
+    p.box((0.1, 0.012, 0.018), (0, y + 0.008, 1.245), "red_deep")
+    for sx in (-1, 1):
+        p.box((0.025, 0.08, 0.1), (sx * 0.175, -0.02, 1.34), "skin_shadow")
+    p.box((0.33, 0.05, 0.16), (0, -0.135, 1.41), "coffee")
+    _hard_hat(p, 1.5, "mustard", "gold", 0.38)
+    draw_marks(p, BUILDER_PARTS["Exclaim"][0][2])
+    return p
+
+
 GUARDS = {
     "waiter": (draw_waiter, WAITER_PARTS),
     "cook": (draw_cook, COOK_PARTS),
+    "security": (draw_security, SECURITY_PARTS),
+    "boss": (draw_boss, BOSS_PARTS),
+    "foreman": (draw_foreman, FOREMAN_PARTS),
+    "builder": (draw_builder, BUILDER_PARTS),
 }
 
 

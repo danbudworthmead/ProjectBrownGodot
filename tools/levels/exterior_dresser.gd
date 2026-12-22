@@ -15,7 +15,7 @@ extends RefCounted
 ## An invisible wall follows the fence line all the way round, so the player can't walk
 ## out through the driveways and off the edge of the ground.
 
-const EXTERIOR := "res://scenes/props/exterior/%s.tscn"
+const PROPS := "res://scenes/props/%s.tscn"
 
 const ASPHALT := Color("#3e3546")
 const ROAD := Color("#313638")
@@ -78,10 +78,15 @@ func _rect(x0: float, z0: float, x1: float, z1: float) -> Rect2:
 	return Rect2(Vector2(minf(x0, x1), minf(z0, z1)), Vector2(absf(x1 - x0), absf(z1 - z0)))
 
 
+## The scene of a prop: one of the exterior ones, or "office/..." or "site/..." for theirs.
+static func scene_of(prop_name: String) -> String:
+	return PROPS % (prop_name if "/" in prop_name else "exterior/" + prop_name)
+
+
 ## Places an exterior prop on the ground. Unturned, fronts and noses point north, at the
 ## building; 180 turns them to the street, -90 east and 90 west.
 func put(prop_name: String, x: float, z: float, rot_y := 0.0, group_name := "Props") -> Node3D:
-	var prop: Node3D = builder.place(EXTERIOR % prop_name, _group(group_name), Vector3(x, 0, z), rot_y)
+	var prop: Node3D = builder.place(scene_of(prop_name), _group(group_name), Vector3(x, 0, z), rot_y)
 	_taken.append(_footprint(prop))
 	return prop
 
@@ -97,12 +102,12 @@ func _footprint(prop: Node3D) -> Rect2:
 
 ## Hangs a wall prop on the outside of the front wall, facing the street.
 func on_front(prop_name: String, x: float, y: float) -> void:
-	builder.place(EXTERIOR % prop_name, _group("Facade"), Vector3(x, y, -2.86), 180)
+	builder.place(scene_of(prop_name), _group("Facade"), Vector3(x, y, -2.86), 180)
 
 
 ## Hangs a wall prop on the outside of a side wall: side is 1 for east, -1 for west.
 func on_side(prop_name: String, side: int, z: float, y: float) -> void:
-	builder.place(EXTERIOR % prop_name, _group("Facade"), Vector3(side * (half_width + 0.14), y, z), -90.0 * side)
+	builder.place(scene_of(prop_name), _group("Facade"), Vector3(side * (half_width + 0.14), y, z), -90.0 * side)
 
 
 ## A vehicle in parking bay `bay`, counted outwards from the middle: 1 and -1 are either
@@ -128,8 +133,12 @@ func wheel_stops(bays: Array) -> void:
 func _patches(name: String, y: float, rects: Array, colour: Color, group_name := "Ground") -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var pieces := []
 	for r in rects:
-		var q := _rect(r[0], r[1], r[2], r[3])
+		var rect := _rect(r[0], r[1], r[2], r[3])
+		# The diner's script is older than pits and has none.
+		pieces.append_array(builder.without_pits(rect) if builder.has_method("without_pits") else [rect])
+	for q: Rect2 in pieces:
 		var a := Vector3(q.position.x, 0, q.position.y)
 		var b := Vector3(q.end.x, 0, q.position.y)
 		var c := Vector3(q.end.x, 0, q.end.y)

@@ -1,7 +1,8 @@
 extends SceneTree
-## Shared helpers for the scripts that build levels 2 to 5 from code. Each level script
-## extends this file, sets `out_path`, `root_name`, `next_level` and `song` in _init(), and fills
-## in build(). Run one with:
+## Shared helpers for the scripts that build levels 2 to 15 from code. Each level script
+## extends this file, or office_builder.gd or site_builder.gd, which add those sets' own
+## pieces. It sets `out_path`, `root_name`, `next_level` and `song` in _init(), and fills in
+## build(). Run one with:
 ##
 ##   & C:\Godot\Godot_v4.8-stable_win64_console.exe --headless --path . -s tools/levels/build_<level>.gd
 ##
@@ -28,6 +29,7 @@ const GUARD := "res://scenes/characters/guard/guard.tscn"
 const DOOR_GLASS := "res://scenes/interactables/door_01.tscn"
 const DOOR_SOLID := "res://scenes/interactables/door_02.tscn"
 const KEY := "res://scenes/interactables/key_pickup.tscn"
+const CAMERA := "res://scenes/interactables/security_camera.tscn"
 const Dresser := preload("res://tools/levels/exterior_dresser.gd")
 const Seater := preload("res://tools/levels/customer_seater.gd")
 const WindowPlacer := preload("res://tools/levels/window_placer.gd")
@@ -38,6 +40,10 @@ const Drink = Customer.Drink
 const Meal = Customer.State
 const WAITER := GuardModel.Outfit.WAITER
 const COOK := GuardModel.Outfit.COOK
+const SECURITY := GuardModel.Outfit.SECURITY
+const BOSS := GuardModel.Outfit.BOSS
+const FOREMAN := GuardModel.Outfit.FOREMAN
+const BUILDER := GuardModel.Outfit.BUILDER
 
 # Palette colours (Resurrect 64) for the plain floor materials.
 const ASPHALT := Color("#3e3546")
@@ -64,6 +70,15 @@ var root_name: String
 var next_level := ""
 ## The level's music (World.song).
 var song := &"diner"
+## Which set of walls to build with: a folder in scenes/structures (tools/levels/build_wall_kits.py),
+## or empty for the diner's.
+var wall_kit := ""
+var front_door := DOOR_GLASS
+## Whether the front door has the diner's plants and trash can beside it.
+var street_props := true
+## Holes in the ground, in x and z. Every floor and the ground itself are cut round them.
+## Set these before calling ground_and_street().
+var pits: Array[Rect2] = []
 
 var level: Node3D
 var env: NavigationRegion3D
@@ -115,6 +130,12 @@ func group(parent: Node, name: String) -> Node3D:
 	parent.add_child(n)
 	own(n)
 	return n
+
+
+## A group beside Environment, for things that mustn't be baked into the navmesh.
+func apart(name: String) -> Node3D:
+	var node := level.get_node_or_null(name)
+	return node if node else group(level, name)
 
 
 func place(path: String, parent: Node, pos: Vector3, rot_y := 0.0, name := "") -> Node3D:
@@ -183,9 +204,24 @@ func bathroom_material() -> Material:
 func floor_plane(parent: Node, name: String, center: Vector3, size: Vector2, material: Material) -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = name
-	var mesh := PlaneMesh.new()
-	mesh.size = size
-	mi.mesh = mesh
+	var rect := Rect2(center.x - size.x / 2, center.z - size.y / 2, size.x, size.y)
+	var parts := without_pits(rect)
+	if parts.size() == 1 and parts[0] == rect:
+		var mesh := PlaneMesh.new()
+		mesh.size = size
+		mi.mesh = mesh
+	else:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for part in parts:
+			var a := Vector3(part.position.x - center.x, 0, part.position.y - center.z)
+			var b := a + Vector3(part.size.x, 0, 0)
+			var c := b + Vector3(0, 0, part.size.y)
+			var d := a + Vector3(0, 0, part.size.y)
+			for v: Vector3 in [a, b, c, a, c, d]:
+				st.set_normal(Vector3.UP)
+				st.add_vertex(v)
+		mi.mesh = st.commit()
 	mi.material_override = material
 	mi.position = center
 	parent.add_child(mi)
@@ -199,12 +235,36 @@ func room_floor(parent: Node, name: String, x0: float, z0: float, x1: float, z1:
 			Vector2(absf(x1 - x0), absf(z1 - z0)), material)
 
 
+## A rectangle with the pits taken out of it, as the rectangles that are left.
+func without_pits(rect: Rect2) -> Array[Rect2]:
+	var left: Array[Rect2] = [rect]
+	for pit in pits:
+		var next: Array[Rect2] = []
+		for r in left:
+			var hole := r.intersection(pit)
+			if not hole.has_area():
+				next.append(r)
+				continue
+			for part in [
+				Rect2(r.position, Vector2(r.size.x, hole.position.y - r.position.y)),
+				Rect2(Vector2(r.position.x, hole.end.y), Vector2(r.size.x, r.end.y - hole.end.y)),
+				Rect2(Vector2(r.position.x, hole.position.y), Vector2(hole.position.x - r.position.x, hole.size.y)),
+				Rect2(Vector2(hole.end.x, hole.position.y), Vector2(r.end.x - hole.end.x, hole.size.y)),
+			]:
+				if part.size.x > 0.001 and part.size.y > 0.001:
+					next.append(part)
+		left = next
+	return left
+
+
 ## The ground collider, the grass, and the street in front of the building: parking lot,
 ## sidewalk, bay lines and a few props. `half_width` is half the building's width.
 func ground_and_street(half_width: float, depth: float) -> Node3D:
 	var ground := group(env, "Ground")
 	var size := maxf(half_width * 2, depth) + 30
 	box_body(ground, "GroundBody", Vector3(0, -0.5, -depth / 2), Vector3(size, 1, size))
+	if pits:
+		_cut_ground(ground.get_node("GroundBody"), Rect2(-size / 2, -depth / 2 - size / 2, size, size))
 	floor_plane(ground, "Grass", Vector3(0, -0.01, -depth / 2), Vector2(size, size), colour_material(GRASS))
 	floor_plane(ground, "ParkingLot", Vector3(0, 0, 5.5), Vector2(half_width * 2 + 10, 13), colour_material(ASPHALT))
 	floor_plane(ground, "Sidewalk", Vector3(0, 0.005, -1.4), Vector2(half_width * 2 + 4, 3.2), colour_material(SIDEWALK))
@@ -222,13 +282,33 @@ func ground_and_street(half_width: float, depth: float) -> Node3D:
 		mi.position = Vector3(-(bays - 1) * 1.25 + i * 2.5, 0.01, 4.6)
 		outside.add_child(mi)
 		own(mi)
-	prop("potted_plant", outside, Vector3(-3.0, 0, -2.4))
-	prop("potted_plant", outside, Vector3(3.0, 0, -2.4))
-	prop("trash_can", outside, Vector3(5.0, 0, -2.4))
+	if street_props:
+		prop("potted_plant", outside, Vector3(-3.0, 0, -2.4))
+		prop("potted_plant", outside, Vector3(3.0, 0, -2.4))
+		prop("trash_can", outside, Vector3(5.0, 0, -2.4))
 	return ground
 
 
+## Swaps the ground's one collision box for as many as it takes to leave the pits open.
+func _cut_ground(body: StaticBody3D, rect: Rect2) -> void:
+	body.get_child(0).free()
+	for part in without_pits(rect):
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(part.size.x, 1, part.size.y)
+		shape.shape = box
+		shape.position = Vector3(part.get_center().x, -0.5, part.get_center().y)
+		body.add_child(shape, true)
+		shape.owner = level
+
+
 # -- walls and doors -------------------------------------------------------------
+
+## The scene of a wall piece in this level's kit. The glass ones ("glass_wall",
+## "glass_wall_door") are only in the offices' kit.
+func wall_piece(kind: String) -> String:
+	return STRUCT % (kind if wall_kit.is_empty() else wall_kit.path_join(kind))
+
 
 ## The outer walls of a building from x0 to x1 (even, with x0 / 2 and x1 / 2 even) and
 ## from the street (z = -3) back to z_back (odd). The dictionaries swap the plain wall
@@ -238,17 +318,17 @@ func shell(x0: int, x1: int, z_back: int, front := {}, back := {}, east := {}, w
 	var walls := group(env, "OuterWalls")
 	for x in range(x0 + 2, x1 - 1, 2):
 		var kind: String = "wall_door" if x == 0 else front.get(x, "wall_straight")
-		place(STRUCT % kind, walls, Vector3(x, 0, -3), 0)
-		place(STRUCT % back.get(x, "wall_straight"), walls, Vector3(x, 0, z_back), 180)
+		place(wall_piece(kind), walls, Vector3(x, 0, -3), 0)
+		place(wall_piece(back.get(x, "wall_straight")), walls, Vector3(x, 0, z_back), 180)
 	for z in range(-5, z_back + 1, -2):
-		place(STRUCT % east.get(z, "wall_straight"), walls, Vector3(x1, 0, z), 90)
-		place(STRUCT % west.get(z, "wall_straight"), walls, Vector3(x0, 0, z), -90)
-	place(STRUCT % "wall_corner", walls, Vector3(x1, 0, -3), 0)
-	place(STRUCT % "wall_corner", walls, Vector3(x1, 0, z_back), 90)
-	place(STRUCT % "wall_corner", walls, Vector3(x0, 0, z_back), 180)
-	place(STRUCT % "wall_corner", walls, Vector3(x0, 0, -3), -90)
+		place(wall_piece(east.get(z, "wall_straight")), walls, Vector3(x1, 0, z), 90)
+		place(wall_piece(west.get(z, "wall_straight")), walls, Vector3(x0, 0, z), -90)
+	place(wall_piece("wall_corner"), walls, Vector3(x1, 0, -3), 0)
+	place(wall_piece("wall_corner"), walls, Vector3(x1, 0, z_back), 90)
+	place(wall_piece("wall_corner"), walls, Vector3(x0, 0, z_back), 180)
+	place(wall_piece("wall_corner"), walls, Vector3(x0, 0, -3), -90)
 	# Front door: hinge on the left edge of the doorway.
-	place(DOOR_GLASS, walls, Vector3(-0.52, 0, -3.02), 0, "FrontDoor")
+	place(front_door, walls, Vector3(-0.52, 0, -3.02), 0, "FrontDoor")
 	return walls
 
 
@@ -258,7 +338,7 @@ func wall_x(parent: Node, z: int, x0: int, x1: int, pieces := {}) -> void:
 	for x in range(x0 + 1, x1, 2):
 		var kind: String = pieces.get(x, "wall_straight_inner")
 		if kind != "":
-			place(STRUCT % kind, parent, Vector3(x, 0, z), 180)
+			place(wall_piece(kind), parent, Vector3(x, 0, z), 180)
 
 
 ## An inner wall along Z on the line x (even), from z0 (the south end) north to z1. An end
@@ -267,15 +347,15 @@ func wall_x(parent: Node, z: int, x0: int, x1: int, pieces := {}) -> void:
 func wall_z(parent: Node, x: int, z0: int, z1: int, pieces := {}) -> void:
 	var z := z0
 	if absi(z0) % 2 == 1:
-		place(STRUCT % "wall_straight_inner_half_01", parent, Vector3(x, -WALL_Z_SINK, z0 - 1), 90)
+		place(wall_piece("wall_straight_inner_half_01"), parent, Vector3(x, -WALL_Z_SINK, z0 - 1), 90)
 		z -= 1
 	while z - 2 >= z1:
 		var kind: String = pieces.get(z - 1, "wall_straight_inner")
 		if kind != "":
-			place(STRUCT % kind, parent, Vector3(x, -WALL_Z_SINK, z - 1), 90)
+			place(wall_piece(kind), parent, Vector3(x, -WALL_Z_SINK, z - 1), 90)
 		z -= 2
 	if z - 1 == z1:
-		place(STRUCT % "wall_straight_inner_half_01", parent, Vector3(x, -WALL_Z_SINK, z1), 90)
+		place(wall_piece("wall_straight_inner_half_01"), parent, Vector3(x, -WALL_Z_SINK, z1), 90)
 
 
 ## A door in a "wall_door_inner" piece centred at x on a wall along X at z.
@@ -287,6 +367,18 @@ func door_x(parent: Node, x: float, z: float, name: String, path := DOOR_SOLID) 
 func door_z(parent: Node, x: float, z: float, name: String, path := DOOR_SOLID) -> Node3D:
 	# Turned 90 degrees the panel runs from its hinge towards -Z.
 	return place(path, parent, Vector3(x, 0, z + 0.5), 90, name)
+
+
+## A door guards walk through, centred at x on a wall along X at z: the door and its link.
+func doorway_x(parent: Node, x: float, z: float, name: String, path := DOOR_SOLID) -> Node3D:
+	nav_link(parent, name + "Link", Vector3(x, 0, z), true)
+	return door_x(parent, x, z, name, path)
+
+
+## The same, centred at z on a wall along Z at x.
+func doorway_z(parent: Node, x: float, z: float, name: String, path := DOOR_SOLID) -> Node3D:
+	nav_link(parent, name + "Link", Vector3(x, 0, z), false)
+	return door_z(parent, x, z, name, path)
 
 
 ## A NavigationLink3D through a doorway at pos, so guards can path through it. `across_z`
@@ -415,6 +507,18 @@ func add_guard(name: String, outfit: GuardModel.Outfit, speed: float, waypoints:
 	guard.speed = speed
 	guard.patrol_path = path
 	return guard
+
+
+## A security camera on a wall. (x, z) is on the wall's centre line, and rot_y the way it faces: 0 is
+## north, 180 south, 90 west and -90 east. `sweep` is how far it turns each way.
+func camera(name: String, x: float, z: float, rot_y: float, sweep := 45.0, reach := 6.0, start := 0.0,
+		time := 4.0) -> Node3D:
+	var cam := place(CAMERA, apart("SecurityCameras"), Vector3(x, 0, z), rot_y, name)
+	cam.sweep_degrees = sweep
+	cam.view_range = reach
+	cam.sweep_start = start
+	cam.sweep_time = time
+	return cam
 
 
 ## An orthographic camera over the whole building, tilted a little towards the street,

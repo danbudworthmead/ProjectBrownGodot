@@ -16,7 +16,7 @@ Guards don't hear anything. Sound is only for the player.
 
 ## Music
 
-All five levels play one tune in their own style, and the menu plays it too. It's 32 bars (A A B A) with whole bars left empty, so footsteps can be heard.
+Every level plays one tune in its own style, and the menu plays it too. It's 32 bars (A A B A) with whole bars left empty, so footsteps can be heard.
 
 | Song | Style | Lead |
 | --- | --- | --- |
@@ -26,7 +26,10 @@ All five levels play one tune in their own style, and the menu plays it too. It'
 | `night_shift` | Slow swing, 84 | Muted trumpet |
 | `banquet_hall` | Tango, 116 | Accordion |
 | `grand_hotel` | Bossa nova, 120 | Flute |
-
+| `office` | Bossa nova, 110 (levels 6 and 7) | Vibraphone |
+| `head_office` | Swing, 92 (levels 8 to 10) | Flute |
+| `building_site` | Two-beat, 112 (levels 11 to 13) | Accordion |
+| `high_rise` | Tango, 124 (levels 14 and 15) | Muted trumpet |
 Each level's song has three stems of exactly the same length, always playing in step:
 
 - `calm` plays all the time.

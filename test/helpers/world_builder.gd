@@ -9,6 +9,7 @@ const LAYER_INTERACTABLE := 5
 const LAYER_SAFEZONE := 6
 const LAYER_DOOR := 7
 const LAYER_DOOR_FRAME := 8
+const LAYER_GUARD_BARRIER := 9
 
 
 ## A static box. `layer` is a 1-based physics layer number.

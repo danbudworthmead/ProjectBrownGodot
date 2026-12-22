@@ -19,13 +19,19 @@ extends Node3D
 ## A foot has come down: the left or the right.
 signal stepped(left: bool)
 
-enum Outfit { WAITER, COOK }
+## The diners have waiters and cooks, the offices security guards and a boss, and the building
+## sites a foreman and builders.
+enum Outfit { WAITER, COOK, SECURITY, BOSS, FOREMAN, BUILDER }
 ## What the guard is up to, as far as his body language goes.
 enum State { PATROL, SEARCH, CHASE, CAUGHT }
 
 const RIGS := {
 	Outfit.WAITER: preload("res://assets/characters/guards/waiter.glb"),
 	Outfit.COOK: preload("res://assets/characters/guards/cook.glb"),
+	Outfit.SECURITY: preload("res://assets/characters/guards/security.glb"),
+	Outfit.BOSS: preload("res://assets/characters/guards/boss.glb"),
+	Outfit.FOREMAN: preload("res://assets/characters/guards/foreman.glb"),
+	Outfit.BUILDER: preload("res://assets/characters/guards/builder.glb"),
 }
 
 ## How each outfit moves. Angles are in degrees; arm swings are fractions of the leg swing.
@@ -47,6 +53,38 @@ const STYLES := {
 		lean = 3.0, run_lean = 12.0, sway = 5.0, bob = 0.04, chin = 0.0,
 		carry_arm = "ArmR", carry_swing = 0.45,
 		carry_search = 50.0, carry_chase = 150.0, carry_caught = 165.0, carry_shake = 10.0,
+	},
+	# Marches, chest out, and shines his torch ahead of him when he's looking for you.
+	Outfit.SECURITY: {
+		stride_rate = 4.0, leg_swing = 32.0, run_leg_swing = 42.0,
+		arm_swing = 0.9, run_arm_swing = 1.3,
+		lean = 0.0, run_lean = 14.0, sway = 1.5, bob = 0.03, chin = 3.0,
+		carry_arm = "ArmR", carry_swing = 0.5,
+		carry_search = 65.0, carry_chase = 80.0, carry_caught = 95.0, carry_shake = 4.0,
+	},
+	# Struts belly first, with his coffee held out in front, spilling it when he runs.
+	Outfit.BOSS: {
+		stride_rate = 4.4, leg_swing = 24.0, run_leg_swing = 36.0,
+		arm_swing = 0.8, run_arm_swing = 1.6,
+		lean = -5.0, run_lean = 8.0, sway = 4.0, bob = 0.03, chin = 5.0,
+		carry_arm = "ArmL", carry_swing = 0.05,
+		carry_search = 0.0, carry_chase = 12.0, carry_caught = 20.0, carry_shake = 9.0,
+	},
+	# Hurries everywhere bent forward, hugging his clipboard, and waves it when he's cross.
+	Outfit.FOREMAN: {
+		stride_rate = 4.6, leg_swing = 32.0, run_leg_swing = 42.0,
+		arm_swing = 1.0, run_arm_swing = 1.4,
+		lean = 6.0, run_lean = 16.0, sway = 2.0, bob = 0.03, chin = 0.0,
+		carry_arm = "ArmL", carry_swing = 0.05,
+		carry_search = 5.0, carry_chase = 75.0, carry_caught = 90.0, carry_shake = 14.0,
+	},
+	# Plods, rolling his shoulders, and swings his hammer up over his head in a chase.
+	Outfit.BUILDER: {
+		stride_rate = 3.5, leg_swing = 28.0, run_leg_swing = 40.0,
+		arm_swing = 0.8, run_arm_swing = 1.2,
+		lean = 3.0, run_lean = 13.0, sway = 6.0, bob = 0.045, chin = 0.0,
+		carry_arm = "ArmR", carry_swing = 0.6,
+		carry_search = 35.0, carry_chase = 140.0, carry_caught = 160.0, carry_shake = 10.0,
 	},
 }
 

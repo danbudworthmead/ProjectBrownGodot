@@ -1,8 +1,8 @@
 # Guards: design and animation
 
-The guards are the diner's staff, drawn in the same faceted, angular style as the player's commuter: one flat Resurrect 64 colour per face, sharp shoulders, six-sided heads with pointed or square jaws. They're built from code by `tools/blender/build_characters.py` (`-- waiter cook`) into `assets/characters/guards/`, and animated from code by `scenes/characters/guard/guard_model.gd`. There are no imported animations.
+The guards are the staff of wherever the level is, drawn in the same faceted, angular style as the player's commuter: one flat Resurrect 64 colour per face, sharp shoulders, six-sided heads with pointed or square jaws. They're built from code by `tools/blender/build_characters.py` (`-- waiter cook security boss foreman builder`) into `assets/characters/guards/`, and animated from code by `scenes/characters/guard/guard_model.gd`. There are no imported animations.
 
-## The two guards
+## The restaurants' guards
 
 Each one has to read from the game camera (about 65° down, 6 m away) by silhouette and colour block, and be told apart from the other and from the mustard commuter at a glance.
 
@@ -15,6 +15,17 @@ Each one has to read from the game camera (about 65° down, 6 m away) by silhoue
 | Prop | Silver tray with a cloche, held high on his left hand | Cleaver in his right hand |
 
 Both are about 1.7 to 1.9 m tall with their hats, so they stand a little over the 1.64 m commuter. Neither changes the guard's 1.6 × 0.6 capsule collider.
+
+## The offices' and building sites' guards
+
+| | Security | Boss | Foreman | Builder |
+| --- | --- | --- | --- | --- |
+| Build | Square and stern | A paunch, a comb-over | Lean and shouty | Built like a shed |
+| From above | Navy peaked cap | Bald patch, pinstripe shoulders | White hard hat, yellow hi-vis | Yellow hard hat, orange hi-vis |
+| Outfit | Navy uniform, gold buttons, badge | Pinstripe suit, long red tie | Shirt and tie under a waistcoat | Checked shirt, jeans |
+| Prop | Torch in his right hand | Mug of coffee in his left, cigar | Clipboard under his left arm | Lump hammer in his right fist |
+
+They're the same guard underneath: `outfit` only changes the model, its gait (`GuardModel.STYLES`) and its voice and footsteps (`GuardSounds`).
 
 ## Rig
 

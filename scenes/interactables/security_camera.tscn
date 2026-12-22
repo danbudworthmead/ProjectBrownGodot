@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/interactables/security_camera.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/props/office/security_camera.glb" id="2_model"]
+
+[node name="SecurityCamera" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.6)
+light_color = Color(0.302, 0.608, 0.902, 1)
+light_energy = 0.7
+omni_range = 1.8

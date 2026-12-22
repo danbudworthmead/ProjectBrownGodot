@@ -21,6 +21,23 @@ const LEVELS := {
 	"res://scenes/worlds/levels/5_grand_hotel_world.tscn": {
 		"building": [-14, -3, 14, -25], "safe_rooms": [[-14, -20, -10, -25]],  # the pantry
 	},
+	"res://scenes/worlds/levels/6_startup_office_world.tscn": {"building": [-8, -3, 8, -15], "safe_rooms": []},
+	"res://scenes/worlds/levels/7_call_centre_world.tscn": {"building": [-12, -3, 12, -19], "safe_rooms": []},
+	"res://scenes/worlds/levels/8_law_firm_world.tscn": {"building": [-12, -3, 12, -21], "safe_rooms": []},
+	"res://scenes/worlds/levels/9_headquarters_world.tscn": {"building": [-14, -3, 14, -23], "safe_rooms": []},
+	"res://scenes/worlds/levels/10_executive_tower_world.tscn": {"building": [-14, -3, 14, -27], "safe_rooms": []},
+	"res://scenes/worlds/levels/11_building_plot_world.tscn": {"building": [-10, -3, 10, -19], "safe_rooms": []},
+	"res://scenes/worlds/levels/12_roadworks_world.tscn": {
+		"building": [-12, -3, 12, -23], "safe_rooms": [[-12, -8, -9.9, -14]],  # the end of the west trench
+	},
+	"res://scenes/worlds/levels/13_scaffold_yard_world.tscn": {"building": [-12, -3, 12, -21], "safe_rooms": []},
+	"res://scenes/worlds/levels/14_crane_yard_world.tscn": {
+		"building": [-14, -3, 14, -25], "safe_rooms": [[-1.5, -11.5, 1.5, -14.5]],  # the island
+	},
+	"res://scenes/worlds/levels/15_high_rise_world.tscn": {
+		# The lift shaft, and the far side of the store's pit.
+		"building": [-14, -3, 14, -29], "safe_rooms": [[-14, -20, -4, -29], [11.8, -10, 14, -16]],
+	},
 }
 
 ## Fine enough to get through the 1 m doorways. Every other spot is checked.
@@ -49,6 +66,9 @@ func _enter(path: String) -> void:
 	add_child_autofree(level)
 	for door in _doors():
 		door.unlock()
+	# Moving cover: it's never in one place for long, so nothing is hidden behind it for good.
+	for panel in level.find_children("Panel*", "AnimatableBody3D", true, false):
+		panel.free()
 	var region: NavigationRegion3D = level.get_node("Environment")
 	map = region.get_world_3d().navigation_map
 	space = region.get_world_3d().direct_space_state
@@ -83,6 +103,13 @@ func _fits(p: Vector3) -> bool:
 		body.collision_mask = LAYER_ENVIRONMENT | LAYER_INTERACTABLE
 	body.transform.origin = p + Vector3(0, 0.82, 0)
 	return space.intersect_shape(body, 1).is_empty()
+
+
+## Not over a pit, or on something that moves about over one.
+func _on_the_ground(p: Vector3) -> bool:
+	var under := space.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.1, 0),
+			p + Vector3(0, -0.3, 0), LAYER_ENVIRONMENT))
+	return not under.is_empty() and not under.collider is AnimatableBody3D
 
 
 func _in_safe_zone(p: Vector3) -> bool:
@@ -139,7 +166,7 @@ func test_guards_can_reach_everywhere_the_player_can_be_seen(path = use_paramete
 
 	var out_of_reach := []
 	for p in spots:
-		if _in_safe_zone(p) or _in_doorway(p, doors) \
+		if not _on_the_ground(p) or _in_safe_zone(p) or _in_doorway(p, doors) \
 				or safe_rooms.any(func(room): return room.has_point(Vector2(p.x, p.z))):
 			continue
 		var reached := homes.any(func(home):

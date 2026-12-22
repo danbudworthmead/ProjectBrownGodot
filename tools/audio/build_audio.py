@@ -84,6 +84,12 @@ def _(r, i):
     return s.fade(out + _step(r, length, 2500, 8000, 0.01, 0, 100, grains=9) * .25)
 
 
+@sound("step_metal", 5)
+def _(r, i):
+    ring = s.modes(.3, np.array([310, 742, 1290, 2130, 3380]) * r.uniform(.94, 1.06), [1, .7, .5, .3, .15], [.05, .06, .045, .03, .02])
+    return s.mix(.3, (0, .7, ring), (0, .3, _step(r, .08, 800, 4500, .01, .6, 140)))
+
+
 # -- doors and keys ------------------------------------------------------------
 
 @sound("door_open", 3)
@@ -140,6 +146,66 @@ def _(r, i):
     for start, midi in ((.05, 84), (.15, 91)):
         parts.append((start, .55, s.modes(.8, [s.hz(midi), s.hz(midi) * 4], [1, .2], [.25, .06])))
     return s.mix(1.0, *parts)
+
+
+# -- security cameras and building sites ---------------------------------------
+
+@sound("camera_notice", 2)
+def _(r, i):
+    # Two quick rising blips: it's getting interested.
+    t = s.times(.07)
+    blip = lambda f: np.tanh(2 * np.sin(s.TAU * f * t)) * np.sin(np.pi * t / .07) ** .5
+    return s.mix(.24, (0, .5, blip(1180 + 30 * i)), (.1, .6, blip(1570 + 30 * i)))
+
+
+@sound("camera_alarm")
+def _(r, i):
+    # An old-fashioned two-tone, three times round, off a tinny speaker.
+    n = 1.5
+    t = s.times(n)
+    f = np.where((t * 4) % 1 < .5, 880, 660)
+    wave = np.tanh(3 * np.sin(np.cumsum(f) * s.TAU / s.SR))
+    return s.fade(s.filt(wave, 500, 4200, 1) * s.curve(s.secs(n), [(0, 1), (.7, .9), (1, 0)]), .004, .1)
+
+
+@sound("cameras_off")
+def _(r, i):
+    # A plug pulled, and everything winding down.
+    n = 1.1
+    t = s.times(n)
+    clunk = s.modes(.15, [180, 420, 1300], [1, .7, .4], [.03, .02, .01])
+    f = 900 * np.exp(-t * 3.2) + 40
+    down = sum(np.sin(np.cumsum(f * k) * s.TAU / s.SR) / k for k in (1, 2, 3)) * s.curve(s.secs(n), [(0, 1), (.6, .5), (1, 0)])
+    return s.mix(1.2, (0, .9, clunk), (.05, .35, s.fade(down)))
+
+
+@sound("splash", 2)
+def _(r, i):
+    # Into wet cement: a slap, a gulp and some glooping.
+    n = 1.1
+    slap = s.filt(s.noise(.3, r), 120, 1500, 1) * s.env(s.secs(.3), .004, .06)
+    gulp_t = s.times(.3)
+    gulp = np.sin(s.TAU * (95 * gulp_t + 180 * gulp_t ** 2)) * np.sin(np.pi * gulp_t / .3) ** 2
+    parts = [(0, 1.0, slap / np.abs(slap).max()), (.07, .8, gulp)]
+    for _ in range(7):
+        t = s.times(r.uniform(.07, .14))
+        f = r.uniform(110, 260)
+        gloop = np.sin(s.TAU * (f * t + f * 2.5 * t * t)) * np.sin(np.pi * t / t[-1]) ** 2
+        parts.append((r.uniform(.3, .85), r.uniform(.15, .45), gloop))
+    return s.fade(s.mix(n, *parts), .001, .08)
+
+
+@sound("typing", 4)
+def _(r, i):
+    # A burst of keys, and the space bar.
+    parts, at = [], 0
+    for _ in range(r.integers(6, 12)):
+        f = r.uniform(1700, 2900)
+        key = s.modes(.03, [f, f * 1.7, 420], [.5, .3, .5], [.004, .003, .006])
+        parts.append((at, r.uniform(.4, 1), key))
+        at += r.uniform(.06, .15)
+    parts.append((at + .05, 1, s.modes(.05, [900, 300], [.6, .7], [.008, .012])))
+    return s.mix(at + .15, *parts)
 
 
 # -- the player ----------------------------------------------------------------
@@ -242,6 +308,53 @@ def _(r, i):
         ha = _cook(r, .15 + .06 * (j == 3), [(0, f * 1.1), (1, f * .85)], [(0, "a"), (1, "uh")], [(0, 0), (.15, 1), (1, 0)])
         parts += [(j * .18, .35, _breath(r, .05)), (j * .18 + .03, .32 - .03 * j, ha)]
     return s.mix(.9, *parts)
+
+
+# The offices' and building sites' guards say the same things, each in his own way:
+# the voice's pitch in Hz, its size (smaller is a bigger man), and how much it growls.
+MEN = {
+    "security": dict(base=128, size=.95, growl=.15),
+    "boss": dict(base=150, size=.92, growl=.3),
+    "foreman": dict(base=178, size=1.02, growl=.35),
+    "builder": dict(base=98, size=.86, growl=.6),
+}
+
+
+def _man(r, who, length, pitch, mouth, loud):
+    man = MEN[who]
+    points = [(p, man["base"] * f * r.uniform(.97, 1.03)) for p, f in pitch]
+    return s.voice(length, points, mouth, loud, r, size=man["size"], breath=.04, growl=man["growl"])
+
+
+def _voices(who):
+    @sound(who + "_hey", 3)
+    def _(r, i):
+        up = 1 + .06 * i
+        # "Oi!" on a building site, "Hey!" in an office.
+        mouth = [(0, "o"), (.4, "o"), (.8, "i"), (1, "i")] if who in ("foreman", "builder") else [(0, "e"), (.45, "e"), (1, "i")]
+        call = _man(r, who, .42, [(0, 1.05 * up), (.28, 1.7 * up), (1, .95)], mouth, [(0, 0), (.07, 1), (.62, .85), (1, 0)])
+        return s.mix(.5, (0, .3, _breath(r)), (.03, .3, call))
+
+    @sound(who + "_huh", 3)
+    def _(r, i):
+        return _man(r, who, .36 + .04 * i, [(0, .85), (.4, .8), (1, 1.4 + .08 * i)], [(0, "m"), (.35, "m"), (.6, "uh"), (1, "uh")],
+                    [(0, 0), (.12, .7), (.7, 1), (1, 0)])
+
+    @sound(who + "_hmph", 2)
+    def _(r, i):
+        hum = _man(r, who, .33, [(0, 1.0), (1, .7)], [(0, "uh"), (.3, "m"), (1, "m")], [(0, 0), (.1, 1), (.5, .55), (1, 0)])
+        return s.mix(.48, (0, .3, hum), (.22, .8, _breath(r, .2)))
+
+    @sound(who + "_caught")
+    def _(r, i):
+        # "Got-cha!"
+        got = _man(r, who, .16, [(0, 1.2), (1, 1.1)], [(0, "o"), (1, "o")], [(0, 0), (.15, 1), (1, 0)])
+        cha = _man(r, who, .48, [(0, 1.45), (.25, 1.8), (1, .95)], [(0, "a"), (1, "a")], [(0, 0), (.08, 1), (.6, .75), (1, 0)])
+        return s.mix(.8, (0, .28, got), (.17, .5, _breath(r)), (.22, .3, cha))
+
+
+for _who in MEN:
+    _voices(_who)
 
 
 # -- customers -----------------------------------------------------------------
@@ -419,6 +532,25 @@ def _(r):
     buzz = _hum(n, [(100 * k, 1 / k ** .6) for k in range(1, 30)])
     flicker = np.where(_slow(n, r, 6) > .78, .35, 1)
     return s.filt(buzz, 300, 4500, 1, circular=True) * s.filt(flicker, 0, 200, 1, circular=True)
+
+
+@loop("motor")
+def _(r):
+    """A winch: a low electric whine with a tick in it."""
+    n = 4.0
+    t = s.times(n)
+    whine = _hum(n, [(75, 1), (150, .8), (225, .5), (450, .35), (675, .2), (76, .5)]) * (1 + .15 * np.sin(s.TAU * 6 * t))
+    ticks = np.diff(np.floor(t * 9), prepend=0)
+    return whine + _loop_noise(n, r, 300, 1500) * .25 + 14 * s.filt(ticks, 900, 3000, 1, circular=True)
+
+
+@loop("servers")
+def _(r):
+    """A rack of fans, and the odd disk chattering."""
+    n = 6.0
+    fans = _loop_noise(n, r, 350, 2600) + _hum(n, [(120, .5), (240, .5), (487, .4), (974, .25)])
+    chatter = (r.random(s.secs(n)) > .9992) * r.uniform(1, 6, s.secs(n)) * (_slow(n, r, 2) > .6)
+    return fans + 2.5 * s.filt(chatter, 1500, 5000, 1, circular=True)
 
 
 @loop("sizzle")

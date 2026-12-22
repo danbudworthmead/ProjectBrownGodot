@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/worker/worker.gd" id="1_script"]
+
+[node name="Worker" type="Node3D"]
+script = ExtResource("1_script")
+seat_height = 0.5
+table_height = 0.76
+plate_distance = 0.42

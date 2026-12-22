@@ -2,13 +2,21 @@ class_name GuardSounds
 extends Node
 ## A guard's footsteps and what he has to say: "hey!" when he sees the player, "hm?" when he
 ## loses him, "hmph" when he gives up. The waiter is light and haughty, the cook heavy and
-## gruff, so the player can tell who's round the corner.
+## gruff, so the player can tell who's round the corner. The other outfits have voices of their own too.
 
-const VOICES := {GuardModel.Outfit.WAITER: "waiter", GuardModel.Outfit.COOK: "cook"}
+const VOICES := {
+	GuardModel.Outfit.WAITER: "waiter", GuardModel.Outfit.COOK: "cook",
+	GuardModel.Outfit.SECURITY: "security", GuardModel.Outfit.BOSS: "boss",
+	GuardModel.Outfit.FOREMAN: "foreman", GuardModel.Outfit.BUILDER: "builder",
+}
 ## Each outfit's footsteps: louder or quieter in dB, and higher or lower.
 const STEPS := {
 	GuardModel.Outfit.WAITER: {gain = 0.0, pitch = 1.08},
 	GuardModel.Outfit.COOK: {gain = 2.5, pitch = 0.78},
+	GuardModel.Outfit.SECURITY: {gain = 1.5, pitch = 0.92},
+	GuardModel.Outfit.BOSS: {gain = 0.5, pitch = 1.0},
+	GuardModel.Outfit.FOREMAN: {gain = 1.0, pitch = 0.95},
+	GuardModel.Outfit.BUILDER: {gain = 3.0, pitch = 0.72},
 }
 ## How much harder he runs than he walks, in dB.
 const RUNNING := 4.0

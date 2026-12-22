@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/site/scaffold_deck.glb" id="1_model"]
+
+[ext_resource type="Script" path="res://scenes/structures/site/scaffold_deck.gd" id="2_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_deck"]
+size = Vector3(2, 0.12, 2)
+
+[node name="ScaffoldDeck" type="Node3D"]
+script = ExtResource("2_script")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Deck" type="StaticBody3D" parent="." groups=["metal"]]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0)
+shape = SubResource("BoxShape3D_deck")

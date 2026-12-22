@@ -27,12 +27,12 @@ func add_item(button: Button) -> Button:
 	return button
 
 
-## Show the list with its first button focused.
-func open() -> void:
+## Show the list with a button focused: the first, unless told otherwise.
+func open(focused := 0) -> void:
 	show()
 	_opening = true
-	if get_child_count() > 0:
-		(get_child(0) as Button).grab_focus()
+	if get_child_count() > focused:
+		(get_child(focused) as Button).grab_focus()
 	_opening = false
 
 

@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/site/cable_drum.glb" id="1_model"]
+
+[node name="CableDrum" instance=ExtResource("1_model")]

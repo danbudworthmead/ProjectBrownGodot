@@ -301,6 +301,11 @@ def rim(r):
     return modes(0.09, [1680, 2450, 820], [0.6, 0.35, 0.4], [0.012, 0.008, 0.016])
 
 
+def anvil(r, up=1.0):
+    """A hammer on steel."""
+    return modes(.5, np.array([1180, 2370, 3190, 4870]) * up * r.uniform(.99, 1.01), [1, .6, .5, .25], [.11, .07, .05, .02])
+
+
 def shaker(r):
     return filt(noise(0.1, r), 4500, 12000) * env(secs(0.1), 0.018, 0.022) * 0.6
 

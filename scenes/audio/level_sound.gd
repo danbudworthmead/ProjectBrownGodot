@@ -99,6 +99,12 @@ func _physics_process(delta: float) -> void:
 
 ## The footstep sound for wherever a node in the world is standing.
 static func step_under(walker: Node3D) -> StringName:
+	# Decks and scaffolding aren't floors: they're bodies in the "metal" group.
+	var from := walker.global_position + Vector3(0, 0.3, 0)
+	var under := walker.get_world_3d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 0.8, 1))
+	if under and under.collider.is_in_group(&"metal"):
+		return &"step_metal"
 	var level: LevelSound = walker.get_tree().get_first_node_in_group(GROUP)
 	var floor_here := level.floor_name(walker.global_position) if level else &""
 	return Sounds.FLOORS.get(floor_here, Sounds.DEFAULT_STEP)

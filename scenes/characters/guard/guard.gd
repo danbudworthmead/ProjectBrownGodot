@@ -85,6 +85,17 @@ func set_target_position(target_position: Vector3) -> float:
 	return agent.distance_to_target()
 
 
+## Someone else (a security camera) has seen the player there: go and look, for up to
+## `seconds`. It works through the behaviour tree's Alert sequence, as if he'd lost sight of the
+## player there himself. A guard who can see the player has better things to do.
+func investigate(place: Vector3, seconds: float) -> void:
+	if can_see_player or has_caught_player:
+		return
+	var blackboard: Blackboard = $BeehaveTree.blackboard
+	blackboard.set_value("last_known_player_location", place)
+	blackboard.set_value("search_time", seconds)
+
+
 func update_can_see_player() -> void:
 	if player_in_area == false:
 		can_see_player = false

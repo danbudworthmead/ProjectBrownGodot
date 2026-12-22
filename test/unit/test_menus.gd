@@ -39,9 +39,33 @@ func test_levels_button_swaps_lists_and_cancel_goes_back() -> void:
 	assert_false(menu.level_list.visible)
 
 
+func test_cancel_steps_back_from_a_set_to_the_sets() -> void:
+	var menu := _main_menu()
+	menu.main_list.get_child(1).pressed.emit()
+	menu.level_list.get_child(1).pressed.emit()
+	assert_true(menu.set_list.get_child(0).has_focus())
+	menu._unhandled_input(_cancel())
+	assert_false(menu.set_list.visible)
+	assert_true(menu.level_list.get_child(1).has_focus(), "on the set he came from")
+	menu._unhandled_input(_cancel())
+	assert_true(menu.main_list.visible)
+	assert_false(menu.level_list.visible)
+
+
 func test_level_list_follows_the_campaign() -> void:
 	var menu := _main_menu()
-	assert_eq(menu.level_list.get_child_count(), MainMenu.LEVELS.size() + 1, "every level, and Back")
+	assert_eq(menu.level_list.get_child_count(), MainMenu.SETS.size() + 1, "every set, and Back")
+	var listed := []
+	for i in MainMenu.SETS.size():
+		menu.level_list.get_child(i).pressed.emit()
+		assert_false(menu.level_list.visible)
+		assert_true(menu.set_list.visible)
+		var buttons := menu.set_list.get_children().map(func(button): return button.text)
+		assert_eq(buttons.pop_back(), "Back")
+		assert_eq(buttons.size(), 5, MainMenu.SETS[i])
+		listed.append_array(buttons)
+	for i in MainMenu.LEVELS.size():
+		assert_eq(listed[i], "%d. %s" % [i + 1, MainMenu.LEVELS[i].name])
 	for i in MainMenu.LEVELS.size():
 		var level: World = autofree(load(MainMenu.LEVELS[i].scene).instantiate())
 		for err in get_errors():

@@ -1,5 +1,5 @@
 extends GutTest
-## Levels 2 to 5 (built by tools/levels/build_*_level.gd): they chain from the diner to
+## Levels 2 to 15 (built by tools/levels/build_*_level.gd): they chain from the diner to
 ## the last level, their Goal sits in a restroom safe zone, every locked door has a key
 ## that opens it and blocks the way until then, the guards' routes are on the navmesh
 ## and joined up, and a scripted route through each level collects the keys in order,
@@ -14,13 +14,28 @@ const TRUCK_STOP := "res://scenes/worlds/levels/2_truck_stop_world.tscn"
 const NIGHT_SHIFT := "res://scenes/worlds/levels/3_night_shift_world.tscn"
 const BANQUET_HALL := "res://scenes/worlds/levels/4_banquet_hall_world.tscn"
 const GRAND_HOTEL := "res://scenes/worlds/levels/5_grand_hotel_world.tscn"
+const STARTUP_OFFICE := "res://scenes/worlds/levels/6_startup_office_world.tscn"
+const CALL_CENTRE := "res://scenes/worlds/levels/7_call_centre_world.tscn"
+const LAW_FIRM := "res://scenes/worlds/levels/8_law_firm_world.tscn"
+const HEADQUARTERS := "res://scenes/worlds/levels/9_headquarters_world.tscn"
+const EXECUTIVE_TOWER := "res://scenes/worlds/levels/10_executive_tower_world.tscn"
+const BUILDING_PLOT := "res://scenes/worlds/levels/11_building_plot_world.tscn"
+const ROADWORKS := "res://scenes/worlds/levels/12_roadworks_world.tscn"
+const SCAFFOLD_YARD := "res://scenes/worlds/levels/13_scaffold_yard_world.tscn"
+const CRANE_YARD := "res://scenes/worlds/levels/14_crane_yard_world.tscn"
+const HIGH_RISE := "res://scenes/worlds/levels/15_high_rise_world.tscn"
 
 ## The order the win screen walks through the levels. The last one replays itself.
-const CHAIN := [DINER, TRUCK_STOP, NIGHT_SHIFT, BANQUET_HALL, GRAND_HOTEL]
+const CHAIN := [DINER, TRUCK_STOP, NIGHT_SHIFT, BANQUET_HALL, GRAND_HOTEL, STARTUP_OFFICE, CALL_CENTRE,
+	LAW_FIRM, HEADQUARTERS, EXECUTIVE_TOWER, BUILDING_PLOT, ROADWORKS, SCAFFOLD_YARD, CRANE_YARD, HIGH_RISE]
 
 ## Per level: the restroom's floor (x0, z0, x1, z1), the guards, each locked door with
 ## the key that opens it (paths from the level root), and a route on the ground (x, z)
 ## from the spawn point that picks up the keys, reaches the Goal and ends on Start.
+## A route goes straight over a pit from one bank to the other, as if on its platform. A
+## third number is a height: he takes the nearest lift between two heights.
+const DECK := 2.3
+
 const LEVELS := {
 	TRUCK_STOP: {
 		"restroom": [4, -10, 10, -17],
@@ -72,6 +87,142 @@ const LEVELS := {
 			[-11, -21], [-11, -19.3], [-11, -15.4], [-7, -15.4], [-7, -12], [11, -12], [11, -15],
 			[12, -23],  # the Goal
 			[11, -15], [11, -12], [0, -12], [0, -5.5], [0, 1],
+		],
+	},
+	STARTUP_OFFICE: {
+		"restroom": [2, -10, 8, -15],
+		"guards": ["Guard", "Boss"],
+		"locks": {"Environment/InnerWalls/RestroomDoor": "Environment/Meeting/RestroomKey"},
+		"route": [
+			[0, -4.5], [0.5, -4.8], [0.5, -8.5], [-3, -8.5], [-3, -11.2], [-7.4, -11.2], [-7.4, -12.6],  # the key
+			[-7.4, -11.2], [-3, -11.2], [-3, -8.5], [5, -8.5], [5, -13.2],  # the Goal
+			[5, -8.5], [0.5, -8.5], [0.5, -4.8], [0, -4.5], [0, 1],
+		],
+	},
+	CALL_CENTRE: {
+		"restroom": [4, -14, 12, -19],
+		"guards": ["WestGuard", "EastGuard", "Supervisor"],
+		"locks": {"Environment/InnerWalls/RestroomDoor": "Environment/Supervisor/RestroomKey"},
+		"route": [
+			[0, -12.7], [-5, -12.7], [-5, -15.4], [-7.4, -16.2],  # the key
+			[-5, -15.4], [-5, -12.7], [9, -12.7], [9, -17.2],  # the Goal
+			[9, -12.7], [0, -12.7], [0, 1],
+		],
+	},
+	LAW_FIRM: {
+		"restroom": [4, -14, 12, -21],
+		"guards": ["DeskGuard", "CorridorGuard", "Partner"],
+		"locks": {
+			"Environment/InnerWalls/ArchiveDoor": "Environment/Partner/ArchiveKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Archive/RestroomKey",
+		},
+		"route": [
+			[0, -4.5], [1.5, -4.5], [1.5, -12], [-7, -12], [-7, -15.4], [-6.8, -17.4],  # archive key
+			[-7, -15.4], [-7, -12], [1, -12], [1, -15.4], [-0.2, -15.4], [-0.2, -19.5], [-1.5, -19.5],  # restroom key
+			[-0.2, -19.5], [-0.2, -15.4], [1, -15.4], [1, -12], [7, -12], [7, -17], [8, -19.2],  # the Goal
+			[7, -17], [7, -12], [1.5, -12], [1.5, -4.5], [0, -4.5], [0, 1],
+		],
+	},
+	HEADQUARTERS: {
+		"restroom": [8, -16, 14, -23],
+		"guards": ["LobbyGuard", "FloorGuard", "CorridorGuard", "DeskGuard", "Director"],
+		"locks": {
+			"Environment/InnerWalls/ServerDoor": "Environment/Director/ServerKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/ServerRoom/RestroomKey",
+		},
+		"route": [
+			[0, -4.5], [2.6, -4.5], [2.6, -10.6], [0, -11], [0, -14], [-9, -14], [-9, -18], [-10.4, -18.6],  # server key
+			[-9, -18], [-9, -14], [5, -14], [5, -17.2], [3, -17.2], [3, -21.6],  # restroom key
+			[3, -17.2], [5, -17.2], [5, -14], [11, -14], [11, -21],  # the Goal
+			[11, -14], [0, -14], [0, -11], [2.6, -10.6], [2.6, -4.5], [0, -4.5], [0, 1],
+		],
+	},
+	EXECUTIVE_TOWER: {
+		"restroom": [4, -20, 14, -27],
+		"guards": ["WestGuard", "EastGuard", "HallGuard", "CorridorGuard", "DeskGuard", "ChiefExecutive"],
+		"locks": {
+			"Environment/InnerWalls/ServerDoor": "Environment/Archive/ServerKey",
+			"Environment/InnerWalls/SuiteDoor": "Environment/ServerRoom/SuiteKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Suite/RestroomKey",
+		},
+		"route": [
+			[0, -4.6], [-2.1, -4.9], [-2.1, -8.8], [-4, -8.8], [-4, -13], [-7.4, -13], [-7.4, -10.65],
+			[-12.2, -10.65], [-12.2, -14.2],  # server key
+			[-12.2, -10.65], [-7.4, -10.65], [-7.4, -13], [-4, -13], [-4, -18], [9, -18], [9, -14.8],
+			[12.2, -14.8], [12.2, -11.6],  # suite key
+			[12.2, -14.8], [9, -14.8], [9, -18], [-9, -18], [-9, -21.5], [-8.2, -23.5],  # restroom key
+			[-9, -21.5], [-9, -18], [9, -18], [9, -25],  # the Goal
+			[9, -18], [-4, -18], [-4, -8.8], [-2.1, -8.8], [-2.1, -4.9], [0, -4.6], [0, 1],
+		],
+	},
+	BUILDING_PLOT: {
+		"restroom": [4, -14, 10, -19],
+		"guards": ["Foreman", "Builder"],
+		"locks": {"Environment/InnerWalls/RestroomDoor": "Environment/Footings/RestroomKey"},
+		"route": [
+			[0, -4.5], [-6, -4.5], [-6, -14], [-7.6, -14.3], [-8.4, -15.7],  # over the cement to the key
+			[-7.6, -14.3], [2.6, -14.3], [2.6, -17], [7, -16.6],  # the Goal
+			[2.6, -17], [2.6, -13.5], [6, -13.45], [6, -4.5], [0, -4.5], [0, 1],
+		],
+	},
+	ROADWORKS: {
+		"restroom": [4, -18, 12, -23],
+		"guards": ["Foreman", "CausewayBuilder", "RoadBuilder", "Lad"],
+		"locks": {
+			"Environment/InnerWalls/StoreDoor": "Environment/Roads/StoreKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Store/RestroomKey",
+		},
+		"route": [
+			[0, -4.5], [0.4, -6.6], [-1.4, -11], [-10.8, -11], [-10.8, -12.1],  # store key
+			[-10.8, -11], [-1.4, -11], [0.4, -12], [0.4, -16.4], [-7, -16.4], [-7, -21.4],  # restroom key
+			[-7, -16.4], [7, -16.4], [7, -20.4],  # the Goal
+			[7, -16.4], [0.4, -16.4], [0.4, -6.6], [0, -4.5], [0, 1],
+		],
+	},
+	SCAFFOLD_YARD: {
+		"restroom": [4, -16, 12, -21],
+		"guards": ["Foreman", "Mate", "Builder", "Lad"],
+		"locks": {
+			"Environment/InnerWalls/CabinDoor": "Scaffolding/CabinKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Cabin/RestroomKey",
+		},
+		"route": [
+			[0, -4.5], [-7.5, -5], [-9, -6.5, DECK], [-9, -14.6, DECK],  # up the lift to the cabin key
+			[-9, -13, DECK], [-2.5, -13, DECK], [-1, -11.5], [-7, -11.3], [-7, -18], [-8.6, -19.5],  # restroom key
+			[-7, -18], [-7, -14.8], [7, -14.8], [7, -18.4],  # the Goal
+			[7, -14.8], [7, -12.4], [9, -12.4], [9, -8.4], [6.2, -8.4], [6.2, -3.5], [0, -3.5], [0, 1],
+		],
+	},
+	CRANE_YARD: {
+		"restroom": [4, -20, 14, -25],
+		"guards": ["Foreman", "Mate", "WestBuilder", "EastBuilder", "BackBuilder"],
+		"locks": {
+			"Environment/InnerWalls/StoreDoor": "Environment/Yard/StoreKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Store/RestroomKey",
+		},
+		"route": [
+			[0, -4.5], [-6, -4.6], [-8, -8], [-8, -13], [-1, -13],  # store key
+			[-8, -13], [-8, -18.4], [-9, -18.4], [-9, -23.4],  # restroom key
+			[-9, -18.4], [9, -18.4], [9, -22.6],  # the Goal
+			[9, -18.4], [8, -18.4], [8, -4.6], [0, -4.5], [0, 1],
+		],
+	},
+	HIGH_RISE: {
+		"restroom": [4, -20, 14, -29],
+		"guards": ["Foreman", "Mate", "CausewayBuilder", "LandingBuilder", "SiteManager", "Security"],
+		"locks": {
+			"Environment/InnerWalls/StoreDoor": "Environment/Shaft/StoreKey",
+			"Environment/InnerWalls/OfficeDoor": "Environment/Store/OfficeKey",
+			"Environment/InnerWalls/RestroomDoor": "Environment/Office/RestroomKey",
+		},
+		"route": [
+			[0, -4.5], [-2.2, -6], [-2.2, -16.4], [-7.4, -17.4], [-9, -19, DECK], [-9, -24.4, DECK],
+			[-9, -27.3], [-11.8, -27.6],  # store key
+			[-9, -27.3], [-9, -24.4, DECK], [-9, -19, DECK], [-7.4, -17.4], [2.8, -17.5], [5, -17.5],
+			[5, -13], [12.4, -13],  # office key
+			[5, -13], [5, -17.5], [1, -17.5], [1, -24.6], [0, -25.4],  # restroom key
+			[1, -24.6], [1, -18], [9, -18], [9, -26.2],  # the Goal
+			[9, -18], [-2.2, -18], [-2.2, -6], [0, -4.5], [0, 1],
 		],
 	},
 }
@@ -129,7 +280,7 @@ func _park_guards() -> void:
 
 ## Sweeps the player's capsule from a to b (on the ground) and returns how far it gets,
 ## from 0 to 1. Anything the player collides with stops it, apart from guards.
-func _sweep(a: Vector2, b: Vector2) -> float:
+func _sweep(a: Vector2, b: Vector2, height := 0.0) -> float:
 	var player: CharacterBody3D = level.get_node("Player")
 	var shape_node: CollisionShape3D = player.get_node("CollisionShape3D")
 	var params := PhysicsShapeQueryParameters3D.new()
@@ -138,11 +289,16 @@ func _sweep(a: Vector2, b: Vector2) -> float:
 	var capsule := (shape_node.shape as CapsuleShape3D).duplicate() as CapsuleShape3D
 	capsule.height -= 0.1
 	params.shape = capsule
-	params.transform = Transform3D(Basis(), Vector3(a.x, shape_node.position.y, a.y))
+	params.transform = Transform3D(Basis(), Vector3(a.x, shape_node.position.y + height, a.y))
 	params.motion = Vector3(b.x - a.x, 0, b.y - a.y)
 	params.collision_mask = player.collision_mask & ~(1 << 2)  # not the Enemy layer
 	params.exclude = [player.get_rid()]
 	return player.get_world_3d().direct_space_state.cast_motion(params)[0]
+
+
+func _is_by_a_lift(at: Vector2) -> bool:
+	return level.find_children("Lift*", "AnimatableBody3D", true, false).any(func(lift):
+		return Vector2(lift._start.origin.x, lift._start.origin.z).distance_to(at) < 1.7)
 
 
 func _doorway(door: Node3D) -> Array:
@@ -247,16 +403,24 @@ func test_level_can_be_completed(path = use_parameters(LEVELS.keys())) -> void:
 	await wait_physics_frames(2)
 	var player: CharacterBody3D = level.get_node("Player")
 	var at := _xz(player)
+	var height := 0.0
 	for point in LEVELS[path].route:
 		var to := Vector2(point[0], point[1])
-		var reach := _sweep(at, to)
+		var to_height: float = point[2] if point.size() > 2 else 0.0
+		var reach := 1.0
+		if to_height == height:
+			reach = _sweep(at, to, height)
+		else:
+			assert_true(_is_by_a_lift(at) and _is_by_a_lift(to), "%s: a lift joins %s to %s" % [path.get_file(), at, to])
+		height = to_height
 		assert_eq(reach, 1.0, "%s: the way from %s to %s is clear" % [path.get_file(), at, to])
 		if reach < 1.0:
 			return
-		player.global_position = Vector3(to.x, 0, to.y)
+		player.global_position = Vector3(to.x, height, to.y)
 		player.velocity = Vector3.ZERO
 		at = to
 		await wait_physics_frames(3)
+		assert_almost_eq(player.global_position.y, height, 0.1, "%s: there's something to stand on at %s" % [path.get_file(), to])
 	for door_path in LEVELS[path].locks:
 		assert_null(level.get_node_or_null(LEVELS[path].locks[door_path]), "picked up the key for %s" % door_path)
 	assert_true(level.has_reached_goal, "reached the Goal")

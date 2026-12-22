@@ -1,5 +1,5 @@
 extends GutTest
-## The windows the player can look through in levels 1 to 5: each shows the room behind it,
+## The windows the player can look through in levels 1 to 15: each shows the room behind it,
 ## he can get to it, and most of the others are covered.
 
 const LEVELS := [
@@ -8,12 +8,20 @@ const LEVELS := [
 	"3_night_shift_world",
 	"4_banquet_hall_world",
 	"5_grand_hotel_world",
+	"6_startup_office_world",
+	"7_call_centre_world",
+	"8_law_firm_world",
+	"9_headquarters_world",
+	"10_executive_tower_world",
+	"11_building_plot_world",
+	"12_roadworks_world",
+	"13_scaffold_yard_world",
+	"14_crane_yard_world",
+	"15_high_rise_world",
 ]
-const WALL_WINDOW := "res://scenes/structures/wall_window.tscn"
-const COVERED_WINDOWS := [
-	"res://scenes/structures/wall_window_curtains.tscn",
-	"res://scenes/structures/wall_window_blinds.tscn",
-]
+## By file name, since each set of levels has its own copies of the wall pieces.
+const WALL_WINDOW := "wall_window.tscn"
+const COVERED_WINDOWS := ["wall_window_curtains.tscn", "wall_window_blinds.tscn"]
 const STEP := 0.25
 
 var level: World
@@ -40,7 +48,7 @@ func _flat(at: Vector3) -> Vector2:
 func test_every_open_window_shows_its_room(level_name = use_parameters(LEVELS)) -> void:
 	_load(level_name)
 	var walls := level.get_node("Environment/OuterWalls").get_children().filter(func(n):
-		return n.scene_file_path == WALL_WINDOW)
+		return n.scene_file_path.get_file() == WALL_WINDOW)
 	assert_gt(walls.size(), 0)
 	assert_eq(windows.size(), walls.size(), "one each")
 	for wall: Node3D in walls:
@@ -57,7 +65,7 @@ func test_only_a_few_windows_are_open(level_name = use_parameters(LEVELS)) -> vo
 	_load(level_name)
 	assert_between(windows.size(), 2, 3, "%s's open windows" % level_name)
 	var covered := level.get_node("Environment/OuterWalls").get_children().filter(func(n):
-		return n.scene_file_path in COVERED_WINDOWS)
+		return n.scene_file_path.get_file() in COVERED_WINDOWS)
 	assert_gt(covered.size(), windows.size(), "most are covered")
 	for wall: Node3D in covered:
 		assert_false(windows.any(func(w): return w.global_position.distance_to(wall.global_position) < 0.1),

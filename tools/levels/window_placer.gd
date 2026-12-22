@@ -1,10 +1,10 @@
 extends RefCounted
 ## Makes a building's outside windows ones the player can look through, for the level build
-## scripts. Every "wall_window" piece in Environment/OuterWalls gets a PeekWindow that shows
-## the room behind it. They go in a "PeekWindows" group beside Environment, so they stay out
-## of the navmesh.
+## scripts. Every "wall_window" piece in Environment/OuterWalls, of whichever wall kit, gets a
+## PeekWindow that shows the room behind it. They go in a "PeekWindows" group beside
+## Environment, so they stay out of the navmesh.
 
-const WALL_WINDOW := "res://scenes/structures/wall_window.tscn"
+const WALL_WINDOW := "wall_window.tscn"
 const PEEK_WINDOW := "res://scenes/interactables/peek_window.tscn"
 
 
@@ -13,7 +13,7 @@ const PEEK_WINDOW := "res://scenes/interactables/peek_window.tscn"
 static func add_to(builder: Object, rooms: Array) -> void:
 	var group: Node3D = builder.group(builder.level, "PeekWindows")
 	for wall: Node3D in builder.level.get_node("Environment/OuterWalls").get_children():
-		if wall.scene_file_path != WALL_WINDOW:
+		if wall.scene_file_path.get_file() != WALL_WINDOW:
 			continue
 		var inside := wall.position - wall.basis.z
 		var room := Rect2()
