@@ -1,3 +1,4 @@
+@tool
 extends Node3D
 ## A swing door that the player and guards push through.
 ##
@@ -12,6 +13,12 @@ extends Node3D
 ## Characters don't collide with doors (their masks leave out the door layers), so the
 ## door never blocks anyone; but the panel is on the Door layer, which guards' line of
 ## sight checks, so a closed door hides the player.
+##
+## A locked door can carry a lock mark (mark_shape, mark_colour): its panel takes the
+## colour, its window becomes the shape, lit, and a glow of the colour spills round it
+## while it's locked. The key that opens it hangs the same mark (key_pickup.gd).
+##
+## A @tool script so the mark shows in the editor. Everything else only runs in game.
 
 
 ## Size and position (in the door's own space) of the invisible wall that fills the
@@ -38,14 +45,32 @@ const PUSH_MAX_SPEED := 720.0
 @export var see_through := false:
 	set(value):
 		see_through = value
-		if is_node_ready():
+		if is_node_ready() and not Engine.is_editor_hint():
 			_apply_see_through()
 ## A locked door stays shut until unlock() is called, for example by a KeyPickup.
 @export var locked := false:
 	set(value):
 		locked = value
 		if is_node_ready():
-			_apply_lock()
+			if not Engine.is_editor_hint():
+				_apply_lock()
+			_update_glow()
+
+@export_group("Lock mark")
+## The shape on this door and on the key that opens it. NONE for a plain door.
+@export var mark_shape := LockMark.Shape.NONE:
+	set(value):
+		mark_shape = value
+		if is_node_ready():
+			_apply_mark()
+## The colour of this door's panel and mark, and of its key's fob.
+@export var mark_colour := Color.WHITE:
+	set(value):
+		mark_colour = value
+		if is_node_ready():
+			_apply_mark()
+## The panel's glass window, which the mark replaces. Its centre is where the mark goes.
+@export var window: MeshInstance3D
 
 @export_group("Swing")
 ## Distance from the hinge to the far edge of the panel, in metres.
@@ -77,15 +102,23 @@ var _target := 0.0
 ## body on the +Z side), -1 the other way.
 var _side := 1.0
 var _clear_time := 0.0
+## Nodes _apply_mark() added, so it can take them away again. Never saved.
+var _mark_nodes: Array[Node] = []
+var _glow: OmniLight3D
 
 
 func _ready() -> void:
+	_apply_mark()
+	if Engine.is_editor_hint():
+		return
 	_apply_see_through()
 	_apply_lock()
 	_apply_angle()
 
 
 func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	if locked:
 		_open = 0.0
 		_target = 0.0
@@ -203,3 +236,91 @@ func _apply_lock() -> void:
 	elif not locked and _lock_blocker != null:
 		_lock_blocker.queue_free()
 		_lock_blocker = null
+
+
+## Colours the panel, swaps the window for the mark and adds the glow, or undoes all
+## that for a plain door.
+func _apply_mark() -> void:
+	for node in _mark_nodes:
+		node.free()
+	_mark_nodes.clear()
+	_glow = null
+	var marked := mark_shape != LockMark.Shape.NONE
+	if window:
+		window.visible = not marked
+	var panel_material: Material = null
+	for mesh in _panel_meshes():
+		if marked:
+			panel_material = _tinted(mesh)
+		mesh.material_override = panel_material
+	if not marked:
+		return
+
+	# Where the window sits on the panel, worked out from the transforms so it also
+	# works before the door is in the tree.
+	var at := Transform3D(Basis(), Vector3(0.5, 1.37, 0))
+	if window:
+		at = Transform3D()
+		var node: Node = window
+		while node != physics_door and node is Node3D:
+			at = node.transform * at
+			node = node.get_parent()
+		# Fill the window's hole in the panel, so only the shape shows.
+		var cover := MeshInstance3D.new()
+		cover.name = "WindowCover"
+		var box := BoxMesh.new()
+		box.size = window.get_aabb().size + Vector3(0.02, 0.02, 0.02)
+		cover.mesh = box
+		cover.material_override = panel_material
+		cover.transform = at
+		_add_mark_node(physics_door, cover)
+
+	var mark := LockMark.new()
+	mark.name = "Mark"
+	mark.shape = mark_shape
+	mark.colour = mark_colour
+	mark.size = 0.46
+	# Deeper than the panel, so the shape shows on both faces.
+	mark.thickness = 0.16
+	mark.position = at.origin
+	_add_mark_node(physics_door, mark)
+
+	# A glow of the colour while locked, so the door reads from above even edge on.
+	_glow = OmniLight3D.new()
+	_glow.name = "LockGlow"
+	_glow.light_color = LockMark.light_colour(mark_colour)
+	_glow.light_energy = 1.2
+	_glow.omni_range = 1.8
+	_glow.position = physics_door.position + at.origin
+	_add_mark_node(self, _glow)
+	_update_glow()
+
+
+func _update_glow() -> void:
+	if _glow:
+		_glow.visible = locked
+
+
+func _add_mark_node(parent: Node, node: Node) -> void:
+	parent.add_child(node, false, Node.INTERNAL_MODE_BACK)
+	_mark_nodes.append(node)
+
+
+## The panel's own meshes: the MeshInstance3D children of PhysicsDoor.
+func _panel_meshes() -> Array[MeshInstance3D]:
+	var meshes: Array[MeshInstance3D] = []
+	if physics_door == null:
+		return meshes
+	for child in physics_door.get_children():
+		if child is MeshInstance3D and not _mark_nodes.has(child):
+			meshes.append(child)
+	return meshes
+
+
+## The mesh's own material, painted in the mark's colour (a little darker, so the
+## mark's rim stands out against it).
+func _tinted(mesh: MeshInstance3D) -> Material:
+	var source: Material = mesh.mesh.surface_get_material(0) if mesh.mesh else null
+	var material: StandardMaterial3D = source.duplicate() if source is StandardMaterial3D else StandardMaterial3D.new()
+	material.albedo_color = mark_colour.darkened(0.3)
+	return material

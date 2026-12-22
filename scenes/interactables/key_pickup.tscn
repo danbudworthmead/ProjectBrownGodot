@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/interactables/key_pickup.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://scenes/props/diner/restroom_key.tscn" id="2_model"]
+[ext_resource type="PackedScene" path="res://scenes/props/diner/key_blank.tscn" id="2_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_trigger"]
 size = Vector3(2.0, 1.6, 2.0)

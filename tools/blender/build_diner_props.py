@@ -759,6 +759,29 @@ def restroom_key():
     for x0, z0, x1, z1 in letters:
         stroke(-x0, z0, -x1, z1, t / 2 + 0.003, "white")
         stroke(x0, z0, x1, z1, -t / 2 - 0.003, "white")
+    _gold_key(p, h)
+    return p
+
+
+def key_blank():
+    """The restroom key's gold key and chain without the paddle, ~0.5 tall.
+
+    KeyPickup hangs a fob on it in the shape and colour of the door it opens (LockMark).
+    The eyelet sits where the paddle's top was, 0.3 up, so the fob hangs below it."""
+    p = Prop("key_blank")
+    h = 0.26
+    p.cylinder((0, -0.02, h + 0.04), 0.018, 0.04, "chrome_light", segments=8, rot=(90, 0, 0))
+    _gold_key(p, h)
+    return p
+
+
+def _gold_key(p, h):
+    """The key above a fob whose top is at height h: chain link, bow ring, shaft, teeth."""
+
+    def stroke(x0, z0, x1, z1, y, col, th=0.016):
+        length = math.hypot(x1 - x0, z1 - z0) + th
+        angle = math.degrees(math.atan2(-(z1 - z0), x1 - x0))
+        p.box((length, 0.006, th), ((x0 + x1) / 2, y, (z0 + z1) / 2), col, rot=(0, angle, 0))
 
     # The key, glowing gold so it stands out: bow ring, shaft and teeth.
     gold = glow("mustard")
@@ -772,7 +795,6 @@ def restroom_key():
         p.box((length, 0.02, 0.018), (length / 2, 0, ring_z + ring_r + dz), gold)
     # Short chain link between the eyelet and the bow.
     p.box((0.012, 0.012, 0.05), (0, 0, h + 0.07), "chrome")
-    return p
 
 
 PROPS = {f.__name__: f for f in (
@@ -780,7 +802,7 @@ PROPS = {f.__name__: f for f in (
     cash_register, pie_stand, milkshake_mixer, coffee_machine, plate_stack,
     coat_stand, potted_plant, trash_can, wet_floor_sign,
     neon_open_sign, menu_board,
-    toilet, restroom_sink, restroom_key,
+    toilet, restroom_sink, restroom_key, key_blank,
 )}
 
 

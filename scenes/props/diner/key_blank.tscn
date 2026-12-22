@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/diner/key_blank.glb" id="1_model"]
+
+[node name="KeyBlank" instance=ExtResource("1_model")]

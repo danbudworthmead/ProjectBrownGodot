@@ -47,7 +47,8 @@ shadow_mesh = SubResource("ArrayMesh_5rot1")
 [sub_resource type="BoxMesh" id="BoxMesh_qtn5m"]
 size = Vector3(0.76, 0.355, 0.05)
 
-[node name="Door" instance=ExtResource("1_x7bp1")]
+[node name="Door" node_paths=PackedStringArray("window") instance=ExtResource("1_x7bp1")]
+window = NodePath("PhysicsDoor/Door_01/MeshInstance3D")
 
 [node name="Door_01" type="MeshInstance3D" parent="PhysicsDoor" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)

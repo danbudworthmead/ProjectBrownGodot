@@ -130,6 +130,7 @@ size = Vector3(0.12, 0.02, 3)
 size = Vector3(0.12, 0.02, 3)
 
 [node name="DinerWorld" unique_id=1929138350 instance=ExtResource("1_base")]
+next_level = "res://scenes/worlds/levels/2_truck_stop_world.tscn"
 
 [node name="Environment" parent="." index="4"]
 navigation_mesh = SubResource("NavigationMesh_s4jgb")
@@ -302,6 +303,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -10)
 [node name="RestroomDoor" parent="Environment/InnerWalls" index="12" unique_id=778224846 instance=ExtResource("12_7e5mb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -10)
 locked = true
+mark_shape = 1
+mark_colour = Color(0.9098039, 0.23137255, 0.23137255, 1)
 
 [node name="KitchenDoorLink" type="NavigationLink3D" parent="Environment/InnerWalls" index="13" unique_id=1939164257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -10)

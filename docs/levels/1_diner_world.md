@@ -7,7 +7,7 @@
 Get in, use the restroom, get out. But the restroom is locked, and the key is in the kitchen.
 
 1. Sneak in from the sidewalk and get behind the counter.
-2. Slip through the kitchen door and take the **restroom key**: a red "WC" paddle with a glowing gold key, on the prep island.
+2. Slip through the kitchen door and take the **restroom key** (a glowing gold key on a red circle fob) from the prep island. The restroom door is painted red with a circle window to match.
 3. Get back out to the restroom (the **Goal**), past the waiter.
 4. Walk back out to **Start** on the sidewalk to win.
 
@@ -42,10 +42,11 @@ Safe zones teach themselves. The sidewalk and doorway are safe, the restroom is 
 
 - **The door:** `door.gd` has a `locked` export and an `unlock()` method. A locked door keeps its panel shut and fills the doorway with an invisible box on the Environment layer.
 - **Why the box is needed:** the player's mask doesn't include the door layers. Doors only swing out of the way of characters and never block them, so a shut panel alone wouldn't stop anyone.
-- **The key:** `scenes/interactables/key_pickup.tscn` (`KeyPickup`) is an Area3D on the Interactable layer that watches the Player layer. It unlocks its `door` when the player walks into it, emits `picked_up`, and frees itself. The model spins, bobs and has a small warm light so it reads from the game camera.
+- **The key:** `scenes/interactables/key_pickup.tscn` (`KeyPickup`) is an Area3D on the Interactable layer that watches the Player layer. It unlocks its `door` when the player walks into it, emits `picked_up`, and frees itself. The model spins and bobs, and its fob and light take the colour and shape of its door's lock mark (the red circle here), so it reads from the game camera and shows which door it opens.
 
 ## Things to know
 
+- **What comes next:** winning moves on to level 2, the truck stop (`docs/levels/2_truck_stop_world.md`). Levels 2 to 5 get harder in turn.
 - **Being caught ends the game.** A guard who spots the player chases him, and catching him opens the game over screen. The tuning above assumes being seen should mean failing.
 - **Navigation links:** the kitchen door has a `NavigationLink3D`, because the closed door cuts the navmesh. The restroom door has no link on purpose: guards never need to go in.
 - **Doors hide you:** a shut door blocks guards' line of sight, so the kitchen and restroom doors hide whoever is behind them. The front door is glass and doesn't.
