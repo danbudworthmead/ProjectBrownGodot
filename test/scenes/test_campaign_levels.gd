@@ -107,15 +107,15 @@ func _rect(r: Array) -> Rect2:
 func _wait_for_navmesh() -> RID:
 	var region: NavigationRegion3D = level.get_node("Environment")
 	var map: RID = region.get_world_3d().navigation_map
-	# Every level shares the root viewport's map. Wait until the last test's level has
-	# left it and this one has joined, and the map has synced since.
+	# Every level shares the root viewport's map. Wait until its polygons come from this
+	# level: a region joins a sync or two before its polygons do, and the last test's level
+	# may still be there. The map can't be queried before its first sync.
 	for i in 120:
-		if NavigationServer3D.map_get_regions(map) == [region.get_rid()]:
-			break
+		if NavigationServer3D.map_get_iteration_id(map) > 0 \
+				and NavigationServer3D.map_get_closest_point_owner(map, Vector3.ZERO) == region.get_rid():
+			return map
 		await wait_physics_frames(1)
-	var synced := NavigationServer3D.map_get_iteration_id(map)
-	while NavigationServer3D.map_get_iteration_id(map) == synced:
-		await wait_physics_frames(1)
+	fail_test("the navmesh of %s never reached the navigation map" % level.scene_file_path)
 	return map
 
 
