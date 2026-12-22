@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ToolTag" load_steps=5 format=3 uid="uid://b1a71dvqwi4h1"]
+[gd_resource type="Resource" script_class="ToolTag" format=3 uid="uid://b1a71dvqwi4h1"]
 
 [ext_resource type="Texture2D" uid="uid://be3f2j6mnl1yb" path="res://addons/cyclops_level_builder/art/icons/vertex_color_brush.svg" id="1_e5tvl"]
 [ext_resource type="Script" uid="uid://dert7xjit2o07" path="res://addons/cyclops_level_builder/resources/tool_tag.gd" id="2_pcbhj"]
@@ -14,7 +14,6 @@ script = ExtResource("2_pcbhj")
 id = "vertex_color_brush"
 name = "Vertex Color Brush"
 input_events = Array[InputEvent]([SubResource("InputEventKey_v56kt")])
-input_events_override = false
 tooltip = "Vertex Color Brush
 
 Click and drag on surfaces to adjust the vertex color.

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ToolTag" load_steps=5 format=3 uid="uid://buod6sdg7c12l"]
+[gd_resource type="Resource" script_class="ToolTag" format=3 uid="uid://buod6sdg7c12l"]
 
 [ext_resource type="Texture2D" uid="uid://bos2j51dp4j1s" path="res://addons/cyclops_level_builder/art/icons/edit_clip.svg" id="1_oaury"]
 [ext_resource type="Script" uid="uid://dert7xjit2o07" path="res://addons/cyclops_level_builder/resources/tool_tag.gd" id="2_4grct"]
@@ -15,7 +15,6 @@ script = ExtResource("2_4grct")
 id = "clip"
 name = "Clip"
 input_events = Array[InputEvent]([SubResource("InputEventKey_hd0cm")])
-input_events_override = false
 tooltip = "Clip
 
 Click on surface of block to place first cutting point.

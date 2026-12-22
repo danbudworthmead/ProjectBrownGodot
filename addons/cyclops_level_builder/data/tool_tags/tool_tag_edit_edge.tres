@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ToolTag" load_steps=5 format=3 uid="uid://dub6oyal5fxly"]
+[gd_resource type="Resource" script_class="ToolTag" format=3 uid="uid://dub6oyal5fxly"]
 
 [ext_resource type="Texture2D" uid="uid://d2da2j8ve48rt" path="res://addons/cyclops_level_builder/art/icons/select_edge.svg" id="1_6o0d8"]
 [ext_resource type="Script" uid="uid://dert7xjit2o07" path="res://addons/cyclops_level_builder/resources/tool_tag.gd" id="1_w2hsk"]
@@ -15,7 +15,6 @@ script = ExtResource("1_w2hsk")
 id = "edit_edge"
 name = "Edge"
 input_events = Array[InputEvent]([SubResource("InputEventKey_k6fuk")])
-input_events_override = false
 tooltip = "Edge
 
 Click on an edge to select it.  Shift Click to toggle selecton, Ctrl Click to add to selection, Shift-Ctrl click to subtract from selection.

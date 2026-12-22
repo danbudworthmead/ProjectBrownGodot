@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ToolTag" load_steps=6 format=3 uid="uid://cmdgd8wmfdo4a"]
+[gd_resource type="Resource" script_class="ToolTag" format=3 uid="uid://cmdgd8wmfdo4a"]
 
 [ext_resource type="Texture2D" uid="uid://bi27fw31w4ssi" path="res://addons/cyclops_level_builder/art/icons/select_face.svg" id="1_s64xo"]
 [ext_resource type="Script" uid="uid://dert7xjit2o07" path="res://addons/cyclops_level_builder/resources/tool_tag.gd" id="2_qfyqw"]
@@ -19,7 +19,6 @@ script = ExtResource("2_qfyqw")
 id = "edit_face"
 name = "Face"
 input_events = Array[InputEvent]([SubResource("InputEventKey_xxi5p"), SubResource("InputEventKey_1smmt")])
-input_events_override = false
 tooltip = "Face
 
 Click on a face to select it.  Shift Click to toggle selecton, Ctrl Click to add to selection, Shift-Ctrl click to subtract from selection.

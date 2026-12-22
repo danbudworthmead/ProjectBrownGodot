@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ToolTag" load_steps=5 format=3 uid="uid://bjmuechy70058"]
+[gd_resource type="Resource" script_class="ToolTag" format=3 uid="uid://bjmuechy70058"]
 
 [ext_resource type="Texture2D" uid="uid://dw8s7hrmnu34j" path="res://addons/cyclops_level_builder/art/icons/material_brush.svg" id="1_hjh4j"]
 [ext_resource type="Script" uid="uid://dert7xjit2o07" path="res://addons/cyclops_level_builder/resources/tool_tag.gd" id="2_ooato"]
@@ -14,7 +14,6 @@ script = ExtResource("2_ooato")
 id = "material_brush"
 name = "Material Brush"
 input_events = Array[InputEvent]([SubResource("InputEventKey_enkb2")])
-input_events_override = false
 tooltip = "Material Brush
 
 Click and drag on surfaces to apply the currently selected material.
