@@ -63,6 +63,8 @@ static func total() -> int:
 
 ## How many more stars open the level, or 0 if it's open.
 static func missing(i: int) -> int:
+	if Cheats.is_on(Cheats.ALL_LEVELS):
+		return 0
 	return maxi(MainMenu.LEVELS[i].needs - total(), 0)
 
 

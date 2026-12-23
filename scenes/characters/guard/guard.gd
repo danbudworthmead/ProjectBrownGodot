@@ -131,7 +131,7 @@ func investigate(place: Vector3, seconds: float) -> void:
 
 
 func update_can_see_player() -> void:
-	if player_in_area == false:
+	if player_in_area == false or Cheats.is_on(Cheats.UNSEEN):
 		can_see_player = false
 		is_fooled = false
 		return
@@ -184,7 +184,7 @@ func get_alertness() -> GuardModel.State:
 # A player the guard can't see (behind a wall or inside a safe zone) can't be caught,
 # however close they are.
 func check_caught_player() -> void:
-	if has_caught_player or not can_see_player:
+	if has_caught_player or not can_see_player or Cheats.is_on(Cheats.UNCATCHABLE):
 		return
 	var offset := player.global_position - global_position
 	offset.y = 0

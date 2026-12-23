@@ -115,7 +115,9 @@ func step(delta: float) -> void:
 
 ## Whether a player there is in the beam with nothing tall in the way.
 func can_see(player: Node3D) -> bool:
-	if state == State.OFF or player == null or LightSwitch.is_dark_at(self, player.global_position):
+	if state == State.OFF or player == null or Cheats.is_on(Cheats.UNSEEN):
+		return false
+	if LightSwitch.is_dark_at(self, player.global_position):
 		return false
 	var to := player.global_position - global_position
 	# Standing up on a scaffold, he's over its head.

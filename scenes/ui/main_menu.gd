@@ -104,6 +104,7 @@ func _ready() -> void:
 			button.custom_minimum_size = Town.BAY * PIXELS_PER_METRE
 	level_select.chosen.connect(play_level)
 	level_select.closed.connect(show_main.bind(1))
+	$CheatMenu.locks_changed.connect(town.update_locks)
 	sound_list.closed.connect(show_main.bind(2))
 	show_main()
 	_follow_town()

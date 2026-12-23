@@ -23,6 +23,8 @@ var has_won := false
 var is_game_over := false
 ## Seconds since the player first moved.
 var time := 0.0
+## Whether he's had any help from the cheat menu in this run, in which case it doesn't count.
+var cheated := false
 ## The level's place in the campaign, or -1 for the test levels.
 var level := -1
 
@@ -47,6 +49,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if has_won or is_game_over or player == null:
 		return
+	cheated = cheated or Cheats.is_helping()
 	if time > 0.0 or Vector2(player.velocity.x, player.velocity.z).length() > 0.1:
 		time += delta
 
@@ -66,7 +69,7 @@ func _on_start_body_entered(_body: Node3D) -> void:
 	print("Game won!")
 	has_won = true
 	won.emit()
-	if level >= 0:
+	if level >= 0 and not cheated:
 		Progress.finished(level, time)
 	if win_screen:
 		var next := Progress.find(next_level)

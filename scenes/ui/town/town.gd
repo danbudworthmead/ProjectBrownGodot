@@ -58,6 +58,7 @@ var _speed := 0.0
 var _look := TITLE_CENTRE
 var _view := TITLE_VIEW
 var _names: Array[MeshInstance3D] = []
+var _pictures: Array[MeshInstance3D] = []
 ## The stars after each level's name, or the count it's waiting for.
 var _counts: Array[Node3D] = []
 var _bays := Node3D.new()
@@ -289,14 +290,31 @@ func _plot(i: int) -> void:
 	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	look.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	if not Progress.is_open(i):
-		look.albedo_color = LIGHTS_OUT
 	look.albedo_texture = load(PlotPicture.PICTURES % PlotPicture.name_of(level))
 	picture.material_override = look
 	picture.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	picture.position = plot_at(i) + Vector3(0, 0.03, 0)
 	add_child(picture)
+	_pictures.append(picture)
+	_light_plot(i)
 	_paint_name(i)
+
+
+## A locked level has its lights out.
+func _light_plot(i: int) -> void:
+	var look: StandardMaterial3D = _pictures[i].material_override
+	look.albedo_color = Color.WHITE if Progress.is_open(i) else LIGHTS_OUT
+
+
+## Does the lights and the names again, for when the locks have changed.
+func update_locks() -> void:
+	for paint: Node3D in _names + _counts:
+		paint.free()
+	_names.clear()
+	_counts.clear()
+	for i in MainMenu.LEVELS.size():
+		_light_plot(i)
+		_paint_name(i)
 
 
 ## A level's name, and after it his stars there, or how many of the stars it needs he has.

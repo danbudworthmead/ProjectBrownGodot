@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1_script"]
 [ext_resource type="Script" path="res://scenes/ui/menu_list.gd" id="2_list"]
 [ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="3_theme"]
 [ext_resource type="Script" path="res://scenes/ui/sound_menu.gd" id="4_sound"]
 [ext_resource type="Script" path="res://scenes/ui/level_select.gd" id="5_levels"]
+[ext_resource type="PackedScene" path="res://scenes/debug/cheat_menu.tscn" id="6_cheats"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
 content_margin_left = 24.0
@@ -74,3 +75,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.192, 0.212, 0.22, 1)
+
+[node name="CheatMenu" parent="." instance=ExtResource("6_cheats")]

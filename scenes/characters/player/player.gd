@@ -27,6 +27,9 @@ var _sinking := 0.0
 ## The uniform he's in: a Disguise.Kind. It fools the staff who wear the same.
 var disguise := Disguise.Kind.NONE
 
+## Walking through walls (Cheats.GHOST).
+var _is_ghost := false
+
 
 func _ready() -> void:
 	_safe_spot = global_position
@@ -36,6 +39,12 @@ func _physics_process(delta):
 	if _sinking > 0.0:
 		_sink(delta)
 		return
+	if _is_ghost != Cheats.is_on(Cheats.GHOST):
+		_is_ghost = not _is_ghost
+		if not _is_ghost and not _is_solid_ground():
+			# Over a pit or off the edge of the level.
+			global_position = _safe_spot
+			reset_physics_interpolation()
 
 	# Add the gravity.
 	if not is_on_floor():
@@ -45,12 +54,18 @@ func _physics_process(delta):
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir = Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
 	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var speed := SPEED * (Cheats.SPEED_UP if Cheats.is_on(Cheats.FAST) else 1.0)
 	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity.x = direction.x * speed
+		velocity.z = direction.z * speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
+
+	if _is_ghost:
+		velocity.y = 0.0
+		global_position += velocity * delta
+		return
 
 	move_and_slide()
 	
@@ -66,7 +81,7 @@ func _physics_process(delta):
 
 ## He's fallen in a pit. He sinks for a moment, then he's back on the ground he fell from.
 func fall_in() -> void:
-	if _sinking > 0.0:
+	if _sinking > 0.0 or _is_ghost:
 		return
 	_sinking = FALL_TIME
 	Sounds.play_at(&"splash", self, 0.5)

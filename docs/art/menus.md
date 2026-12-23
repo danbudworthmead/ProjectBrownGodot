@@ -5,6 +5,7 @@ There's no menu screen. The menus happen in the town the game is set in.
 - **The title** is painted on a car park, with Play, Levels, Sound and Quit in its bays. The commuter runs to the bay that's picked.
 - **The levels** stand along five streets, one for each set. He runs along the road to the one that's picked, with its name painted in front. Left and right go along the street and on to the next one, and up and down go to the same place on the next street. Enter sends him in through the front door. Left from the first level is the car park, so it goes back to the title.
 - **The pause and end screens** use the same lettering and colours over a dimmed level.
+- **The cheat menu** (F1) looks like the pause menu. It's for trying things out, so release builds don't have it.
 
 ## Stars and locks
 
