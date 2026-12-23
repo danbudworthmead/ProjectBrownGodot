@@ -110,7 +110,7 @@ func build_office() -> void:
 	# The manager's desk, long side north-south. The narrow gap east of it, along the
 	# filing cabinets, is the player's way to the key.
 	dining_table(office, Vector3(1.5, 0, -13.2), 0, 0)
-	place(FURN % "chair_01", office, Vector3(0.65, 0, -13.2), -90)
+	place(FURN % "chair_01", office, Vector3(0.65, 0, -13.2))  # its front is +X
 	unit_row(office, Vector3(3.73, 0, -12.5), Vector3(0, 0, -1), 0,
 			["counter_top_01", "counter_top_01", "counter_top_01", "counter_top_01"])
 	key(office, "RestroomKey", Vector3(3.7, 0.73, -15.5), restroom_door)

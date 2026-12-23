@@ -462,8 +462,8 @@ func dining_table(parent: Node, center: Vector3, rot_y := 0.0, chairs := 2) -> v
 	var basis := Basis.from_euler(Vector3(0, deg_to_rad(rot_y), 0))
 	for i in chairs:
 		var along := -0.9 + 1.8 * i / maxf(chairs - 1, 1) if chairs > 1 else 0.0
-		place(FURN % "chair_01", parent, center + basis * Vector3(0.85, 0, along), rot_y + 90)
-		place(FURN % "chair_01", parent, center + basis * Vector3(-0.85, 0, along), rot_y - 90)
+		place(FURN % "chair_01", parent, center + basis * Vector3(0.85, 0, along), rot_y + 180)
+		place(FURN % "chair_01", parent, center + basis * Vector3(-0.85, 0, along), rot_y)
 
 
 ## A run of diner counter modules along X with stools on the south side.
