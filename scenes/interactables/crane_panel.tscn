@@ -7,11 +7,12 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
 size = Vector3(4, 1.8, 0.2)
 
-[node name="CranePanel" type="AnimatableBody3D"]
-collision_layer = 64
+[node name="CranePanel" type="AnimatableBody3D" groups=["moving_walls"]]
+collision_layer = 336
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("1_script")
+stops_for_people = true
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
 

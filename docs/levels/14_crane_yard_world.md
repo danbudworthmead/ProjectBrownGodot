@@ -4,7 +4,7 @@
 
 ## What's new
 
-- **Moving cover.** A panel is 4 m long and hides you from whoever is on its other side. Nobody bumps into one.
+- **Moving cover.** A panel is 4 m long and hides you from whoever is on its other side. Nobody can walk through one, and it stops if you're in its way.
 - **An island** in the middle of the cement, with the first key on it.
 
 ## The objective

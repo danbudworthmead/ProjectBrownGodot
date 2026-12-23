@@ -462,7 +462,9 @@ func _sweep(a: Vector2, b: Vector2, height := 0.0) -> float:
 	params.transform = Transform3D(Basis(), Vector3(a.x, shape_node.position.y + height, a.y))
 	params.motion = Vector3(b.x - a.x, 0, b.y - a.y)
 	params.collision_mask = player.collision_mask & ~(1 << 2)  # not the Enemy layer
-	params.exclude = [player.get_rid()]
+	# A wall that moves isn't in the way for long, and he can walk round it.
+	params.exclude = [player.get_rid()] + get_tree().get_nodes_in_group(MovingPlatform.WALLS).map(
+			func(wall): return wall.get_rid())
 	return player.get_world_3d().direct_space_state.cast_motion(params)[0]
 
 

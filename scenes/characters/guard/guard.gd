@@ -77,7 +77,7 @@ func update_velocity(delta: float) -> void:
 	var dist = agent.distance_to_target()
 	if dist > 0.1:
 		var current_location = global_position
-		var next_location = agent.get_next_path_position()
+		var next_location = MovingPlatform.way_round(self, agent.get_next_path_position())
 		next_location.y = global_position.y
 		var new_velocity = (next_location - current_location).normalized() * speed
 		velocity = velocity.move_toward(new_velocity, delta * turn_speed)

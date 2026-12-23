@@ -82,7 +82,8 @@ func platform(name: String, at: Vector2, stops: Array, speed := 1.7, wait := 1.8
 
 
 ## A concrete wall panel, 4 m long along X (or Z with rot_y 90), swinging between stops. It
-## hides whoever is behind it and nobody bumps into it.
+## hides whoever is behind it, and nobody can walk through it. Give it a route along its own
+## length, so that it never sweeps anyone aside.
 func panel(name: String, at: Vector2, stops: Array, rot_y := 0.0, speed := 1.4, wait := 1.5, head_start := 0.0) -> Node3D:
 	var node := place(PANEL, apart("Platforms"), Vector3(at.x, 0, at.y), rot_y, name)
 	_set_route(node, at, stops, speed, wait, head_start, false)

@@ -128,8 +128,15 @@ func test_guards_stay_out_of_pits_but_see_over_them() -> void:
 	assert_false(ray.is_colliding(), "and can see right across")
 
 
-func test_a_crane_load_hides_the_player_and_lets_him_by() -> void:
-	_add(PanelScene.instantiate(), Vector3(0, 0, 6))
+func _panel(stops := PackedVector3Array([Vector3.ZERO])) -> MovingPlatform:
+	var panel: MovingPlatform = PanelScene.instantiate()
+	panel.stops = stops
+	panel.wait_time = 0.2
+	return _add(panel, Vector3(0, 0, 6))
+
+
+func test_a_crane_load_hides_the_player_and_stops_him() -> void:
+	_panel()
 	_player(Vector3(0, 0.05, 8))
 	await wait_physics_frames(3)
 	var space := player.get_world_3d().direct_space_state
@@ -137,4 +144,49 @@ func test_a_crane_load_hides_the_player_and_lets_him_by() -> void:
 	assert_false(space.intersect_ray(sight).is_empty(), "it hides him")
 	Input.action_press("walk_up")
 	await wait_physics_frames(60)
-	assert_lt(player.position.z, 5.0, "he walks straight through under it")
+	assert_gt(player.position.z, 6.3, "he can't walk through it")
+
+
+func test_a_crane_load_waits_for_someone_in_its_way() -> void:
+	var panel := _panel(PackedVector3Array([Vector3.ZERO, Vector3(5, 0, 0)]))
+	_player(Vector3(4, 0.05, 6))
+	await wait_physics_frames(240)
+	assert_almost_eq(player.position.x, 4.0, 0.02, "it doesn't push him")
+	assert_between(panel.position.x, 1.4, 1.75, "it stops just short of him")
+	player.position.z = 8.0
+	await wait_physics_frames(180)
+	assert_gt(panel.position.x, 2.5, "and carries on once he's gone")
+
+
+func test_leaning_on_a_crane_load_doesnt_stop_it() -> void:
+	var panel := _panel(PackedVector3Array([Vector3.ZERO, Vector3(5, 0, 0)]))
+	_player(Vector3(1.5, 0.05, 6.8))
+	Input.action_press("walk_up")
+	await wait_physics_frames(75)
+	assert_gt(panel.position.x, 0.5)
+	assert_gt(player.position.z, 6.3)
+
+
+## Where from, and where to. The last three meet the end of it head on.
+func test_a_guard_walks_round_a_crane_load(way = use_parameters([
+	[Vector3(0.3, 0.05, 8), Vector3(0, 0, 4)],
+	[Vector3(3.5, 0.05, 6), Vector3(-3.5, 0, 6)],
+	[Vector3(3.5, 0.05, 6.03), Vector3(-3.5, 0, 5)],
+	[Vector3(-3.5, 0.05, 5.9), Vector3(3.5, 0, 7)],
+])) -> void:
+	_panel()
+	var guard: CharacterBody3D = GuardScene.instantiate()
+	guard.get_node("BeehaveTree").free()
+	guard.set_physics_process(false)
+	_add(guard, way[0])
+	await wait_physics_frames(3)
+	var to: Vector3 = way[1]
+	var gap := INF
+	for i in 270:
+		guard.velocity = guard.global_position.direction_to(MovingPlatform.way_round(guard, to)) * 2.5
+		guard.velocity.y = 0
+		guard.move_and_slide()
+		gap = Vector2(guard.position.x - to.x, guard.position.z - to.z).length()
+		if gap < 0.2:
+			break
+	assert_lt(gap, 0.2, "he gets to the other side")
