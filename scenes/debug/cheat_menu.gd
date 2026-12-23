@@ -32,6 +32,7 @@ func _ready() -> void:
 	_add_switch("Walk through walls", Cheats.GHOST)
 	_add_switch("Run fast", Cheats.FAST)
 	_add_switch("All levels open", Cheats.ALL_LEVELS)
+	_add_switch("Autopilot", Cheats.AUTOPILOT)
 	if world:
 		list.add_button("Open every lock", open_locks)
 		list.add_button("Win the level", win)

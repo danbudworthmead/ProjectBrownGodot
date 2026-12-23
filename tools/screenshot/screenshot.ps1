@@ -13,6 +13,7 @@ show the window instead.
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/levels/1_diner_world.tscn -Hold walk_up=1.5,walk_right=0.5 -Shots 3 -Interval 0.5
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/levels/1_diner_world.tscn -PlayerAt "6,0,-9" -Name restroom   # start the player somewhere else
 ./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/gardens/garden_player_concepts.tscn -Camera CloseUpCamera   # shoot through another camera
+./tools/screenshot/screenshot.ps1 -Scene res://scenes/worlds/levels/1_diner_world.tscn -Cheat AUTOPILOT -Shots 6 -Interval 2   # watch the autopilot play
 #>
 param(
 	[string]$Scene = "",
@@ -22,6 +23,8 @@ param(
 	[string[]]$Hold = @(),
 	[string]$PlayerAt = "",
 	[string]$Camera = "",
+	# Cheats to switch on, by their names in Cheats, such as AUTOPILOT.
+	[string[]]$Cheat = @(),
 	[string]$Size = "1280x720",
 	[string]$Out = "res://screenshots",
 	[string]$Name = "shot",
@@ -45,6 +48,7 @@ $userArgs = @(
 	"--max-width", $MaxWidth
 )
 if ($Scene) { $userArgs += @("--scene", $Scene) }
+foreach ($c in $Cheat) { $userArgs += @("--cheat", $c) }
 foreach ($h in $Hold) { $userArgs += @("--hold", $h) }
 if ($PlayerAt) { $userArgs += @("--player-at", $PlayerAt) }
 if ($Camera) { $userArgs += @("--camera", $Camera) }

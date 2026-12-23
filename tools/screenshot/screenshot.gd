@@ -14,6 +14,7 @@ extends SceneTree
 ##   --max-width <px>            downscale wider shots to this width; 0 = off (default 1280)
 ##   --player-at <x,y,z>         move the scene's Player node here before the first shot
 ##   --camera <node path>        shoot through this Camera3D (path from the scene root)
+##   --cheat <name>              switch on a cheat from Cheats, such as AUTOPILOT; repeatable
 
 
 var _opts := {
@@ -142,6 +143,13 @@ func _parse_args(args: PackedStringArray) -> bool:
 				_opts.player_at = Vector3(xyz[0], xyz[1], xyz[2])
 			"camera":
 				_opts.camera = value
+			"cheat":
+				var cheats: Dictionary = (Cheats as Script).get_script_constant_map()
+				if not cheats.has(value):
+					printerr("screenshot: no cheat called '%s'" % value)
+					return false
+				if not Cheats.is_on(cheats[value]):
+					Cheats.switch(cheats[value])
 			"max-width":
 				_opts.max_width = value.to_int()
 			"hold":

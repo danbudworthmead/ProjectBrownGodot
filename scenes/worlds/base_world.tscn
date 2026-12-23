@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scenes/audio/level_sound.gd" id="15_sound"]
 [ext_resource type="Script" path="res://scenes/ui/star_clock.gd" id="16_stars"]
 [ext_resource type="PackedScene" path="res://scenes/debug/cheat_menu.tscn" id="17_cheats"]
+[ext_resource type="Script" path="res://scenes/ai/autopilot.gd" id="18_pilot"]
 
 [sub_resource type="Environment" id="Environment_2bcw3"]
 tonemap_mode = 2
@@ -88,6 +89,9 @@ script = ExtResource("15_sound")
 script = ExtResource("16_stars")
 
 [node name="CheatMenu" parent="." instance=ExtResource("17_cheats")]
+
+[node name="Autopilot" type="Node" parent="."]
+script = ExtResource("18_pilot")
 
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
 [connection signal="body_entered" from="Start" to="." method="_on_start_body_entered"]

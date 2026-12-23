@@ -16,6 +16,8 @@ enum {
 	FAST,
 	## Every level can be played, whatever stars he has. His stars stay as they are.
 	ALL_LEVELS,
+	## The trained network plays (Autopilot).
+	AUTOPILOT,
 }
 
 ## How many times faster FAST makes the player.

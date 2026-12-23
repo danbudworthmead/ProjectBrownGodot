@@ -59,6 +59,9 @@ const ALARMED := Color("#e83b3b")
 ## How long they look for him before they give up, in seconds. Long enough to walk there.
 @export var search_time := 8.0
 
+## The autopilot's training turns this off: nobody's watching, and it takes half the time.
+static var draws_beams := true
+
 var state := State.WATCHING
 ## 0 to 1. The alarm goes at 1.
 var suspicion := 0.0
@@ -110,7 +113,8 @@ func step(delta: float) -> void:
 			_until_call = CALL_TIME
 			call_guards(_player.global_position)
 	_turn(seen, delta)
-	_draw()
+	if draws_beams:
+		_draw()
 
 
 ## Whether a player there is in the beam with nothing tall in the way.
