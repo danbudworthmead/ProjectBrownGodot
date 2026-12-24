@@ -436,9 +436,6 @@ def draw_commuter_angular(p, uniform=None):
         p.part = "ArmR" if sx > 0 else "ArmL"
         p.prism_xz([(sx * 0.3, 1.1), (sx * 0.39, 1.08), (sx * 0.37, 0.62), (sx * 0.32, 0.62)], -0.06, 0.06, MAC)
         p.box((0.07, 0.07, 0.07), (sx * 0.345, 0, 0.57), "skin", rot=(0, 45, 0))
-    # The newspaper is tucked under his right arm, so it moves with it.
-    p.part = "ArmR"
-    p.box((0.03, 0.26, 0.2), (0.43, 0.0, 0.86), {"side": "white", "top": "chrome_light"}, rot=(0, -12, 0))
     # Head: a tall hexagon with a pointed chin and a wedge nose.
     p.part = "Head"
     head = {"front": "skin", "back": "skin", "top": "skin", "side": "skin_shadow", "bottom": "skin_shadow"}
@@ -460,7 +457,7 @@ def draw_commuter_angular(p, uniform=None):
 
 
 def _draw_disguised(p, uniform):
-    """The commuter in a hospital uniform that doesn't fit: the same man, joints and newspaper,
+    """The commuter in a hospital uniform that doesn't fit: the same man and joints,
     in the colours of the staff it fools (draw_doctor(), draw_nurse(), draw_porter())."""
     cloth, shade, trouser = {"coat": ("white", "chrome_light", "coffee"), "scrubs": ("scrubs", "teal", "teal"),
                              "porter": ("wine", "maroon", "charcoal")}[uniform]
@@ -501,8 +498,6 @@ def _draw_disguised(p, uniform):
         if uniform == "porter":
             p.box((0.09, 0.14, 0.035), (sx * 0.345, 0, 0.64), "gold")
         p.box((0.07, 0.07, 0.07), (sx * 0.345, 0, 0.57), "skin", rot=(0, 45, 0))
-    p.part = "ArmR"
-    p.box((0.03, 0.26, 0.2), (0.43, 0.0, 0.86), {"side": "white", "top": "chrome_light"}, rot=(0, -12, 0))
     p.part = "Head"
     p.prism_xz([(-0.05, 1.17), (0.05, 1.17), (0.17, 1.28), (0.16, 1.5), (-0.16, 1.5), (-0.17, 1.28)], -0.15, 0.15, SKIN)
     y = 0.15

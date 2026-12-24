@@ -26,9 +26,8 @@ const CHANGE_TIME := 0.45
 @export var stride_rate := 4.5
 ## Furthest the legs swing from vertical, in degrees.
 @export var leg_swing_degrees := 40.0
-## How much the arms swing, as a fraction of the legs. The right arm holds the newspaper.
+## How much the arms swing, as a fraction of the legs.
 @export var arm_swing := 0.8
-@export var newspaper_arm_swing := 0.25
 ## How quickly he turns to face his movement (higher is snappier).
 @export var turn_speed := 14.0
 ## Forward lean while walking, in degrees.
@@ -96,7 +95,7 @@ func animate(velocity: Vector3, delta: float) -> void:
 	leg_l.rotation.x = swing
 	leg_r.rotation.x = -swing
 	arm_l.rotation.x = -swing * arm_swing
-	arm_r.rotation.x = swing * newspaper_arm_swing
+	arm_r.rotation.x = swing * arm_swing
 
 	var still := 1.0 - walk_blend
 	var bob := absf(sin(_phase)) * 0.05 * walk_blend
