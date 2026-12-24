@@ -159,16 +159,6 @@ func shocked_face(model: Node3D) -> Node3D:
 	return face
 
 
-## His mouth at full stretch and his eyes popping, by how much he's screaming (0 to 1).
-func scream(face: Node3D, now: float, how_much: float) -> void:
-	var flutter := sin(now * 71.0) * 0.05
-	var jaw: Node3D = face.get_node("Jaw")
-	jaw.scale = Vector3(1.0 + 0.22 * how_much, 1.0 + (0.5 + flutter) * how_much, 1.0)
-	jaw.position.y = 1.222 - 0.012 * how_much
-	for eye in ["EyeL", "EyeR"]:
-		face.get_node(eye).scale = Vector3.ONE * (1.0 + (0.16 + flutter * 0.5) * how_much)
-
-
 ## Someone at the counter.
 func seat(look: Customer.Look, at: Vector3, dish: Customer.Dish, state := Customer.State.EATING) -> Node3D:
 	var c: Node3D = load("res://scenes/characters/customer/customer.tscn").instantiate()
@@ -240,14 +230,10 @@ func doors_burst() -> void:
 	var door: Node3D = t.node("FrontDoor")
 	door.open_rate = 30.0
 	door.push_lead_degrees = 60.0
-	var face := shocked_face(p.get_node("PlayerModel"))
+	shocked_face(p.get_node("PlayerModel"))
 	t.view(Vector3(0.35, 0.75, -6.9), Vector3(0, 1.05, -3), 38)
 	await t.settle(30)
 	await t.begin()
-	var clock := [0.0]
-	animate = func(delta: float) -> void:
-		clock[0] += delta
-		scream(face, clock[0], smoothstep(1.12, 1.24, clock[0]))
 	await t.wait(0.35)
 	t.walk(p, [Vector3(0, 0, -4.1)], 8.5)
 	await t.wait(0.62)
@@ -281,23 +267,18 @@ func close_up() -> void:
 	animate = func(delta: float) -> void:
 		clock[0] += delta
 		var now: float = clock[0]
-		# Still screaming. Then he stops, and something stirs, and all of him shakes.
-		var loud := 1.0 - smoothstep(1.2, 1.27, now)
-		var stir := exp(-pow((now - 2.75) / 0.42, 2.0))
-		model.position.x = sin(now * 62.0) * (0.0015 + 0.008 * stir + 0.004 * loud)
+		# He's holding on. Now and then something stirs, and all of him shakes.
+		var stir := exp(-pow((now - 2.3) / 0.45, 2.0))
+		model.position.x = sin(now * 62.0) * (0.0015 + 0.008 * stir)
 		model.position.y = -0.03 * stir
-		head.rotation.z = sin(now * 47.0) * (0.02 * stir + 0.012 * loud)
-		head.rotation.x = 0.06 * loud
+		head.rotation.z = sin(now * 47.0) * 0.02 * stir
 		# The eyes go to one side of the room, then the other.
-		var aim := smoothstep(1.5, 1.6, now) - 2.0 * smoothstep(1.95, 2.05, now) + smoothstep(2.4, 2.45, now)
+		var aim := smoothstep(0.9, 1.0, now) - 2.0 * smoothstep(1.5, 1.6, now) + smoothstep(2.0, 2.05, now)
 		for eye in ["EyeL", "EyeR"]:
 			var pupil: Node3D = face.get_node(eye).get_child(1)
 			pupil.position.x = (0.008 if eye == "EyeL" else -0.008) * (1.0 - absf(aim)) + aim * 0.032
 			face.get_node(eye).scale = Vector3.ONE * (1.0 + 0.22 * stir)
-		if loud > 0.0:
-			scream(face, now, loud)
-		else:
-			face.get_node("Jaw").scale = Vector3(1.0 - 0.25 * stir, 0.92 + 0.25 * stir, 1.0)
+		face.get_node("Jaw").scale = Vector3(1.0 - 0.25 * stir, 0.92 + 0.25 * stir, 1.0)
 	await t.wait(5.0)
 
 
@@ -811,8 +792,7 @@ func cubicle() -> void:
 		shins.append(shin)
 	add(him, box(Vector3(0.12, 0.15, 0.44)), Vector3(0, 0.5, -0.2), white)
 	for arm in [him.get_node("Body/ArmL"), him.get_node("Body/ArmR")]:
-		arm.rotation_degrees.x = 62
-	add(body, box(Vector3(0.02, 0.4, 0.3)), body.to_local(him.to_global(Vector3(0, 1.0, -0.52))), white, Vector3(12, 0, 0))
+		arm.rotation_degrees.x = 48
 	for mesh in scene.find_children("*", "MeshInstance3D", true, false):
 		mesh.material_override = white
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -916,6 +896,11 @@ func dark() -> void:
 
 # -- getting caught ------------------------------------------------------------
 
+## Nobody shouts in the chases: one "hey!" after another gets on your nerves.
+func _hush(guard: CharacterBody3D) -> void:
+	guard.get_node("GuardSounds")._said["hey"] = INF
+
+
 ## Him and whoever's after him, seen from just ahead of him.
 func _chase(level: String, crowd: Array, from: Vector3, to: Vector3, seconds: float, ahead := 3.4, side := 1.3, words := "") -> void:
 	await t.open_level(level)
@@ -932,6 +917,7 @@ func _chase(level: String, crowd: Array, from: Vector3, to: Vector3, seconds: fl
 		var row := (i + 1) / 2
 		var guard: CharacterBody3D = t.hire(crowd[i], from - way * (1.35 + row * 0.95)
 				+ across * (0.0 if i == 0 else (1.0 if i % 2 else -1.0)), facing)
+		_hush(guard)
 		guard.can_see_player = true
 		t.walk(guard, [guard.global_position + to - from], speed)
 	var eye := way * ahead + across * side + Vector3(0, 1.0, 0)
@@ -976,6 +962,7 @@ func tackle() -> void:
 	var p: CharacterBody3D = t.direct(t.player(), Vector3(-7.0, 0, -7.6), -90)
 	shocked_face(p.get_node("PlayerModel"))
 	var waiter: CharacterBody3D = t.hire(Outfit.WAITER, Vector3(-9.4, 0, -7.6), -90)
+	_hush(waiter)
 	waiter.can_see_player = true
 	# A table with a glass of red on it, right in front of us.
 	var top := add(t.world, box(Vector3(1.5, 0.8, 0.6)), Vector3(0.35, 0.4, -5.6), paint(Color("#fdf5e6")))

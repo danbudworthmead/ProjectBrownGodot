@@ -17,6 +17,7 @@ sys.path[:0] = [HERE, os.path.join(ROOT, "tools", "audio")]
 import cut  # noqa: E402
 import music  # noqa: E402
 import synth as s  # noqa: E402
+import water  # noqa: E402
 
 FILMS = os.path.join(ROOT, "screenshots", "trailer")
 SOUNDS = os.path.join(ROOT, "assets", "audio", "sounds")
@@ -91,41 +92,6 @@ for shot, start, length in cut.CUT:
 r = s.rng_for("trailer")
 
 
-def gurgle(duration, deep=1.0):
-    """A stomach with something to say: a string of bubbles in a wet pipe."""
-    n = s.secs(duration)
-    out = np.zeros(n)
-    at = 0.0
-    while at < duration - .1:
-        through = at / duration
-        f = deep * (95 + 130 * np.sin(np.pi * through) + r.uniform(-25, 25))
-        length = r.uniform(.05, .13)
-        t = s.times(length)
-        bubble = np.sin(s.TAU * np.cumsum(f * (1 + 1.3 * (t / length) ** 2)) / SR) * np.sin(np.pi * t / length) ** .7
-        i = s.secs(at)
-        m = min(len(bubble), n - i)
-        out[i:i + m] += bubble[:m] * r.uniform(.5, 1)
-        at += length * r.uniform(.45, .9)
-    t = s.times(duration)
-    growl = s.voice(duration, [(0, 62 * deep), (.4, 88 * deep), (.75, 70 * deep), (1, 48 * deep)], [(0, "u"), (.5, "o"), (1, "u")],
-                    [(0, 0), (.15, 1), (.6, .8), (1, 0)], r, size=.6, breath=.02, growl=.8)[:n]
-    out = s.filt(out, 60, 900) + .5 * growl / max(np.abs(growl).max(), 1e-9)
-    return s.peak(out * s.curve(n, [(0, 0), (.08, 1), (.8, .9), (1, 0)]), -3)
-
-
-def scream(duration):
-    """A grown man, an octave higher than he meant to go. It cracks on the way up, wobbles, and
-    is cut off."""
-    at = np.linspace(.12, .96, 60)
-    held = 640 + 45 * np.sin(np.pi * at) + 24 * np.sin(s.TAU * 6.6 * at * duration) * np.clip(at * 3, 0, 1)
-    pitch = [(0, 300), (.035, 430), (.05, 560), (.1, 660), *zip(at, held), (1, 560)]
-    x = s.voice(duration, pitch, [(0, "e"), (.08, "a"), (.9, "a"), (1, "uh")],
-                [(0, 0), (.03, .8), (.12, 1), (.93, .92), (.985, .5), (1, 0)], r, size=1.04, breath=.07, growl=.28)
-    # Hoarse: driven harder than it can take.
-    x = np.tanh(2.2 * x / np.abs(x).max())
-    return s.peak(s.filt(x, 220, 7500), -3)
-
-
 def whoosh(duration=.32):
     n = s.secs(duration)
     x = s.noise(duration, r)
@@ -182,15 +148,13 @@ burst = START["doors_burst"] + 1.11
 put(burst, recorded("door_shut_1"), 4)
 put(burst, thud(), -3)
 bang = s.mix(1.2, *[(0, .3, s.brass(KEY + n, .9, r)) for n in (12, 18, 23, 24, 30, 35)], (0, 1, s.kick(r)), (0, .6, s.crash(r)))
-put(burst, s.reverb(s.stereo(s.peak(bang, -3)), 1.4, .35, r), -7)
-# From the door flying open until he stops in the close-up.
-put(burst + .06, s.reverb(s.stereo(scream(START["close_up"] + 1.25 - burst - .06)), .5, .14, r), -3)
+put(burst, s.reverb(s.stereo(s.peak(bang, -3)), 3.2, .5, r), -4)
 put(burst + .02, recorded("door_bell_1"), -4, .2)
 
-put(START["close_up"] + 2.07, gurgle(1.45), -3)
+put(START["close_up"] + 1.62, water.growl(1.45, r, **water.GROWLS["a"]), -2)
 put(START["stare"] + .16, recorded("cutlery_2"), 2, -.3)
 put(START["stare"] + .2, recorded("customer_gasp_1"), -9, -.2)
-put(START["stare"] + 1.75, gurgle(.5, 1.5), -10)
+put(START["stare"] + 1.75, water.growl(.5, r, **water.GROWLS["c"]), -10)
 
 # In the cubicle.
 loo = START["cubicle"]
@@ -206,18 +170,13 @@ put(loo + 3.47, recorded("splash_1"), -9)
 relief = s.voice(1.35, [(0, 215), (.12, 235), (1, 95)], [(0, "a"), (.6, "a"), (1, "uh")],
                  [(0, 0), (.08, 1), (.5, .6), (1, 0)], r, breath=.22)
 put(loo + 3.85, s.peak(relief, -5), -3)
-flush = recorded("flush_1")
-put(loo + 5.35, s.fade(flush[:s.secs(2.6)], .01, .8), 0)
+put(loo + 4.98, water.flush(2.05, r), -1)
 
 # Shouts.
 for shot, name, at, level in (
         ("sneak_museum", "watchman_hmph_1", 1.2, -4), ("key_kitchen", "cook_huh_1", 2.45, 0), ("key_office", "boss_hmph_1", .9, -6),
         ("disguise_pass", "nurse_hello_1", 1.0, 0), ("dark", "watchman_huh_1", .7, -3), ("dark", "watchman_huh_2", 2.4, -5),
-        ("chase_title", "waiter_hey_1", .5, -2), ("chase_title", "cook_hey_2", 1.6, -2), ("chase_title", "waiter_hey_3", 2.9, -2),
-        ("chef_chase", "cook_hey_1", .15, 0), ("chef_chase", "cook_hey_3", 1.5, 0),
-        ("chase_boss", "boss_hey_1", .1, 0), ("chase_builder", "foreman_hey_1", .1, 0),
-        ("chase_curator", "curator_hey_1", .1, 0), ("chase_nurse", "nurse_hey_1", .1, 0),
-        ("tackle", "waiter_hey_2", .12, 2)):
+        ("chef_chase", "cook_hey_1", .15, 0), ("chef_chase", "cook_hey_3", 1.5, 0)):
     put(START[shot] + at, recorded(name), level)
 
 hit = START["tackle"] + .66
@@ -311,27 +270,13 @@ for shot, bar, big in (("card_title", 0, True), ("card_sneak", 4, False), ("card
     if shot not in ("card_title", "fly_restaurant"):
         put(START[shot] - .3, whoosh(), -8)
 
-# The last chord, then "shave and a haircut"...
+# The last chord, and peace and quiet. Then his stomach pipes up, and he's off.
 end = START["badge"]
-put(end, chord_hit(KEY, (0, 4, 7, 9), True), -3)
-beat = .36
-
-
-def tune(at, notes):
-    for when, note in notes:
-        put(at + when * beat, s.muted_trumpet(KEY + 36 + note, .22, r), -9, .15)
-        put(at + when * beat, s.pizzicato(KEY + 24 + note, .4, r), -8, -.15)
-        put(at + when * beat, s.upright_bass(KEY + (note if note < 6 else note - 12), .3, r), -8)
-
-
-tune(end + .95, [(0, 0), (1, -5), (1.5, -5), (2, -3), (3, -5)])
-# ...but somebody else answers, and he's off.
-put(end + 3.02, gurgle(1.2), -3)
+put(end, chord_hit(KEY, (0, 4, 7, 9), True), 2)
+put(end + 3.02, water.growl(1.2, r, **water.GROWLS["c"]), -3)
 for i in range(9):
     put(end + 4.38 + i * .115, recorded(f"step_tile_{i % 5 + 1}"), 3 - i * 1.3, min(1, .3 + i * .15))
 put(end + 5.3, recorded("door_shut_2"), -3, .7)
-# Two bits.
-tune(end + 5.72, [(0, -1), (1, 0)])
 
 # -- finishing -----------------------------------------------------------------
 
