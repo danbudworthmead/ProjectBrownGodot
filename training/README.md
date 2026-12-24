@@ -6,11 +6,9 @@ To watch it play: press F1 in a level and switch **Autopilot** on. Those runs co
 
 ## Training it again
 
-It's needed whenever the player, the guards or what the pilot sees (`PilotSenses`) changes. New and changed levels need it too: it can find its way in them without, but it won only 3% of its runs in five levels it had never practised.
+It's needed whenever the player, the guards or what the pilot sees (`PilotSenses`) changes. New and changed levels need it too: it can find its way in them without, but an earlier pilot won only 3% of its runs in five levels it had never practised.
 
-The one in the game wins 82% of its runs when they start as the game starts them (24 in each level), and 65% when the guards start somewhere random on their rounds, as in the trials (30 in each level). Either way it hardly ever wins the Executive Tower or the High Rise.
-
-Those scores are from before the crane panels were made solid. It hasn't practised since, and its Crane Yard has gone from 24 wins in 24 to 12 in 48.
+The one in the game wins 94% of its runs when they start as the game starts them (24 in each level), and 74% when the guards start somewhere random on their rounds, as in the trials (30 in each level). It does better from the game's own start because the guards are always in the same places then, and it has practised that start. From there it wins at least 5 runs in 6 in every level but the General Hospital, where it wins 2 in 3. With the guards somewhere random it still loses most of its runs in the High Rise (10% won), the Executive Tower (23%) and the Grand Hotel (37%).
 
 ```powershell
 # Once: Python 3.13 and a virtual environment. No GPU needed.
