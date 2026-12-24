@@ -2012,8 +2012,8 @@ transform = Transform3D(-0.84985435, 0, -0.5270176, 0, 1, 0, 0.5270176, 0, -0.84
 [node name="Night" type="Node3D" parent="Exterior" index="9" unique_id=192877710]
 
 [node name="Front" type="Decal" parent="Exterior/Night" index="0" unique_id=579065986]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 28.550001)
-size = Vector3(150, 9.2, 62.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 29.06)
+size = Vector3(152, 9.2, 63.88)
 texture_albedo = SubResource("GradientTexture2D_cklfl")
 modulate = Color(0.12156863, 0.13725491, 0.2784314, 1)
 albedo_mix = 0.86
@@ -2022,8 +2022,8 @@ lower_fade = 0.0
 cull_mask = 1048573
 
 [node name="Back" type="Decal" parent="Exterior/Night" index="1" unique_id=493305110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -50.05)
-size = Vector3(150, 9.2, 49.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -50.56)
+size = Vector3(152, 9.2, 50.88)
 texture_albedo = SubResource("GradientTexture2D_46y52")
 modulate = Color(0.12156863, 0.13725491, 0.2784314, 1)
 albedo_mix = 0.86
@@ -2032,8 +2032,8 @@ lower_fade = 0.0
 cull_mask = 1048573
 
 [node name="East" type="Decal" parent="Exterior/Night" index="2" unique_id=935216282]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.550003, 4.5, -14.000001)
-size = Vector3(58.9, 9.2, 22.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.06, 4.5, -14)
+size = Vector3(59.88, 9.2, 22.44)
 texture_albedo = SubResource("GradientTexture2D_ccadr")
 modulate = Color(0.12156863, 0.13725491, 0.2784314, 1)
 albedo_mix = 0.86
@@ -2042,8 +2042,8 @@ lower_fade = 0.0
 cull_mask = 1048573
 
 [node name="West" type="Decal" parent="Exterior/Night" index="3" unique_id=409929504]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.55, 4.5, -14.000001)
-size = Vector3(58.9, 9.2, 22.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.06, 4.5, -14)
+size = Vector3(59.88, 9.2, 22.44)
 texture_albedo = SubResource("GradientTexture2D_nhvoe")
 modulate = Color(0.12156863, 0.13725491, 0.2784314, 1)
 albedo_mix = 0.86

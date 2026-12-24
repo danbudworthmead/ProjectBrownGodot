@@ -22,6 +22,10 @@ const SLATE_DARK := Color("#5a4e5d")
 ## The night over everything outside the building.
 const NIGHT_SKY := Color("#1f2347")
 const NIGHT_DEPTH := 0.86
+## How far the outer walls' faces are from their lines, and how far the night keeps off them. If
+## it ended on a face, rounding would put each pixel of the wall in or out of it by chance.
+const WALL_FACE := 0.1
+const NIGHT_GAP := 0.02
 
 
 func _initialize() -> void:
@@ -96,12 +100,14 @@ func finish_grounds(out: Dresser, kinds := ["tree_round", "tree_pine", "tree_rou
 	out.outer_trees(kinds)
 	out.scatter(45)
 	var sky := group(out.root, "Night")
-	var w: float = out.half_width + 0.1
-	var front := -2.9
-	var back: float = out.z_back - 0.1
+	var off := WALL_FACE + NIGHT_GAP
+	var w: float = out.half_width + off
+	var front := -3.0 + off
+	var back: float = out.z_back - off
+	# A metre past the edges of the ground, which would show as a bright line.
 	for part in [
-		["Front", Rect2(-75, front, 150, 60 - front)], ["Back", Rect2(-75, -75, 150, 75 + back)],
-		["East", Rect2(w, back - 0.1, 75 - w, front - back + 0.2)], ["West", Rect2(-75, back - 0.1, 75 - w, front - back + 0.2)],
+		["Front", Rect2(-76, front, 152, 61 - front)], ["Back", Rect2(-76, -76, 152, 76 + back)],
+		["East", Rect2(w, back - 0.1, 76 - w, front - back + 0.2)], ["West", Rect2(-76, back - 0.1, 76 - w, front - back + 0.2)],
 	]:
 		var shade := LightSwitch.make_shade(part[1], 9.0, NIGHT_SKY, NIGHT_DEPTH)
 		shade.name = part[0]

@@ -155,3 +155,17 @@ func test_the_night_stays_outside(level_name = use_parameters(MUSEUMS)) -> void:
 	for shade: Decal in shades:
 		var size := Vector2(shade.size.x, shade.size.z)
 		assert_false(Rect2(_flat(shade.global_position) - size / 2, size).has_point(goal))
+
+
+## A shade that ends on the face of a wall covers it in flickering specks.
+func test_the_night_keeps_off_the_walls(level_name = use_parameters(MUSEUMS)) -> void:
+	await _load(level_name)
+	var building := AABB()
+	for wall in level.get_node("Environment/OuterWalls").get_children():
+		if wall is MeshInstance3D and wall.name.begins_with("WallStraight"):
+			var box: AABB = wall.global_transform * wall.get_aabb()
+			building = box if building.size == Vector3.ZERO else building.merge(box)
+	assert_gt(building.size.x, 10.0)
+	for shade: Decal in level.get_node("Exterior/Night").get_children():
+		var night := shade.global_transform * AABB(-shade.size / 2, shade.size)
+		assert_false(building.grow(0.01).intersects(night), "%s: %s" % [level_name, shade.name])
